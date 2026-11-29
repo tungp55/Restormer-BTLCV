@@ -1,0 +1,49 @@
+[2026-11-29 17:40:56] == inference (full) -> ./results/E03_gopro_eval_pretrained/2026-11-29_17-40-55/GoPro | baseline VRAM 41 MiB
+[2026-11-29 17:40:58] /home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring/test.py:47: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+[2026-11-29 17:40:58]   checkpoint = torch.load(args.weights)
+[2026-11-29 17:40:58] ===>Testing using weights:  ./pretrained_models/motion_deblurring.pth
+[2026-11-29 17:41:00]   0%|          | 0/1111 [00:00<?, ?it/s]  0%|          | 0/1111 [00:01<?, ?it/s]
+[2026-11-29 17:41:00] Traceback (most recent call last):
+[2026-11-29 17:41:00]   File "/home/tungp/DiHoc/CV/BTL/scripts/gpu_stats_wrapper.py", line 71, in <module>
+[2026-11-29 17:41:00]     runpy.run_path(script, run_name='__main__')
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/runpy.py", line 289, in run_path
+[2026-11-29 17:41:00]     return _run_module_code(code, init_globals, run_name,
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/runpy.py", line 96, in _run_module_code
+[2026-11-29 17:41:00]     _run_code(code, mod_globals, init_globals,
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/runpy.py", line 86, in _run_code
+[2026-11-29 17:41:00]     exec(code, run_globals)
+[2026-11-29 17:41:00]   File "/home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring/test.py", line 78, in <module>
+[2026-11-29 17:41:00]     restored = model_restoration(input_)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[2026-11-29 17:41:00]     return self._call_impl(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[2026-11-29 17:41:00]     return forward_call(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/parallel/data_parallel.py", line 191, in forward
+[2026-11-29 17:41:00]     return self.module(*inputs[0], **module_kwargs[0])
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[2026-11-29 17:41:00]     return self._call_impl(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[2026-11-29 17:41:00]     return forward_call(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/DiHoc/CV/BTL/scripts/gpu_stats_wrapper.py", line 40, in _timed_forward
+[2026-11-29 17:41:00]     out = _orig_forward(self, *a, **kw)
+[2026-11-29 17:41:00]   File "/home/tungp/DiHoc/CV/BTL/Restormer/basicsr/models/archs/restormer_arch.py", line 271, in forward
+[2026-11-29 17:41:00]     out_dec_level1 = self.decoder_level1(inp_dec_level1)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[2026-11-29 17:41:00]     return self._call_impl(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[2026-11-29 17:41:00]     return forward_call(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/container.py", line 250, in forward
+[2026-11-29 17:41:00]     input = module(input)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[2026-11-29 17:41:00]     return self._call_impl(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[2026-11-29 17:41:00]     return forward_call(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/DiHoc/CV/BTL/Restormer/basicsr/models/archs/restormer_arch.py", line 148, in forward
+[2026-11-29 17:41:00]     x = x + self.ffn(self.norm2(x))
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[2026-11-29 17:41:00]     return self._call_impl(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/miniconda3/envs/restormer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[2026-11-29 17:41:00]     return forward_call(*args, **kwargs)
+[2026-11-29 17:41:00]   File "/home/tungp/DiHoc/CV/BTL/Restormer/basicsr/models/archs/restormer_arch.py", line 91, in forward
+[2026-11-29 17:41:00]     x = F.gelu(x1) * x2
+[2026-11-29 17:41:00] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 898.00 MiB. GPU 0 has a total capacity of 7.62 GiB of which 208.69 MiB is free. Including non-PyTorch memory, this process has 7.37 GiB memory in use. Of the allocated memory 6.35 GiB is allocated by PyTorch, and 928.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

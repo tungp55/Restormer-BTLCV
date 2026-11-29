@@ -11,6 +11,7 @@ Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được
 | [04_benchmark.md](04_benchmark.md) | Đo tốc độ / VRAM của model full và model nhỏ |
 | [05_train_smoke.md](05_train_smoke.md) | Chạy thử training trên subset 2000 patch |
 | [06_checkpoints.md](06_checkpoints.md) | Tải 12 checkpoint pretrained từ mirror Hugging Face, kiểm tra load `strict=True` |
+| [07_eval_gopro_pretrained.md](07_eval_gopro_pretrained.md) | E03: đánh giá checkpoint pretrained trên GoPro test (PSNR/SSIM, tiling vì OOM 8 GB), script đo metric |
 
 ## Cấu trúc thư mục BTL
 
@@ -18,7 +19,7 @@ Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được
 BTL/
 ├── instruction.txt          # đề bài
 ├── docs/                    # (thư mục này) hướng dẫn từng bước
-├── scripts/                 # script tự viết (organize, subset, benchmark)
+├── scripts/                 # script tự viết (organize, subset, benchmark, eval)
 ├── configs/                 # YAML config tự tạo
 ├── runs/                    # mỗi experiment một thư mục, mỗi lần chạy một attempt (xem 00)
 ├── results/experiments.csv  # bảng tổng mọi attempt
@@ -31,5 +32,5 @@ BTL/
 ## Việc còn lại
 
 - [x] Tải checkpoint `motion_deblurring.pth` bằng trình duyệt (xem 02, 06).
-- [ ] Đánh giá pretrained trên GoPro test (PSNR/SSIM) + baseline.
+- [x] Đánh giá pretrained trên GoPro test (PSNR/SSIM) + baseline (xem 07; tiled 720/64: 33.23 dB, SSIM 0.963).
 - [ ] Thí nghiệm ablation với model nhỏ.

@@ -1,0 +1,13 @@
+{
+  "exp_id": "E03_gopro_eval_pretrained",
+  "attempt": "2026-11-29_17-43-43",
+  "start": "2026-11-29T17:43:44+07:00",
+  "end": "2026-11-29T18:53:26+07:00",
+  "duration_s": 4182,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": null,
+  "resume_from": null,
+  "note": "tiled inference (tile 720, overlap 64, linear blending) because full 1280x720 frame OOMs on 8GB (attempt 2026-11-29_17-40-55)",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring"
+}
