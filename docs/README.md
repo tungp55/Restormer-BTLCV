@@ -4,6 +4,7 @@ Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được
 
 | File | Nội dung |
 |---|---|
+| [PLAN.md](PLAN.md) | **Kế hoạch tổng + trạng thái từng experiment** |
 | [00_logging.md](00_logging.md) | **Quy ước lưu log, experiment, attempt** (đọc trước) |
 | [01_setup_env.md](01_setup_env.md) | Clone repo, tạo env conda (PyTorch 2.5 + CUDA 12.4), sửa tương thích |
 | [02_download_data.md](02_download_data.md) | Tải GoPro (Hugging Face) và link checkpoint pretrained |
