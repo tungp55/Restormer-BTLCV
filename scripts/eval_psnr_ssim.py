@@ -12,7 +12,9 @@ SSIM : two implementations
 With --input_dir the same metrics are computed for blurry input vs GT (the "identity" baseline).
 
 Usage:
-    python scripts/eval_psnr_ssim.py --pred_dir P --gt_dir G [--input_dir I] [--out_dir D]
+    python scripts/eval_psnr_ssim.py --pred_dir P --gt_dir G [--input_dir I] [--out_dir D] [--file_list L]
+--file_list L : text file with image stems (or file names), one per line; only these images are evaluated
+                (pred/gt/input dirs may contain more files; every listed stem must exist in all of them).
 Writes D/per_image.csv and D/metrics.json (flat). D defaults to $RUN_DIR.
 """
 import argparse
@@ -135,6 +137,7 @@ def main():
     ap.add_argument('--workers', type=int, default=6, help='CPU processes (capped at 6)')
     ap.add_argument('--skip_basicsr', action='store_true', help='skip basicsr SSIM (needs GPU)')
     ap.add_argument('--extra_json', default=None, help='flat JSON merged into metrics.json')
+    ap.add_argument('--file_list', default=None, help='evaluate only the stems listed in this text file (one per line)')
     args = ap.parse_args()
     if not args.out_dir:
         sys.exit('--out_dir is required when $RUN_DIR is not set')
@@ -143,6 +146,17 @@ def main():
 
     pred, gt = list_images(args.pred_dir), list_images(args.gt_dir)
     inp = list_images(args.input_dir) if args.input_dir else None
+    if args.file_list:
+        keep = [os.path.splitext(l.strip())[0] for l in open(args.file_list) if l.strip() and not l.lstrip().startswith('#')]
+        assert len(set(keep)) == len(keep), 'duplicate entries in --file_list'
+        for what, d in (('pred', pred), ('gt', gt)) + ((('input', inp),) if inp is not None else ()):
+            miss = [k for k in keep if k not in d]
+            assert not miss, f'{len(miss)} names from --file_list missing in {what} dir: {miss[:5]}'
+        pred = {k: pred[k] for k in keep}
+        gt = {k: gt[k] for k in keep}
+        if inp is not None:
+            inp = {k: inp[k] for k in keep}
+        print(f'--file_list {args.file_list}: evaluating {len(keep)} images', flush=True)
     assert set(pred) == set(gt), (f'pred/gt file lists differ: only-in-pred={sorted(set(pred) - set(gt))[:5]} '
                                   f'only-in-gt={sorted(set(gt) - set(pred))[:5]} ({len(pred)} vs {len(gt)})')
     if inp is not None:

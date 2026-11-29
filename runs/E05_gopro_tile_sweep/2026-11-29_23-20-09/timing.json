@@ -1,0 +1,11 @@
+{
+  "n_images": 112,
+  "loop_s_total": 336.0147729110322,
+  "loop_s_per_image": 3.000131900991359,
+  "loop_s_median": 2.994848970000021,
+  "loop_s_first": 3.1445328460031305,
+  "loop_s_per_image_excl_first": 2.9988309915768383,
+  "windows_per_image": [
+    2
+  ]
+}

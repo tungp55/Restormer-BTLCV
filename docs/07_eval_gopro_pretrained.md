@@ -141,7 +141,7 @@ PSNR tuyệt đối thấp nhất: `GOPR0384_11_05-004081` (23.25 dB, gain +1.67
   | full-frame, bf16 autocast | 32.752 |
 
   Full-frame thấp hơn tiled ~0,33 dB, đúng bằng độ chênh với paper (fp16 ≈ bf16 nên không phải do độ chính xác số). Probe 3 ảnh khác: tile 512/overlap 48 = 31.92 dB,
-  tile 720/overlap 64 = 31.55 dB (tile nhỏ hơn tốt hơn nữa). Cần chạy full-frame fp16 trên cả 1111 ảnh (experiment mới) để khẳng định.
+  tile 720/overlap 64 = 31.55 dB (tile nhỏ hơn tốt hơn nữa). Cần chạy full-frame fp16 trên cả 1111 ảnh (experiment mới) để khẳng định. **Đã làm ở E04/E05, xem [08](08_eval_fullframe_and_tile_sweep.md):** full-frame fp16 trên 1111 ảnh = 32.918 dB / 0.9611 (khớp paper).
   Nếu báo cáo, ghi rõ "tiled 720×720, overlap 64".
 - **SSIM:** dùng `ssim_basicsr` (3D) để so với paper, `ssim_skimage` chỉ để tham khảo / dùng chung với các experiment sau cho nhất quán.
 - **Ảnh gain thấp** (`0384_11_00-000087`, `0396_11_00-000097`, ...) là ảnh vốn ít mờ (input PSNR cao; tương quan input PSNR - gain = -0,65). Bản đồ lỗi của

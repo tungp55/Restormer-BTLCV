@@ -1,0 +1,107 @@
+[2026-11-29 23:27:21] == inference (tiled, precision=fp16, tile=720, overlap=64, file_list=/home/tungp/DiHoc/CV/BTL/runs/E05_gopro_tile_sweep/subset_files.txt) -> ./results/E05_gopro_tile_sweep/2026-11-29_23-27-20/GoPro | baseline VRAM 41 MiB
+[2026-11-29 23:27:23] /home/tungp/DiHoc/CV/BTL/scripts/test_motion_deblur_tiled.py:56: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+[2026-11-29 23:27:23]   model.load_state_dict(torch.load(args.weights)['params'])
+[2026-11-29 23:27:23] ===>Testing using weights:  ./pretrained_models/motion_deblurring.pth | tiled: tile=720 overlap=64 | precision=fp16
+[2026-11-29 23:27:23] ===>--file_list /home/tungp/DiHoc/CV/BTL/runs/E05_gopro_tile_sweep/subset_files.txt: 112 images
+[2026-11-29 23:30:16]   0%|          | 0/112 [00:00<?, ?it/s] 35%|███▍      | 39/112 [01:00<01:53,  1.55s/it] 35%|███▍      | 39/112 [01:20<01:53,  1.55s/it] 70%|██████▉   | 78/112 [02:00<00:52,  1.55s/it] 70%|██████▉   | 78/112 [02:20<00:52,  1.55s/it]100%|██████████| 112/112 [02:53<00:00,  1.55s/it]
+[2026-11-29 23:30:17] {
+[2026-11-29 23:30:17]   "mode": "tiled",
+[2026-11-29 23:30:17]   "tiled": 1,
+[2026-11-29 23:30:17]   "tile": 720,
+[2026-11-29 23:30:17]   "tile_overlap": 64,
+[2026-11-29 23:30:17]   "overlap": 64,
+[2026-11-29 23:30:17]   "precision": "fp16",
+[2026-11-29 23:30:17]   "file_list": "/home/tungp/DiHoc/CV/BTL/runs/E05_gopro_tile_sweep/subset_files.txt",
+[2026-11-29 23:30:17]   "n_inference_images": 112,
+[2026-11-29 23:30:17]   "inference_wall_s": 175.6,
+[2026-11-29 23:30:17]   "inference_wall_s_per_image": 1.5681,
+[2026-11-29 23:30:17]   "s_per_image": 1.5475,
+[2026-11-29 23:30:17]   "baseline_vram_nvidia_smi_mib": 41,
+[2026-11-29 23:30:17]   "peak_vram_nvidia_smi_mib": 3461,
+[2026-11-29 23:30:17]   "peak_vram_nvidia_smi_delta_mib": 3420,
+[2026-11-29 23:30:17]   "forward_calls": 224,
+[2026-11-29 23:30:17]   "forward_s_total": 160.8424,
+[2026-11-29 23:30:17]   "forward_s_mean": 0.718,
+[2026-11-29 23:30:17]   "forward_s_median": 0.7166,
+[2026-11-29 23:30:17]   "forward_s_first": 0.9609,
+[2026-11-29 23:30:17]   "forward_s_mean_excl_first": 0.717,
+[2026-11-29 23:30:17]   "peak_vram_torch_allocated_mib": 2503.9971,
+[2026-11-29 23:30:17]   "peak_vram_torch_reserved_mib": 3286.0,
+[2026-11-29 23:30:17]   "wall_s": 173.8773,
+[2026-11-29 23:30:17]   "loop_s_total": 173.319,
+[2026-11-29 23:30:17]   "loop_s_per_image": 1.5475,
+[2026-11-29 23:30:17]   "loop_s_median": 1.5452,
+[2026-11-29 23:30:17]   "loop_s_first": 1.7566,
+[2026-11-29 23:30:17]   "loop_s_per_image_excl_first": 1.5456,
+[2026-11-29 23:30:17]   "windows_per_image": [
+[2026-11-29 23:30:17]     2
+[2026-11-29 23:30:17]   ],
+[2026-11-29 23:30:17]   "forward_s_per_image": 1.4361
+[2026-11-29 23:30:17] }
+[2026-11-29 23:30:17] == evaluation
+[2026-11-29 23:30:18] --file_list /home/tungp/DiHoc/CV/BTL/runs/E05_gopro_tile_sweep/subset_files.txt: evaluating 112 images
+[2026-11-29 23:30:18] 112 images | pred=./results/E05_gopro_tile_sweep/2026-11-29_23-27-20/GoPro | gt=./Datasets/test/GoPro/target | input=./Datasets/test/GoPro/input | workers=6
+[2026-11-29 23:30:34]   [psnr/ssim_skimage] 100/112  (17s)
+[2026-11-29 23:30:34] basicsr SSIM (3D, GPU) ...
+[2026-11-29 23:31:37]   [basicsr ssim] 100/112
+[2026-11-29 23:31:45] done: cpu 17s, basicsr 70s
+[2026-11-29 23:31:45] {
+[2026-11-29 23:31:45]   "n_images": 112,
+[2026-11-29 23:31:45]   "psnr": 33.1148515672342,
+[2026-11-29 23:31:45]   "ssim_skimage": 0.9410591242761603,
+[2026-11-29 23:31:45]   "ssim_basicsr": 0.9617560106728759,
+[2026-11-29 23:31:45]   "n_inf_psnr": 0,
+[2026-11-29 23:31:45]   "psnr_std": 2.6735123984503906,
+[2026-11-29 23:31:45]   "psnr_min": 23.26724171011638,
+[2026-11-29 23:31:45]   "psnr_max": 38.301495824659455,
+[2026-11-29 23:31:45]   "psnr_median": 33.160952293860106,
+[2026-11-29 23:31:45]   "ssim_skimage_std": 0.029661953447906775,
+[2026-11-29 23:31:45]   "ssim_skimage_min": 0.7980910794408166,
+[2026-11-29 23:31:45]   "ssim_skimage_max": 0.9818006524826964,
+[2026-11-29 23:31:45]   "ssim_skimage_median": 0.945052317282457,
+[2026-11-29 23:31:45]   "input_psnr": 25.487683282981745,
+[2026-11-29 23:31:45]   "input_ssim_skimage": 0.7886146716254415,
+[2026-11-29 23:31:45]   "input_ssim_basicsr": 0.8582713364490441,
+[2026-11-29 23:31:45]   "n_inf_input_psnr": 0,
+[2026-11-29 23:31:45]   "psnr_gain": 7.627168284252452,
+[2026-11-29 23:31:45]   "ssim_skimage_gain": 0.15244445265071882,
+[2026-11-29 23:31:45]   "n_psnr_worse_than_input": 0,
+[2026-11-29 23:31:45]   "psnr_delta_vs_paper": 0.1948515672341955,
+[2026-11-29 23:31:45]   "ssim_skimage_delta_vs_paper": -0.019940875723839624,
+[2026-11-29 23:31:45]   "ssim_basicsr_delta_vs_paper": 0.0007560106728758953,
+[2026-11-29 23:31:45]   "paper_psnr": 32.92,
+[2026-11-29 23:31:45]   "paper_ssim": 0.961,
+[2026-11-29 23:31:45]   "mode": "tiled",
+[2026-11-29 23:31:45]   "tiled": 1,
+[2026-11-29 23:31:45]   "tile": 720,
+[2026-11-29 23:31:45]   "tile_overlap": 64,
+[2026-11-29 23:31:45]   "overlap": 64,
+[2026-11-29 23:31:45]   "precision": "fp16",
+[2026-11-29 23:31:45]   "file_list": "/home/tungp/DiHoc/CV/BTL/runs/E05_gopro_tile_sweep/subset_files.txt",
+[2026-11-29 23:31:45]   "n_inference_images": 112,
+[2026-11-29 23:31:45]   "inference_wall_s": 175.6,
+[2026-11-29 23:31:45]   "inference_wall_s_per_image": 1.5681,
+[2026-11-29 23:31:45]   "s_per_image": 1.5475,
+[2026-11-29 23:31:45]   "baseline_vram_nvidia_smi_mib": 41,
+[2026-11-29 23:31:45]   "peak_vram_nvidia_smi_mib": 3461,
+[2026-11-29 23:31:45]   "peak_vram_nvidia_smi_delta_mib": 3420,
+[2026-11-29 23:31:45]   "forward_calls": 224,
+[2026-11-29 23:31:45]   "forward_s_total": 160.8424,
+[2026-11-29 23:31:45]   "forward_s_mean": 0.718,
+[2026-11-29 23:31:45]   "forward_s_median": 0.7166,
+[2026-11-29 23:31:45]   "forward_s_first": 0.9609,
+[2026-11-29 23:31:45]   "forward_s_mean_excl_first": 0.717,
+[2026-11-29 23:31:45]   "peak_vram_torch_allocated_mib": 2503.9971,
+[2026-11-29 23:31:45]   "peak_vram_torch_reserved_mib": 3286.0,
+[2026-11-29 23:31:45]   "wall_s": 173.8773,
+[2026-11-29 23:31:45]   "loop_s_total": 173.319,
+[2026-11-29 23:31:45]   "loop_s_per_image": 1.5475,
+[2026-11-29 23:31:45]   "loop_s_median": 1.5452,
+[2026-11-29 23:31:45]   "loop_s_first": 1.7566,
+[2026-11-29 23:31:45]   "loop_s_per_image_excl_first": 1.5456,
+[2026-11-29 23:31:45]   "windows_per_image": [
+[2026-11-29 23:31:45]     2
+[2026-11-29 23:31:45]   ],
+[2026-11-29 23:31:45]   "forward_s_per_image": 1.4361
+[2026-11-29 23:31:45] }
+[2026-11-29 23:31:45] == done. images: /home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring/./results/E05_gopro_tile_sweep/2026-11-29_23-27-20/GoPro

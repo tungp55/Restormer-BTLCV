@@ -9,11 +9,19 @@ tile x tile windows with stride = tile - tile_overlap (the last window is shifte
 image border; windows larger than the image are clipped) -> run the model on each window -> blend windows with
 linear ramps over the overlap (weights normalised per pixel) -> crop -> clamp(0,1) -> img_as_ubyte -> save.
 
+Extra options (added for E04/E05):
+  --precision fp32|fp16   fp16 = torch.autocast(float16) around the model forward (fp32 weights, default fp32)
+  --full_frame            no tiling: ONE forward pass on the whole (padded) image, like test.py; --tile/--tile_overlap ignored
+  --file_list FILE        only process the images whose stem (or file name) is listed, one per line ('#' = comment)
+  --timing_json FILE      write per-run timing of the image loop (excludes model loading) + number of windows
+
 NOTE: tiling is NOT numerically identical to full-frame inference: Restormer's transposed attention uses
 global (per-tile) channel statistics, and borders of a tile see reflect/zero context instead of real pixels.
 """
 import argparse
+import json
 import os
+import time
 from glob import glob
 
 import cv2
@@ -34,15 +42,27 @@ parser.add_argument('--weights', default='./pretrained_models/motion_deblurring.
 parser.add_argument('--dataset', default='GoPro', type=str)
 parser.add_argument('--tile', default=720, type=int, help='tile side in pixels (multiple of 8)')
 parser.add_argument('--tile_overlap', default=64, type=int, help='nominal overlap in pixels; stride = tile - overlap')
+parser.add_argument('--precision', default='fp32', choices=['fp32', 'fp16'],
+                    help='fp16: torch.autocast(float16) around the forward pass')
+parser.add_argument('--full_frame', action='store_true', help='no tiling: one forward pass on the whole padded image')
+parser.add_argument('--file_list', default=None, help='text file with image stems (or file names), one per line')
+parser.add_argument('--timing_json', default=None, help='write timing of the image loop here')
 args = parser.parse_args()
-assert args.tile % 8 == 0 and 0 <= args.tile_overlap < args.tile
+assert args.full_frame or (args.tile % 8 == 0 and 0 <= args.tile_overlap < args.tile)
 
 x = yaml.load(open('Options/Deblurring_Restormer.yml', mode='r'), Loader=yaml.CLoader)
 x['network_g'].pop('type')
 model = Restormer(**x['network_g'])
 model.load_state_dict(torch.load(args.weights)['params'])
-print('===>Testing using weights: ', args.weights, f'| tiled: tile={args.tile} overlap={args.tile_overlap}')
+_mode = 'full-frame' if args.full_frame else f'tiled: tile={args.tile} overlap={args.tile_overlap}'
+print('===>Testing using weights: ', args.weights, f'| {_mode} | precision={args.precision}')
 model.cuda().eval()
+
+
+def forward(x):
+    """Model forward, optionally under fp16 autocast; returns float32 (still on GPU)."""
+    with torch.autocast('cuda', dtype=torch.float16, enabled=(args.precision == 'fp16')):
+        return model(x).float()
 
 
 def starts(length, tile, stride):
@@ -65,6 +85,18 @@ def ramp_1d(st, i, n, size):
     return w
 
 
+def n_windows(H, W):
+    if args.full_frame:
+        return 1
+    stride = args.tile - args.tile_overlap
+    return len(starts(H, args.tile, stride)[0]) * len(starts(W, args.tile, stride)[0])
+
+
+@torch.no_grad()
+def restore_full(img):  # no tiling, exactly one forward pass over the whole image (test.py behaviour)
+    return forward(img).cpu()
+
+
 @torch.no_grad()
 def restore_tiled(img):  # img: 1x3xHxW cuda float, H, W multiples of 8
     _, c, H, W = img.shape
@@ -78,7 +110,7 @@ def restore_tiled(img):  # img: 1x3xHxW cuda float, H, W multiples of 8
         for ix, x0 in enumerate(xs):
             wx = ramp_1d(xs, ix, len(xs), tw)
             w = (wy[:, None] * wx[None, :])[None]
-            patch = model(img[:, :, y0:y0 + th, x0:x0 + tw]).float().cpu().numpy()[0]
+            patch = forward(img[:, :, y0:y0 + th, x0:x0 + tw]).cpu().numpy()[0]
             out[:, y0:y0 + th, x0:x0 + tw] += patch * w
             acc[:, y0:y0 + th, x0:x0 + tw] += w
     return torch.from_numpy(out / acc)[None]
@@ -89,8 +121,18 @@ result_dir = os.path.join(args.result_dir, args.dataset)
 os.makedirs(result_dir, exist_ok=True)
 inp_dir = os.path.join(args.input_dir, 'test', args.dataset, 'input')
 files = natsorted(glob(os.path.join(inp_dir, '*.png')) + glob(os.path.join(inp_dir, '*.jpg')))
+if args.file_list:
+    want = [os.path.splitext(l.strip())[0] for l in open(args.file_list) if l.strip() and not l.lstrip().startswith('#')]
+    by_stem = {os.path.splitext(os.path.basename(f))[0]: f for f in files}
+    missing = [w for w in want if w not in by_stem]
+    assert not missing, f'{len(missing)} names from --file_list not found in {inp_dir}: {missing[:5]}'
+    assert len(set(want)) == len(want), 'duplicate entries in --file_list'
+    files = [by_stem[w] for w in want]
+    print(f'===>--file_list {args.file_list}: {len(files)} images')
+loop_times, windows = [], set()
 with torch.no_grad():
     for file_ in tqdm(files):
+        t_img = time.perf_counter()
         torch.cuda.empty_cache()
         img = np.float32(cv2.cvtColor(cv2.imread(file_), cv2.COLOR_BGR2RGB)) / 255.
         input_ = torch.from_numpy(img).permute(2, 0, 1).unsqueeze(0).cuda()
@@ -101,7 +143,16 @@ with torch.no_grad():
         padw = W - w if w % factor != 0 else 0
         input_ = F.pad(input_, (0, padw, 0, padh), 'reflect')
 
-        restored = restore_tiled(input_)[:, :, :h, :w]
+        windows.add(n_windows(input_.shape[2], input_.shape[3]))
+        restored = (restore_full(input_) if args.full_frame else restore_tiled(input_))[:, :, :h, :w]
         restored = torch.clamp(restored, 0, 1).permute(0, 2, 3, 1).squeeze(0).numpy()
         out_path = os.path.join(result_dir, os.path.splitext(os.path.split(file_)[-1])[0] + '.png')
         cv2.imwrite(out_path, cv2.cvtColor(img_as_ubyte(restored), cv2.COLOR_RGB2BGR))
+        loop_times.append(time.perf_counter() - t_img)  # read + pad + forward(s) + blend + PNG write; `.cpu()` already synced
+
+if args.timing_json:
+    t = np.array(loop_times)
+    json.dump({'n_images': len(t), 'loop_s_total': float(t.sum()), 'loop_s_per_image': float(t.mean()),
+               'loop_s_median': float(np.median(t)), 'loop_s_first': float(t[0]),
+               'loop_s_per_image_excl_first': float(t[1:].mean()) if len(t) > 1 else float(t[0]),
+               'windows_per_image': sorted(windows)}, open(args.timing_json, 'w'), indent=2)

@@ -12,6 +12,7 @@ Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được
 | [05_train_smoke.md](05_train_smoke.md) | Chạy thử training trên subset 2000 patch |
 | [06_checkpoints.md](06_checkpoints.md) | Tải 12 checkpoint pretrained từ mirror Hugging Face, kiểm tra load `strict=True` |
 | [07_eval_gopro_pretrained.md](07_eval_gopro_pretrained.md) | E03: đánh giá checkpoint pretrained trên GoPro test (PSNR/SSIM, tiling vì OOM 8 GB), script đo metric |
+| [08_eval_fullframe_and_tile_sweep.md](08_eval_fullframe_and_tile_sweep.md) | E04: full-frame fp16 trên 1111 ảnh (32.918 dB, khớp paper); E05: quét tile 256-720 + fp16 trên tập con 112 ảnh, kiểm định ghép cặp |
 
 ## Cấu trúc thư mục BTL
 
@@ -33,4 +34,5 @@ BTL/
 
 - [x] Tải checkpoint `motion_deblurring.pth` bằng trình duyệt (xem 02, 06).
 - [x] Đánh giá pretrained trên GoPro test (PSNR/SSIM) + baseline (xem 07; tiled 720/64: 33.23 dB, SSIM 0.963).
+- [x] Full-frame fp16 (E04: 32.918 dB, SSIM 0.9611, khớp paper) và quét kích thước tile (E05: tile ≤ 512 hơn full-frame ~+0.6 dB), xem 08.
 - [ ] Thí nghiệm ablation với model nhỏ.

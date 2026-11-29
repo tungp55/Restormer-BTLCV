@@ -1,0 +1,13 @@
+{
+  "exp_id": "E04_gopro_eval_fullframe_fp16",
+  "attempt": "2026-11-29_22-10-03",
+  "start": "2026-11-29T22:10:05+07:00",
+  "end": "2026-11-29T22:50:38+07:00",
+  "duration_s": 2433,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": null,
+  "resume_from": null,
+  "note": "full-frame (no tiling) inference, fp16 autocast, all 1111 images; pad-to-multiple-of-8 as test.py; closest to the paper protocol that fits 8GB",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring"
+}

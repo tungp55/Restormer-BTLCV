@@ -9,3 +9,5 @@ logs/
 *.png
 *.jpg
 __pycache__/
+# ... except summary figures under results/
+!results/*.png

@@ -1,0 +1,13 @@
+{
+  "exp_id": "E05_gopro_tile_sweep",
+  "attempt": "2026-11-29_22-50-50",
+  "start": "2026-11-29T22:50:51+07:00",
+  "end": "2026-11-29T22:59:54+07:00",
+  "duration_s": 543,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": null,
+  "resume_from": null,
+  "note": "tile 256, overlap 32, fp32; subset every 10th image (112 imgs)",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring"
+}
