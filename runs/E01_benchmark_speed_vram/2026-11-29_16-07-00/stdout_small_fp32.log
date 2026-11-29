@@ -1,0 +1,9 @@
+params: 3.81 M | amp: False
+batch  8 patch 128: 0.310 s/iter, peak VRAM 6.15 GiB
+batch  5 patch 160: 0.319 s/iter, peak VRAM 6.05 GiB
+batch  4 patch 192: 0.369 s/iter, peak VRAM 6.95 GiB
+batch  2 patch 256: 0.367 s/iter, peak VRAM 6.15 GiB
+batch  1 patch 320: 0.234 s/iter, peak VRAM 4.77 GiB
+batch  1 patch 384: 0.344 s/iter, peak VRAM 6.88 GiB
+batch  4 patch 128: 0.143 s/iter, peak VRAM 3.10 GiB
+batch  2 patch 128: 0.081 s/iter, peak VRAM 1.59 GiB

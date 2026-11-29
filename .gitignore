@@ -1,0 +1,11 @@
+# third-party repos (tracked as upstream URL + commit + patch, see patches/)
+Restormer/
+image-deblurring/
+# raw tool logs (important ones are copied into runs/)
+logs/
+# heavy artefacts, just in case
+*.pth
+*.zip
+*.png
+*.jpg
+__pycache__/

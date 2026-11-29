@@ -1,0 +1,14 @@
+{
+  "exp_id": "E02_gopro_train_smoke_sub2k",
+  "attempt": "2026-11-29_16-11-28",
+  "start": "2026-11-29T16:11:28+07:00",
+  "end": "2026-11-29T16:28:43+07:00",
+  "duration_s": 1035,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": null,
+  "resume_from": null,
+  "note": "Pipeline OK; chỉ hơn identity +0.15 dB (quá ít dữ liệu/iter)",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer",
+  "migrated": true
+}

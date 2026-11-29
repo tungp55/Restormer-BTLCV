@@ -1,0 +1,7 @@
+{
+  "full_fp32_b2p128_s_per_iter": 0.32,
+  "full_fp32_b2p128_vram_gib": 6.34,
+  "full_bf16_b4p128_s_per_iter": 0.47,
+  "small_fp32_b8p128_s_per_iter": 0.31,
+  "small_fp32_b1p384_vram_gib": 6.88
+}

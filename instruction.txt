@@ -1,0 +1,11 @@
+Image Denoising and Deblurring using Transformer-based Image Restoration
+
+https://github.com/swz30/Restormer
+
+Nội dung đánh giá	Yêu cầu cụ thể	Điểm
+1. Hiểu mô hình và bài toán	Trình bày problem, kiến trúc, thành phần mới, loss, điểm khác baseline. Không chép README.	0,75
+2. Cài đặt và chạy được code	Thiết lập môi trường, dataset, checkpoint; chạy training/fine-tuning/inference thành công; có log và kết quả tái lập được.	0,75
+3. Thực nghiệm định lượng	Dùng metric đúng bài toán; chạy baseline và model mới; trình bày bảng kết quả rõ ràng.	1
+4. So sánh và thí nghiệm thay đổi tham số	Tối thiểu 2 thí nghiệm thay đổi hyperparameter/thành phần, ví dụ latent dim, attention, learning rate, token count, loss...	1
+5. Phân tích kết quả	Giải thích vì sao tốt/xấu, failure cases, ưu/nhược điểm, accuracy–complexity trade-off; không chỉ đọc số liệu.	0,75
+6. Báo cáo + trình bày + reproducibility	Báo cáo, slide, GitHub/code sạch, README hướng dẫn chạy; trình bày và trả lời câu hỏi.	0,75

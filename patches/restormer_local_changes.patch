@@ -1,0 +1,57 @@
+diff --git a/Denoising/generate_patches_dfwb.py b/Denoising/generate_patches_dfwb.py
+index 72b97be..cae2f45 100644
+--- a/Denoising/generate_patches_dfwb.py
++++ b/Denoising/generate_patches_dfwb.py
+@@ -24,8 +24,8 @@ def save_files(file_):
+     num_patch = 0
+     w, h = img.shape[:2]
+     if w > p_max and h > p_max:
+-        w1 = list(np.arange(0, w-patch_size, patch_size-overlap, dtype=np.int))
+-        h1 = list(np.arange(0, h-patch_size, patch_size-overlap, dtype=np.int))
++        w1 = list(np.arange(0, w-patch_size, patch_size-overlap, dtype=int))
++        h1 = list(np.arange(0, h-patch_size, patch_size-overlap, dtype=int))
+         w1.append(w-patch_size)
+         h1.append(h-patch_size)
+         for i in w1:
+diff --git a/Denoising/generate_patches_sidd.py b/Denoising/generate_patches_sidd.py
+index 802d96f..b830a9f 100644
+--- a/Denoising/generate_patches_sidd.py
++++ b/Denoising/generate_patches_sidd.py
+@@ -41,8 +41,8 @@ def save_files(file_):
+     num_patch = 0
+     w, h = lr_img.shape[:2]
+     if w > p_max and h > p_max:
+-        w1 = list(np.arange(0, w-patch_size, patch_size-overlap, dtype=np.int))
+-        h1 = list(np.arange(0, h-patch_size, patch_size-overlap, dtype=np.int))
++        w1 = list(np.arange(0, w-patch_size, patch_size-overlap, dtype=int))
++        h1 = list(np.arange(0, h-patch_size, patch_size-overlap, dtype=int))
+         w1.append(w-patch_size)
+         h1.append(h-patch_size)
+         for i in w1:
+diff --git a/Motion_Deblurring/generate_patches_gopro.py b/Motion_Deblurring/generate_patches_gopro.py
+index 663a339..3f9a5e7 100644
+--- a/Motion_Deblurring/generate_patches_gopro.py
++++ b/Motion_Deblurring/generate_patches_gopro.py
+@@ -22,8 +22,8 @@ def train_files(file_):
+     num_patch = 0
+     w, h = lr_img.shape[:2]
+     if w > p_max and h > p_max:
+-        w1 = list(np.arange(0, w-patch_size, patch_size-overlap, dtype=np.int))
+-        h1 = list(np.arange(0, h-patch_size, patch_size-overlap, dtype=np.int))
++        w1 = list(np.arange(0, w-patch_size, patch_size-overlap, dtype=int))
++        h1 = list(np.arange(0, h-patch_size, patch_size-overlap, dtype=int))
+         w1.append(w-patch_size)
+         h1.append(h-patch_size)
+         for i in w1:
+diff --git a/basicsr/version.py b/basicsr/version.py
+index 1d01ef0..0c92aec 100644
+--- a/basicsr/version.py
++++ b/basicsr/version.py
+@@ -1,5 +1,5 @@
+ # GENERATED VERSION FILE
+-# TIME: Wed Mar  9 22:05:30 2022
+-__version__ = '1.2.0+10018c6'
++# TIME: Sun Nov 29 16:08:43 2026
++__version__ = '1.2.0+68dc6ac'
+ short_version = '1.2.0'
+ version_info = (1, 2, 0)

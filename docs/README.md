@@ -1,0 +1,35 @@
+# Nhật ký thực hiện — BTL Restormer (Image Deblurring)
+
+Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được ngay (copy–paste) và kết quả thu được.
+
+| File | Nội dung |
+|---|---|
+| [00_logging.md](00_logging.md) | **Quy ước lưu log, experiment, attempt** (đọc trước) |
+| [01_setup_env.md](01_setup_env.md) | Clone repo, tạo env conda (PyTorch 2.5 + CUDA 12.4), sửa tương thích |
+| [02_download_data.md](02_download_data.md) | Tải GoPro (Hugging Face) và link checkpoint pretrained |
+| [03_prepare_gopro.md](03_prepare_gopro.md) | Sắp xếp dataset, cắt patch, tạo subset |
+| [04_benchmark.md](04_benchmark.md) | Đo tốc độ / VRAM của model full và model nhỏ |
+| [05_train_smoke.md](05_train_smoke.md) | Chạy thử training trên subset 2000 patch |
+| [06_checkpoints.md](06_checkpoints.md) | Tải 12 checkpoint pretrained từ mirror Hugging Face, kiểm tra load `strict=True` |
+
+## Cấu trúc thư mục BTL
+
+```
+BTL/
+├── instruction.txt          # đề bài
+├── docs/                    # (thư mục này) hướng dẫn từng bước
+├── scripts/                 # script tự viết (organize, subset, benchmark)
+├── configs/                 # YAML config tự tạo
+├── runs/                    # mỗi experiment một thư mục, mỗi lần chạy một attempt (xem 00)
+├── results/experiments.csv  # bảng tổng mọi attempt
+├── patches/                 # thay đổi so với Restormer upstream
+├── logs/                    # log thô cài đặt / tải dữ liệu (không vào git)
+├── Restormer/               # repo gốc swz30/Restormer (đã sửa nhỏ, xem 01)
+└── image-deblurring/        # repo tham khảo hamzafer/image-deblurring (chỉ đọc)
+```
+
+## Việc còn lại
+
+- [x] Tải checkpoint `motion_deblurring.pth` bằng trình duyệt (xem 02, 06).
+- [ ] Đánh giá pretrained trên GoPro test (PSNR/SSIM) + baseline.
+- [ ] Thí nghiệm ablation với model nhỏ.

@@ -1,0 +1,9 @@
+params: 26.13 M | amp: False
+batch  8 patch 128: OOM
+batch  5 patch 160: OOM
+batch  4 patch 192: OOM
+batch  2 patch 256: OOM
+batch  1 patch 320: OOM
+batch  1 patch 384: OOM
+batch  4 patch 128: OOM
+batch  2 patch 128: 0.320 s/iter, peak VRAM 6.34 GiB

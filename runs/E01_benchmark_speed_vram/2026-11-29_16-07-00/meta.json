@@ -1,0 +1,14 @@
+{
+  "exp_id": "E01_benchmark_speed_vram",
+  "attempt": "2026-11-29_16-07-00",
+  "start": "2026-11-29T16:07:00+07:00",
+  "end": "2026-11-29T16:10:30+07:00",
+  "duration_s": null,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": null,
+  "resume_from": null,
+  "note": "Full model chỉ vừa batch 2x128 fp32; model nhỏ chạy được toàn bộ lịch progressive",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer",
+  "migrated": true
+}

@@ -1,0 +1,6 @@
+{
+  "val_psnr_final": 26.4964,
+  "val_psnr_identity": 26.3494,
+  "iters": 3000,
+  "s_per_iter": 0.3
+}
