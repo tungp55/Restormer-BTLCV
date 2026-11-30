@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# E11a_p3_smoke_test / 2026-11-30_22-29-02
+cd /home/tungp/DiHoc/CV/BTL/Restormer
+env SMOKE_ITERS=600 bash ../scripts/p3_train_eval.sh ../configs/E11_small_L1.yml 

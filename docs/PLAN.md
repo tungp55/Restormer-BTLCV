@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện BTL
 
-Cập nhật: 2026-11-30 (P2 xong). Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
+Cập nhật: 2026-12-01 (P3 xong, trừ E15 tuỳ chọn). Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
 
 ## Nguyên tắc
 
@@ -58,22 +58,25 @@ Chi tiết: `docs/10_tile_ablation.md`, `results/P2_*.csv`, `results/P2_summary.
 **Kết luận P2:** gain của tiling ở thời điểm test (+0.72 dB trên 1111 ảnh) chủ yếu do **cửa sổ nhỏ hơn** (phù hợp với giả thuyết lệch thống kê toàn cục theo kênh giữa patch train và ảnh test; chưa chứng minh trực tiếp), không do ensemble ở vùng chồng, và **không riêng Restormer** (NAFNet/MPRNet cũng được lợi cùng cỡ; Restormer nhỉnh hơn +0.14-0.16 dB ở tile 384).
 Đây là cải thiện lúc suy luận, không phải model tốt hơn: số so với paper vẫn là full-frame (E04: 32.918 dB).
 
-### P3. Thí nghiệm có train: ablation với model nhỏ ⏳ (Mục 4)
+### P3. Thí nghiệm có train: ablation với model nhỏ ✅ (Mục 4)
 
-Model nhỏ: Restormer `dim 24, num_blocks [2,3,3,4], refinement 2` (~3.8M param, xem E01).
-Train trên **toàn bộ 16 824 patch GoPro**, patch 128, batch 8, ~20k iter (~2 giờ/run).
-Đánh giá: 112 ảnh test (tập con E05), full-frame.
-Tất cả biến thể giữ nguyên mọi thứ khác, chỉ đổi **một** yếu tố.
+Model nhỏ: Restormer `dim 24, num_blocks [2,3,3,4], refinement 2` (3.813M param, 21.65 GFLOPs @256², xem E01).
+Train trên **toàn bộ 16 824 patch GoPro**, patch 128, batch 8, **20k iter** (≈ 1 h 40/run; đo bằng smoke test E11a: 0.29 s/iter), cùng số iter cho mọi run.
+Đánh giá: 112 ảnh test (tập con E05), full-frame fp16 (giao thức E04/E05). Tất cả biến thể giữ nguyên mọi thứ khác, chỉ đổi **một** yếu tố (`diff` config trong `docs/11_training_ablation.md`).
 
-| ID | Biến thể | Giả thuyết |
-|---|---|---|
-| E11 | Baseline nhỏ, L1 (2 seed) | Mốc so sánh + ước lượng độ dao động giữa các seed |
-| E12 | L1 + FFT loss (thực + ảo) | Blur làm mất tần số cao, L1 thiên về tần số thấp → loss tần số giúp khôi phục cạnh |
-| E13 | GDFN → FFN thường (bỏ gating + depthwise conv) | Đóng góp của GDFN (ablation có trong paper) |
-| E14 | MDTA → attention theo kênh không có depthwise conv / hoặc bỏ attention | Đóng góp của MDTA |
-| E15 | (tuỳ chọn) learning rate 1e-4 / 3e-4 / 1e-3 | Độ nhạy với LR |
+| ID | Biến thể | Giả thuyết | Kết quả (PSNR 112 ảnh; Δ so với trung bình E11) |
+|---|---|---|---|
+| E11 ✅ | Baseline nhỏ, L1 (2 seed: 100, 200) | Mốc so sánh + ước lượng độ dao động giữa các seed | **27.322 / 27.474 dB** (SSIM 0.8951 / 0.8971); **seed spread 0.152 dB** (s = 0.107, 1 bậc tự do), seed 200 tốt hơn ở 86,6% ảnh: CI theo ảnh *không* phải noise floor |
+| E12 ✅ | L1 + 0.1·FFT loss (thực + ảo, theo MIMO-UNet) | Loss tần số giúp khôi phục cạnh | 27.401 dB, **Δ = +0.002** (0.01 × spread; nằm giữa hai seed) → **không phân biệt được với noise**, giả thuyết không được ủng hộ. Số hạng FFT chiếm ~5-6 × L1 (chuẩn hoá `backward`); `ortho` chưa chạy |
+| E13 ✅ | GDFN → FFN thường (bỏ gating + depthwise conv) | Đóng góp của GDFN | 27.068 dB, **Δ = −0.330** (2.2 × spread, thấp hơn cả hai seed), **−18,1% params, −20,9% GFLOPs** → **trên noise, được ủng hộ** (lẫn với capacity) |
+| E14 ✅ | MDTA không depthwise conv trên Q/K/V (giữ attention theo kênh) | Đóng góp của MDTA | 27.307 dB, **Δ = −0.091** (0.6 × spread; −1,3% params) → **không phân biệt được với noise** |
+| E11c ✅ | (bổ sung) cùng 5 checkpoint, tile 384/64 fp32 | Delta có còn đúng với cách suy luận khác? | Tile cho +0.52 đến +0.71 dB cho mọi model (hiện tượng P2); E12 +0.03, E13 −0.48, E14 −0.13 so với trung bình E11 (spread 0.207): **kết luận không đổi** |
+| E15 ⏳ | (tuỳ chọn) learning rate 1e-4 / 3e-4 / 1e-3 | Độ nhạy với LR | Chưa làm (ngoài phạm vi P3 đã giao); ứng viên khác: seed thứ ba cho E11 để siết noise floor |
 
-Phần mở rộng (loss, block mới) đặt trong `BTL/ext/`, được đăng ký vào basicsr bằng `scripts/train_ext.py`.
+Chi tiết: `docs/11_training_ablation.md`, `results/P3_ablation.{csv,md,png}`, `results/P3_paired_tests.csv`, `results/P3_tile384_supplement.{csv,md}`.
+Phần mở rộng (loss, block mới) nằm trong `BTL/ext/`, được đăng ký vào basicsr bằng `scripts/train_ext.py`.
+
+**Kết luận P3:** ở ngân sách 20k iter, chỉ **GDFN → FFN thường (−0.33 dB)** vượt noise floor giữa hai seed (0.15 dB); loss FFT và dwconv của MDTA cho khác biệt **nhỏ hơn dao động giữa seed**, nên không kết luận được hiệu ứng bằng 0 hay khác 0 (n = 2 seed, 1 bậc tự do).
 
 ### P4. Phân tích ⏳ (Mục 5)
 
@@ -94,4 +97,4 @@ Gaussian color denoising (CBSD68, Kodak24; σ = 15/25/50) với checkpoint đã 
 
 ## Thứ tự chạy
 
-P1 (E06, E07) → P2 (E08–E10) → P3 (E11–E14, mỗi run ~2 giờ) → P4 → P6. P5 nếu còn thời gian.
+P1 (E06, E07) → P2 (E08–E10) → P3 (E11–E14, mỗi run ~1,7 giờ; ✅) → P4 → P6. P5 nếu còn thời gian.

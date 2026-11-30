@@ -4,6 +4,8 @@ Usage:
     python scripts/model_complexity.py                              # all three models, prints a table
     python scripts/model_complexity.py --models nafnet --out c.json   # one model -> flat keys params_M, gflops_256
     (inside scripts/run.sh the table + $RUN_DIR/metrics.json are produced, see docs/09_baselines_gopro.md)
+    python scripts/model_complexity.py --config configs/E13_small_plainFFN.yml --out c.json
+        (P3) one network described by the `network_g` of a training YAML (also the BTL/ext variants) -> flat keys params_M, gflops_256
 
 FLOPs are counted with torch.utils.flop_counter.FlopCounterMode (convs, matmuls/bmm/einsum, attention; no extra
 package). That counter reports 1 multiply-add = 2 FLOPs; papers (Restormer, MPRNet, NAFNet; fvcore/thop) call ONE
@@ -22,6 +24,8 @@ from torch.utils.flop_counter import FlopCounterMode
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from baseline_models import MODELS, build_model  # noqa: E402
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))  # BTL/ext
+
 
 @torch.no_grad()
 def complexity(model, size=256, device='cuda'):
@@ -39,6 +43,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--models', default=','.join(MODELS), help='comma separated subset of ' + ','.join(MODELS))
     ap.add_argument('--size', type=int, default=256)
+    ap.add_argument('--config', default=None, help='YAML with network_g (BTL/ext types allowed); measures only that network')
     ap.add_argument('--out', default=os.path.join(os.environ['RUN_DIR'], 'metrics.json') if 'RUN_DIR' in os.environ else None,
                     help='write flat JSON here (default $RUN_DIR/metrics.json)')
     args = ap.parse_args()
@@ -46,8 +51,16 @@ def main():
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
     res = {}
+    if args.config:  # P3: one network from a training YAML
+        import yaml
+        import ext
+        names = []
+        net = ext.build_network(yaml.safe_load(open(args.config))['network_g'])
+        res['config'] = complexity(net, args.size, device)
     print(f'input 1x3x{args.size}x{args.size}, GFLOPs = multiply-adds / 1e9 (convention of the papers)')
     print(f'{"model":<10} {"params (M)":>12} {"GFLOPs":>10}')
+    if args.config:
+        print(f'{args.config}: {res["config"][0]:.3f} M params, {res["config"][1]:.2f} GFLOPs', flush=True)
     for n in names:
         res[n] = complexity(build_model(n)[0], args.size, device)
         print(f'{n:<10} {res[n][0]:>12.2f} {res[n][1]:>10.2f}', flush=True)

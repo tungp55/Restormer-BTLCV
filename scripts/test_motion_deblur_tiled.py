@@ -21,6 +21,11 @@ Extra option (added for E08):
                           partial: keep the stride grid and clip the last window at the border (smaller last window) ->
                                 with --tile_overlap 0 the windows are strictly disjoint (no averaging at all).
 
+Extra option (added for P3):
+  --config FILE           YAML whose `network_g` describes the network (default Options/Deblurring_Restormer.yml = the paper model).
+                          A `type` other than Restormer (e.g. RestormerPlainFFN) is built through BTL/ext (see ext/__init__.py).
+                          Use together with --weights <checkpoint trained with that config>.
+
 NOTE: tiling is NOT numerically identical to full-frame inference: Restormer's transposed attention uses
 global (per-tile) channel statistics, and borders of a tile see reflect/zero context instead of real pixels.
 """
@@ -45,6 +50,8 @@ parser = argparse.ArgumentParser(description='Tiled single-image motion deblurri
 parser.add_argument('--input_dir', default='./Datasets/', type=str)
 parser.add_argument('--result_dir', default='./results/', type=str)
 parser.add_argument('--weights', default='./pretrained_models/motion_deblurring.pth', type=str)
+parser.add_argument('--config', default='Options/Deblurring_Restormer.yml', type=str,
+                    help='YAML with network_g (default: paper Restormer); custom types are built through BTL/ext')
 parser.add_argument('--dataset', default='GoPro', type=str)
 parser.add_argument('--tile', default=720, type=int, help='tile side in pixels (multiple of 8)')
 parser.add_argument('--tile_overlap', default=64, type=int, help='nominal overlap in pixels; stride = tile - overlap')
@@ -58,9 +65,15 @@ parser.add_argument('--timing_json', default=None, help='write timing of the ima
 args = parser.parse_args()
 assert args.full_frame or (args.tile % 8 == 0 and 0 <= args.tile_overlap < args.tile)
 
-x = yaml.load(open('Options/Deblurring_Restormer.yml', mode='r'), Loader=yaml.CLoader)
-x['network_g'].pop('type')
-model = Restormer(**x['network_g'])
+x = yaml.load(open(args.config, mode='r'), Loader=yaml.CLoader)
+net_type = x['network_g'].pop('type')
+if net_type == 'Restormer':  # paper architecture: exactly the original code path
+    model = Restormer(**x['network_g'])
+else:  # P3 variants (RestormerPlainFFN, RestormerNoDWAttn): BTL/ext, no change to Restormer/
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    import ext
+    model = ext.build_network({'type': net_type, **x['network_g']})
 model.load_state_dict(torch.load(args.weights)['params'])
 _mode = 'full-frame' if args.full_frame else f'tiled: tile={args.tile} overlap={args.tile_overlap} last_window={args.last_window}'
 print('===>Testing using weights: ', args.weights, f'| {_mode} | precision={args.precision}')

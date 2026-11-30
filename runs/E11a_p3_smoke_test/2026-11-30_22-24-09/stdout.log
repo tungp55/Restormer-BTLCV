@@ -1,0 +1,746 @@
+[2026-11-30 22:24:11] wrote /home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_config.yml (name smoke_E13_small_plainFFN, 400 iters)
+[2026-11-30 22:24:11] == P3 run: config=/home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_config.yml name=smoke_E13_small_plainFFN  (2026-11-30 22:24:11)
+[2026-11-30 22:24:11]                total        used        free      shared  buff/cache   available
+[2026-11-30 22:24:11] Mem:            14Gi       5.3Gi       1.6Gi       889Mi       8.8Gi       9.2Gi
+[2026-11-30 22:24:11] == train
+[2026-11-30 22:24:12] Disable distributed.
+[2026-11-30 22:24:12] 2026-11-30 22:24:12,349 INFO: 
+[2026-11-30 22:24:12]                 ____                _       _____  ____
+[2026-11-30 22:24:12]                / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+[2026-11-30 22:24:12]               / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+[2026-11-30 22:24:12]              / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+[2026-11-30 22:24:12]             /_____/ \__,_//____//_/ \___//____//_/ |_|
+[2026-11-30 22:24:12]      ______                   __   __                 __      __
+[2026-11-30 22:24:12]     / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+[2026-11-30 22:24:12]    / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+[2026-11-30 22:24:12]   / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+[2026-11-30 22:24:12]   \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+[2026-11-30 22:24:12]     
+[2026-11-30 22:24:12] Version Information: 
+[2026-11-30 22:24:12] 	BasicSR: 1.2.0+68dc6ac
+[2026-11-30 22:24:12] 	PyTorch: 2.5.1+cu124
+[2026-11-30 22:24:12] 	TorchVision: 0.20.1+cu124
+[2026-11-30 22:24:12] 2026-11-30 22:24:12,349 INFO: 
+[2026-11-30 22:24:12]   name: smoke_E13_small_plainFFN
+[2026-11-30 22:24:12]   model_type: ImageCleanModel
+[2026-11-30 22:24:12]   scale: 1
+[2026-11-30 22:24:12]   num_gpu: 1
+[2026-11-30 22:24:12]   manual_seed: 100
+[2026-11-30 22:24:12]   datasets:[
+[2026-11-30 22:24:12]     train:[
+[2026-11-30 22:24:12]       name: TrainSet
+[2026-11-30 22:24:12]       type: Dataset_PairedImage
+[2026-11-30 22:24:12]       dataroot_gt: ./Motion_Deblurring/Datasets/train/GoPro/target_crops
+[2026-11-30 22:24:12]       dataroot_lq: ./Motion_Deblurring/Datasets/train/GoPro/input_crops
+[2026-11-30 22:24:12]       geometric_augs: True
+[2026-11-30 22:24:12]       filename_tmpl: {}
+[2026-11-30 22:24:12]       io_backend:[
+[2026-11-30 22:24:12]         type: disk
+[2026-11-30 22:24:12]       ]
+[2026-11-30 22:24:12]       use_shuffle: True
+[2026-11-30 22:24:12]       num_worker_per_gpu: 4
+[2026-11-30 22:24:12]       batch_size_per_gpu: 8
+[2026-11-30 22:24:12]       mini_batch_sizes: [8]
+[2026-11-30 22:24:12]       iters: [400]
+[2026-11-30 22:24:12]       gt_size: 128
+[2026-11-30 22:24:12]       gt_sizes: [128]
+[2026-11-30 22:24:12]       dataset_enlarge_ratio: 1
+[2026-11-30 22:24:12]       prefetch_mode: None
+[2026-11-30 22:24:12]       phase: train
+[2026-11-30 22:24:12]       scale: 1
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]     val:[
+[2026-11-30 22:24:12]       name: ValSet
+[2026-11-30 22:24:12]       type: Dataset_PairedImage
+[2026-11-30 22:24:12]       dataroot_gt: ./Motion_Deblurring/Datasets/val/GoPro_sub100/target_crops
+[2026-11-30 22:24:12]       dataroot_lq: ./Motion_Deblurring/Datasets/val/GoPro_sub100/input_crops
+[2026-11-30 22:24:12]       io_backend:[
+[2026-11-30 22:24:12]         type: disk
+[2026-11-30 22:24:12]       ]
+[2026-11-30 22:24:12]       phase: val
+[2026-11-30 22:24:12]       scale: 1
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]   ]
+[2026-11-30 22:24:12]   network_g:[
+[2026-11-30 22:24:12]     type: RestormerPlainFFN
+[2026-11-30 22:24:12]     inp_channels: 3
+[2026-11-30 22:24:12]     out_channels: 3
+[2026-11-30 22:24:12]     dim: 24
+[2026-11-30 22:24:12]     num_blocks: [2, 3, 3, 4]
+[2026-11-30 22:24:12]     num_refinement_blocks: 2
+[2026-11-30 22:24:12]     heads: [1, 2, 4, 8]
+[2026-11-30 22:24:12]     ffn_expansion_factor: 2.66
+[2026-11-30 22:24:12]     bias: False
+[2026-11-30 22:24:12]     LayerNorm_type: WithBias
+[2026-11-30 22:24:12]     dual_pixel_task: False
+[2026-11-30 22:24:12]   ]
+[2026-11-30 22:24:12]   path:[
+[2026-11-30 22:24:12]     pretrain_network_g: None
+[2026-11-30 22:24:12]     strict_load_g: True
+[2026-11-30 22:24:12]     resume_state: None
+[2026-11-30 22:24:12]     root: /home/tungp/DiHoc/CV/BTL/Restormer
+[2026-11-30 22:24:12]     experiments_root: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/smoke_E13_small_plainFFN
+[2026-11-30 22:24:12]     models: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/smoke_E13_small_plainFFN/models
+[2026-11-30 22:24:12]     training_states: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/smoke_E13_small_plainFFN/training_states
+[2026-11-30 22:24:12]     log: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/smoke_E13_small_plainFFN
+[2026-11-30 22:24:12]     visualization: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/smoke_E13_small_plainFFN/visualization
+[2026-11-30 22:24:12]   ]
+[2026-11-30 22:24:12]   train:[
+[2026-11-30 22:24:12]     total_iter: 400
+[2026-11-30 22:24:12]     warmup_iter: -1
+[2026-11-30 22:24:12]     use_grad_clip: True
+[2026-11-30 22:24:12]     scheduler:[
+[2026-11-30 22:24:12]       type: CosineAnnealingRestartCyclicLR
+[2026-11-30 22:24:12]       periods: [120, 280]
+[2026-11-30 22:24:12]       restart_weights: [1, 1]
+[2026-11-30 22:24:12]       eta_mins: [0.0003, 1e-06]
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]     mixing_augs:[
+[2026-11-30 22:24:12]       mixup: False
+[2026-11-30 22:24:12]       mixup_beta: 1.2
+[2026-11-30 22:24:12]       use_identity: True
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]     optim_g:[
+[2026-11-30 22:24:12]       type: AdamW
+[2026-11-30 22:24:12]       lr: 0.0003
+[2026-11-30 22:24:12]       weight_decay: 0.0001
+[2026-11-30 22:24:12]       betas: [0.9, 0.999]
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]     pixel_opt:[
+[2026-11-30 22:24:12]       type: L1Loss
+[2026-11-30 22:24:12]       loss_weight: 1
+[2026-11-30 22:24:12]       reduction: mean
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]   ]
+[2026-11-30 22:24:12]   val:[
+[2026-11-30 22:24:12]     window_size: 8
+[2026-11-30 22:24:12]     val_freq: 200
+[2026-11-30 22:24:12]     save_img: False
+[2026-11-30 22:24:12]     rgb2bgr: True
+[2026-11-30 22:24:12]     use_image: True
+[2026-11-30 22:24:12]     max_minibatch: 8
+[2026-11-30 22:24:12]     metrics:[
+[2026-11-30 22:24:12]       psnr:[
+[2026-11-30 22:24:12]         type: calculate_psnr
+[2026-11-30 22:24:12]         crop_border: 0
+[2026-11-30 22:24:12]         test_y_channel: False
+[2026-11-30 22:24:12]       ]
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]   ]
+[2026-11-30 22:24:12]   logger:[
+[2026-11-30 22:24:12]     print_freq: 100
+[2026-11-30 22:24:12]     save_checkpoint_freq: 200
+[2026-11-30 22:24:12]     use_tb_logger: True
+[2026-11-30 22:24:12]     wandb:[
+[2026-11-30 22:24:12]       project: None
+[2026-11-30 22:24:12]       resume_id: None
+[2026-11-30 22:24:12]     ]
+[2026-11-30 22:24:12]   ]
+[2026-11-30 22:24:12]   dist_params:[
+[2026-11-30 22:24:12]     backend: nccl
+[2026-11-30 22:24:12]     port: 29500
+[2026-11-30 22:24:12]   ]
+[2026-11-30 22:24:12]   is_train: True
+[2026-11-30 22:24:12]   dist: False
+[2026-11-30 22:24:12]   rank: 0
+[2026-11-30 22:24:12]   world_size: 1
+[2026-11-30 22:24:12] 
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,617 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,617 INFO: Training statistics:
+[2026-11-30 22:24:13] 	Number of train images: 16824
+[2026-11-30 22:24:13] 	Dataset enlarge ratio: 1
+[2026-11-30 22:24:13] 	Batch size per gpu: 8
+[2026-11-30 22:24:13] 	World size (gpu number): 1
+[2026-11-30 22:24:13] 	Require iter number per epoch: 2103
+[2026-11-30 22:24:13] 	Total epochs: 1; iters: 400.
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,620 INFO: Dataset Dataset_PairedImage - ValSet is created.
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,620 INFO: Number of val images/folders in ValSet: 100
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,868 INFO: Network: RestormerPlainFFN, with parameters: 3,121,298
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,868 INFO: RestormerPlainFFN(
+[2026-11-30 22:24:13]   (patch_embed): OverlapPatchEmbed(
+[2026-11-30 22:24:13]     (proj): Conv2d(3, 24, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (encoder_level1): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(24, 72, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(72, 72, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=72, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(24, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(24, 63, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(63, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(24, 72, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(72, 72, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=72, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(24, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(24, 63, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(63, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (down1_2): Downsample(
+[2026-11-30 22:24:13]     (body): Sequential(
+[2026-11-30 22:24:13]       (0): Conv2d(24, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13]       (1): PixelUnshuffle(downscale_factor=2)
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (encoder_level2): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (2): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (down2_3): Downsample(
+[2026-11-30 22:24:13]     (body): Sequential(
+[2026-11-30 22:24:13]       (0): Conv2d(48, 24, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13]       (1): PixelUnshuffle(downscale_factor=2)
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (encoder_level3): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(288, 288, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=288, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(96, 255, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(288, 288, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=288, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(96, 255, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (2): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(288, 288, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=288, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(96, 255, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (down3_4): Downsample(
+[2026-11-30 22:24:13]     (body): Sequential(
+[2026-11-30 22:24:13]       (0): Conv2d(96, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13]       (1): PixelUnshuffle(downscale_factor=2)
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (latent): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(576, 576, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=576, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(192, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(576, 576, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=576, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(192, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (2): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(576, 576, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=576, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(192, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (3): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(576, 576, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=576, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(192, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (up4_3): Upsample(
+[2026-11-30 22:24:13]     (body): Sequential(
+[2026-11-30 22:24:13]       (0): Conv2d(192, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13]       (1): PixelShuffle(upscale_factor=2)
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (reduce_chan_level3): Conv2d(192, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]   (decoder_level3): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(288, 288, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=288, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(96, 255, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(288, 288, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=288, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(96, 255, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (2): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(288, 288, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=288, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(96, 255, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (up3_2): Upsample(
+[2026-11-30 22:24:13]     (body): Sequential(
+[2026-11-30 22:24:13]       (0): Conv2d(96, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13]       (1): PixelShuffle(upscale_factor=2)
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (reduce_chan_level2): Conv2d(96, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]   (decoder_level2): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (2): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (up2_1): Upsample(
+[2026-11-30 22:24:13]     (body): Sequential(
+[2026-11-30 22:24:13]       (0): Conv2d(48, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13]       (1): PixelShuffle(upscale_factor=2)
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (decoder_level1): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (refinement): Sequential(
+[2026-11-30 22:24:13]     (0): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]     (1): TransformerBlock(
+[2026-11-30 22:24:13]       (norm1): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (attn): Attention(
+[2026-11-30 22:24:13]         (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (qkv_dwconv): Conv2d(144, 144, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=144, bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (norm2): LayerNorm(
+[2026-11-30 22:24:13]         (body): WithBias_LayerNorm()
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]       (ffn): PlainFFN(
+[2026-11-30 22:24:13]         (project_in): Conv2d(48, 127, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]         (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+[2026-11-30 22:24:13]       )
+[2026-11-30 22:24:13]     )
+[2026-11-30 22:24:13]   )
+[2026-11-30 22:24:13]   (output): Conv2d(48, 3, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+[2026-11-30 22:24:13] )
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,870 INFO: Model [ImageCleanModel] is created.
+[2026-11-30 22:24:13] 2026-11-30 22:24:13,905 INFO: Start training from epoch: 0, iter: 0
+[2026-11-30 22:24:14] 2026-11-30 22:24:14,068 INFO: 
+[2026-11-30 22:24:14]  Updating Patch_Size to 128 and Batch_Size to 8 
+[2026-11-30 22:24:14] 
+[2026-11-30 22:24:35] 2026-11-30 22:24:35,896 INFO: [smoke..][epoch:  0, iter:     100, lr:(3.000e-04,)] [eta: 0:01:05, time (data): 0.206 (0.001)] l_pix: 5.6997e-02 
+[2026-11-30 22:24:56] 2026-11-30 22:24:56,525 INFO: [smoke..][epoch:  0, iter:     200, lr:(2.450e-04,)] [eta: 0:00:42, time (data): 0.206 (0.001)] l_pix: 3.1734e-02 
+[2026-11-30 22:24:56] 2026-11-30 22:24:56,528 INFO: Saving models and training states.
+[2026-11-30 22:25:01] 2026-11-30 22:25:01,165 INFO: Validation ValSet,		 # psnr: 25.8294
+[2026-11-30 22:25:21] 2026-11-30 22:25:21,952 INFO: [smoke..][epoch:  0, iter:     300, lr:(8.715e-05,)] [eta: 0:00:22, time (data): 0.206 (0.001)] l_pix: 3.8596e-02 
+[2026-11-30 22:25:42] 2026-11-30 22:25:42,618 INFO: [smoke..][epoch:  0, iter:     400, lr:(1.009e-06,)] [eta: 0:00:00, time (data): 0.207 (0.001)] l_pix: 2.3983e-02 
+[2026-11-30 22:25:42] 2026-11-30 22:25:42,618 INFO: Saving models and training states.
+[2026-11-30 22:25:46] 2026-11-30 22:25:46,629 INFO: Validation ValSet,		 # psnr: 26.2916
+[2026-11-30 22:25:46] 2026-11-30 22:25:46,630 INFO: End of training. Time consumed: 0:01:32
+[2026-11-30 22:25:46] 2026-11-30 22:25:46,630 INFO: Save the latest model.
+[2026-11-30 22:25:50] 2026-11-30 22:25:50,675 INFO: Validation ValSet,		 # psnr: 26.2916
+[2026-11-30 22:25:51] {
+[2026-11-30 22:25:51]   "n_log_points": 4,
+[2026-11-30 22:25:51]   "train_iters": 400,
+[2026-11-30 22:25:51]   "n_resumes": 0,
+[2026-11-30 22:25:51]   "n_log_files": 1,
+[2026-11-30 22:25:51]   "train_time_s_last_segment": 92,
+[2026-11-30 22:25:51]   "s_per_iter_median": 0.206,
+[2026-11-30 22:25:51]   "s_per_iter_mean": 0.20625,
+[2026-11-30 22:25:51]   "l_pix_last1000": 0.0378275,
+[2026-11-30 22:25:51]   "val_psnr_last": 26.2916,
+[2026-11-30 22:25:51]   "val_psnr_last_iter": 400
+[2026-11-30 22:25:51] }
+[2026-11-30 22:25:51] == evaluation
+[2026-11-30 22:25:51] == inference (fullframe, precision=fp16, tile=0, overlap=0, file_list=/home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_subset.txt) -> ./results/E11a_p3_smoke_test/2026-11-30_22-24-09/GoPro | baseline VRAM 41 MiB
+[2026-11-30 22:25:52] /home/tungp/DiHoc/CV/BTL/scripts/test_motion_deblur_tiled.py:77: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+[2026-11-30 22:25:52]   model.load_state_dict(torch.load(args.weights)['params'])
+[2026-11-30 22:25:52] ===>Testing using weights:  /home/tungp/DiHoc/CV/BTL/Restormer/experiments/smoke_E13_small_plainFFN/models/net_g_latest.pth | full-frame | precision=fp16
+[2026-11-30 22:25:52] ===>--file_list /home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_subset.txt: 4 images
+[2026-11-30 22:25:54]   0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:01<00:00,  2.63it/s]
+[2026-11-30 22:25:55] {
+[2026-11-30 22:25:55]   "mode": "fullframe",
+[2026-11-30 22:25:55]   "tiled": 0,
+[2026-11-30 22:25:55]   "tile": 0,
+[2026-11-30 22:25:55]   "tile_overlap": 0,
+[2026-11-30 22:25:55]   "overlap": 0,
+[2026-11-30 22:25:55]   "precision": "fp16",
+[2026-11-30 22:25:55]   "last_window": "shift",
+[2026-11-30 22:25:55]   "file_list": "/home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_subset.txt",
+[2026-11-30 22:25:55]   "n_inference_images": 4,
+[2026-11-30 22:25:55]   "inference_wall_s": 3.5,
+[2026-11-30 22:25:55]   "inference_wall_s_per_image": 0.8839,
+[2026-11-30 22:25:55]   "s_per_image": 0.3806,
+[2026-11-30 22:25:55]   "baseline_vram_nvidia_smi_mib": 41,
+[2026-11-30 22:25:55]   "peak_vram_nvidia_smi_mib": 2037,
+[2026-11-30 22:25:55]   "peak_vram_nvidia_smi_delta_mib": 1996,
+[2026-11-30 22:25:55]   "forward_calls": 4,
+[2026-11-30 22:25:55]   "forward_s_total": 1.2227,
+[2026-11-30 22:25:55]   "forward_s_mean": 0.3057,
+[2026-11-30 22:25:55]   "forward_s_median": 0.2496,
+[2026-11-30 22:25:55]   "forward_s_first": 0.4814,
+[2026-11-30 22:25:55]   "forward_s_mean_excl_first": 0.2471,
+[2026-11-30 22:25:55]   "peak_vram_torch_allocated_mib": 1441.2412,
+[2026-11-30 22:25:55]   "peak_vram_torch_reserved_mib": 1862.0,
+[2026-11-30 22:25:55]   "wall_s": 1.8379,
+[2026-11-30 22:25:55]   "loop_s_total": 1.5225,
+[2026-11-30 22:25:55]   "loop_s_per_image": 0.3806,
+[2026-11-30 22:25:55]   "loop_s_median": 0.325,
+[2026-11-30 22:25:55]   "loop_s_first": 0.5578,
+[2026-11-30 22:25:55]   "loop_s_per_image_excl_first": 0.3215,
+[2026-11-30 22:25:55]   "windows_per_image": [
+[2026-11-30 22:25:55]     1
+[2026-11-30 22:25:55]   ],
+[2026-11-30 22:25:55]   "mean_coverage": 1.0,
+[2026-11-30 22:25:55]   "frac_px_multi_covered": 0.0,
+[2026-11-30 22:25:55]   "forward_s_per_image": 0.3057
+[2026-11-30 22:25:55] }
+[2026-11-30 22:25:55] == evaluation
+[2026-11-30 22:25:55] --file_list /home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_subset.txt: evaluating 4 images
+[2026-11-30 22:25:55] 4 images | pred=./results/E11a_p3_smoke_test/2026-11-30_22-24-09/GoPro | gt=./Datasets/test/GoPro/target | input=./Datasets/test/GoPro/input | workers=6
+[2026-11-30 22:25:57] basicsr SSIM (3D, GPU) ...
+[2026-11-30 22:26:01] done: cpu 2s, basicsr 4s
+[2026-11-30 22:26:01] {
+[2026-11-30 22:26:01]   "n_images": 4,
+[2026-11-30 22:26:01]   "psnr": 27.729292038532034,
+[2026-11-30 22:26:01]   "ssim_skimage": 0.8358375380215041,
+[2026-11-30 22:26:01]   "ssim_basicsr": 0.8809442073106766,
+[2026-11-30 22:26:01]   "n_inf_psnr": 0,
+[2026-11-30 22:26:01]   "psnr_std": 2.717679605635823,
+[2026-11-30 22:26:01]   "psnr_min": 24.056166001866934,
+[2026-11-30 22:26:01]   "psnr_max": 31.688071321336434,
+[2026-11-30 22:26:01]   "psnr_median": 27.586465415462378,
+[2026-11-30 22:26:01]   "ssim_skimage_std": 0.08203412465921739,
+[2026-11-30 22:26:01]   "ssim_skimage_min": 0.7128360919185098,
+[2026-11-30 22:26:01]   "ssim_skimage_max": 0.9426941378502111,
+[2026-11-30 22:26:01]   "ssim_skimage_median": 0.8439099611586476,
+[2026-11-30 22:26:01]   "input_psnr": 27.79579287021233,
+[2026-11-30 22:26:01]   "input_ssim_skimage": 0.8403787802597149,
+[2026-11-30 22:26:01]   "input_ssim_basicsr": 0.8840497583150864,
+[2026-11-30 22:26:01]   "n_inf_input_psnr": 0,
+[2026-11-30 22:26:01]   "psnr_gain": -0.06650083168029752,
+[2026-11-30 22:26:01]   "ssim_skimage_gain": -0.004541242238210841,
+[2026-11-30 22:26:01]   "n_psnr_worse_than_input": 2,
+[2026-11-30 22:26:01]   "psnr_delta_vs_paper": -5.190707961467968,
+[2026-11-30 22:26:01]   "ssim_skimage_delta_vs_paper": -0.1251624619784959,
+[2026-11-30 22:26:01]   "ssim_basicsr_delta_vs_paper": -0.08005579268932339,
+[2026-11-30 22:26:01]   "paper_psnr": 32.92,
+[2026-11-30 22:26:01]   "paper_ssim": 0.961,
+[2026-11-30 22:26:01]   "mode": "fullframe",
+[2026-11-30 22:26:01]   "tiled": 0,
+[2026-11-30 22:26:01]   "tile": 0,
+[2026-11-30 22:26:01]   "tile_overlap": 0,
+[2026-11-30 22:26:01]   "overlap": 0,
+[2026-11-30 22:26:01]   "precision": "fp16",
+[2026-11-30 22:26:01]   "last_window": "shift",
+[2026-11-30 22:26:01]   "file_list": "/home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_subset.txt",
+[2026-11-30 22:26:01]   "n_inference_images": 4,
+[2026-11-30 22:26:01]   "inference_wall_s": 3.5,
+[2026-11-30 22:26:01]   "inference_wall_s_per_image": 0.8839,
+[2026-11-30 22:26:01]   "s_per_image": 0.3806,
+[2026-11-30 22:26:01]   "baseline_vram_nvidia_smi_mib": 41,
+[2026-11-30 22:26:01]   "peak_vram_nvidia_smi_mib": 2037,
+[2026-11-30 22:26:01]   "peak_vram_nvidia_smi_delta_mib": 1996,
+[2026-11-30 22:26:01]   "forward_calls": 4,
+[2026-11-30 22:26:01]   "forward_s_total": 1.2227,
+[2026-11-30 22:26:01]   "forward_s_mean": 0.3057,
+[2026-11-30 22:26:01]   "forward_s_median": 0.2496,
+[2026-11-30 22:26:01]   "forward_s_first": 0.4814,
+[2026-11-30 22:26:01]   "forward_s_mean_excl_first": 0.2471,
+[2026-11-30 22:26:01]   "peak_vram_torch_allocated_mib": 1441.2412,
+[2026-11-30 22:26:01]   "peak_vram_torch_reserved_mib": 1862.0,
+[2026-11-30 22:26:01]   "wall_s": 1.8379,
+[2026-11-30 22:26:01]   "loop_s_total": 1.5225,
+[2026-11-30 22:26:01]   "loop_s_per_image": 0.3806,
+[2026-11-30 22:26:01]   "loop_s_median": 0.325,
+[2026-11-30 22:26:01]   "loop_s_first": 0.5578,
+[2026-11-30 22:26:01]   "loop_s_per_image_excl_first": 0.3215,
+[2026-11-30 22:26:01]   "windows_per_image": [
+[2026-11-30 22:26:01]     1
+[2026-11-30 22:26:01]   ],
+[2026-11-30 22:26:01]   "mean_coverage": 1.0,
+[2026-11-30 22:26:01]   "frac_px_multi_covered": 0.0,
+[2026-11-30 22:26:01]   "forward_s_per_image": 0.3057
+[2026-11-30 22:26:01] }
+[2026-11-30 22:26:01] == done. images: /home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring/./results/E11a_p3_smoke_test/2026-11-30_22-24-09/GoPro
+[2026-11-30 22:26:03] input 1x3x256x256, GFLOPs = multiply-adds / 1e9 (convention of the papers)
+[2026-11-30 22:26:03] model        params (M)     GFLOPs
+[2026-11-30 22:26:03] /home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/smoke_config.yml: 3.121 M params, 17.13 GFLOPs
+[2026-11-30 22:26:03] wrote /home/tungp/DiHoc/CV/BTL/runs/E11a_p3_smoke_test/2026-11-30_22-24-09/complexity.json
+[2026-11-30 22:26:04] {
+[2026-11-30 22:26:04]   "name": "smoke_E13_small_plainFFN",
+[2026-11-30 22:26:04]   "psnr": 27.729292038532034,
+[2026-11-30 22:26:04]   "ssim_basicsr": 0.8809442073106766,
+[2026-11-30 22:26:04]   "params_M": 3.121,
+[2026-11-30 22:26:04]   "gflops_256": 17.13,
+[2026-11-30 22:26:04]   "train_iters": 400,
+[2026-11-30 22:26:04]   "l_pix_last1000": 0.0378275
+[2026-11-30 22:26:04] }
+[2026-11-30 22:26:04] == done. checkpoints: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/smoke_E13_small_plainFFN/models

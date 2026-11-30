@@ -1,0 +1,13 @@
+{
+  "exp_id": "E11a_p3_smoke_test",
+  "attempt": "2026-11-30_22-18-46",
+  "start": "2026-11-30T22:18:48+07:00",
+  "end": "2026-11-30T22:21:17+07:00",
+  "duration_s": 149,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "100",
+  "resume_from": null,
+  "note": "smoke test 400 iters (E11 config), NOT a result",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer"
+}

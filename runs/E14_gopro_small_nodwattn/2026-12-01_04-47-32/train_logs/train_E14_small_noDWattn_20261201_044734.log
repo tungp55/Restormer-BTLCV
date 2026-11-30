@@ -1,0 +1,836 @@
+2026-12-01 04:47:34,800 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+68dc6ac
+	PyTorch: 2.5.1+cu124
+	TorchVision: 0.20.1+cu124
+2026-12-01 04:47:34,800 INFO: 
+  name: E14_small_noDWattn
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 100
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      dataroot_gt: ./Motion_Deblurring/Datasets/train/GoPro/target_crops
+      dataroot_lq: ./Motion_Deblurring/Datasets/train/GoPro/input_crops
+      geometric_augs: True
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 8
+      mini_batch_sizes: [8]
+      iters: [20000]
+      gt_size: 128
+      gt_sizes: [128]
+      dataset_enlarge_ratio: 1
+      prefetch_mode: None
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: ./Motion_Deblurring/Datasets/val/GoPro_sub100/target_crops
+      dataroot_lq: ./Motion_Deblurring/Datasets/val/GoPro_sub100/input_crops
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RestormerNoDWAttn
+    inp_channels: 3
+    out_channels: 3
+    dim: 24
+    num_blocks: [2, 3, 3, 4]
+    num_refinement_blocks: 2
+    heads: [1, 2, 4, 8]
+    ffn_expansion_factor: 2.66
+    bias: False
+    LayerNorm_type: WithBias
+    dual_pixel_task: False
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: /home/tungp/DiHoc/CV/BTL/Restormer
+    experiments_root: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/E14_small_noDWattn
+    models: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/E14_small_noDWattn/models
+    training_states: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/E14_small_noDWattn/training_states
+    log: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/E14_small_noDWattn
+    visualization: /home/tungp/DiHoc/CV/BTL/Restormer/experiments/E14_small_noDWattn/visualization
+  ]
+  train:[
+    total_iter: 20000
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [6000, 14000]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: False
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: AdamW
+      lr: 0.0003
+      weight_decay: 0.0001
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 8
+    val_freq: 2000.0
+    save_img: False
+    rgb2bgr: True
+    use_image: True
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 100
+    save_checkpoint_freq: 2000.0
+    use_tb_logger: True
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+
+2026-12-01 04:47:36,096 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-12-01 04:47:36,097 INFO: Training statistics:
+	Number of train images: 16824
+	Dataset enlarge ratio: 1
+	Batch size per gpu: 8
+	World size (gpu number): 1
+	Require iter number per epoch: 2103
+	Total epochs: 10; iters: 20000.
+2026-12-01 04:47:36,099 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-12-01 04:47:36,099 INFO: Number of val images/folders in ValSet: 100
+2026-12-01 04:47:36,350 INFO: Network: RestormerNoDWAttn, with parameters: 3,762,686
+2026-12-01 04:47:36,350 INFO: RestormerNoDWAttn(
+  (patch_embed): OverlapPatchEmbed(
+    (proj): Conv2d(3, 24, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+  )
+  (encoder_level1): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(24, 72, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(24, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(24, 126, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(126, 126, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=126, bias=False)
+        (project_out): Conv2d(63, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(24, 72, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(24, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(24, 126, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(126, 126, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=126, bias=False)
+        (project_out): Conv2d(63, 24, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (down1_2): Downsample(
+    (body): Sequential(
+      (0): Conv2d(24, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): PixelUnshuffle(downscale_factor=2)
+    )
+  )
+  (encoder_level2): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (2): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (down2_3): Downsample(
+    (body): Sequential(
+      (0): Conv2d(48, 24, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): PixelUnshuffle(downscale_factor=2)
+    )
+  )
+  (encoder_level3): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(96, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(510, 510, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=510, bias=False)
+        (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(96, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(510, 510, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=510, bias=False)
+        (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (2): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(96, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(510, 510, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=510, bias=False)
+        (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (down3_4): Downsample(
+    (body): Sequential(
+      (0): Conv2d(96, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): PixelUnshuffle(downscale_factor=2)
+    )
+  )
+  (latent): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(192, 1020, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(1020, 1020, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1020, bias=False)
+        (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(192, 1020, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(1020, 1020, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1020, bias=False)
+        (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (2): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(192, 1020, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(1020, 1020, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1020, bias=False)
+        (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (3): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(192, 576, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(192, 1020, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(1020, 1020, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1020, bias=False)
+        (project_out): Conv2d(510, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (up4_3): Upsample(
+    (body): Sequential(
+      (0): Conv2d(192, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): PixelShuffle(upscale_factor=2)
+    )
+  )
+  (reduce_chan_level3): Conv2d(192, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+  (decoder_level3): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(96, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(510, 510, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=510, bias=False)
+        (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(96, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(510, 510, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=510, bias=False)
+        (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (2): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(96, 510, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(510, 510, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=510, bias=False)
+        (project_out): Conv2d(255, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (up3_2): Upsample(
+    (body): Sequential(
+      (0): Conv2d(96, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): PixelShuffle(upscale_factor=2)
+    )
+  )
+  (reduce_chan_level2): Conv2d(96, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+  (decoder_level2): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (2): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (up2_1): Upsample(
+    (body): Sequential(
+      (0): Conv2d(48, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): PixelShuffle(upscale_factor=2)
+    )
+  )
+  (decoder_level1): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (refinement): Sequential(
+    (0): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+    (1): TransformerBlock(
+      (norm1): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (attn): Attention(
+        (qkv): Conv2d(48, 144, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (qkv_dwconv): Identity()
+        (project_out): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+      (norm2): LayerNorm(
+        (body): WithBias_LayerNorm()
+      )
+      (ffn): FeedForward(
+        (project_in): Conv2d(48, 254, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (dwconv): Conv2d(254, 254, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=254, bias=False)
+        (project_out): Conv2d(127, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (output): Conv2d(48, 3, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+)
+2026-12-01 04:47:36,351 INFO: Model [ImageCleanModel] is created.
+2026-12-01 04:47:36,388 INFO: Start training from epoch: 0, iter: 0
+2026-12-01 04:47:36,560 INFO: 
+ Updating Patch_Size to 128 and Batch_Size to 8 
+
+2026-12-01 04:48:03,983 INFO: [E14_s..][epoch:  0, iter:     100, lr:(3.000e-04,)] [eta: 1:30:44, time (data): 0.260 (0.001)] l_pix: 5.4091e-02 
+2026-12-01 04:48:30,077 INFO: [E14_s..][epoch:  0, iter:     200, lr:(3.000e-04,)] [eta: 1:28:12, time (data): 0.262 (0.001)] l_pix: 2.8418e-02 
+2026-12-01 04:48:56,191 INFO: [E14_s..][epoch:  0, iter:     300, lr:(3.000e-04,)] [eta: 1:27:05, time (data): 0.261 (0.001)] l_pix: 3.8528e-02 
+2026-12-01 04:49:22,322 INFO: [E14_s..][epoch:  0, iter:     400, lr:(3.000e-04,)] [eta: 1:26:19, time (data): 0.261 (0.001)] l_pix: 2.3632e-02 
+2026-12-01 04:49:48,519 INFO: [E14_s..][epoch:  0, iter:     500, lr:(3.000e-04,)] [eta: 1:25:44, time (data): 0.261 (0.002)] l_pix: 3.7771e-02 
+2026-12-01 04:50:14,689 INFO: [E14_s..][epoch:  0, iter:     600, lr:(3.000e-04,)] [eta: 1:25:10, time (data): 0.262 (0.001)] l_pix: 3.5339e-02 
+2026-12-01 04:50:40,874 INFO: [E14_s..][epoch:  0, iter:     700, lr:(3.000e-04,)] [eta: 1:24:40, time (data): 0.262 (0.001)] l_pix: 2.1250e-02 
+2026-12-01 04:51:07,076 INFO: [E14_s..][epoch:  0, iter:     800, lr:(3.000e-04,)] [eta: 1:24:10, time (data): 0.262 (0.001)] l_pix: 1.9532e-02 
+2026-12-01 04:51:33,314 INFO: [E14_s..][epoch:  0, iter:     900, lr:(3.000e-04,)] [eta: 1:23:43, time (data): 0.263 (0.001)] l_pix: 4.2790e-02 
+2026-12-01 04:51:59,529 INFO: [E14_s..][epoch:  0, iter:   1,000, lr:(3.000e-04,)] [eta: 1:23:15, time (data): 0.262 (0.001)] l_pix: 2.7480e-02 
+2026-12-01 04:52:25,746 INFO: [E14_s..][epoch:  0, iter:   1,100, lr:(3.000e-04,)] [eta: 1:22:47, time (data): 0.263 (0.001)] l_pix: 3.4320e-02 
+2026-12-01 04:52:51,974 INFO: [E14_s..][epoch:  0, iter:   1,200, lr:(3.000e-04,)] [eta: 1:22:20, time (data): 0.261 (0.001)] l_pix: 3.0069e-02 
+2026-12-01 04:53:18,212 INFO: [E14_s..][epoch:  0, iter:   1,300, lr:(3.000e-04,)] [eta: 1:21:53, time (data): 0.262 (0.001)] l_pix: 4.0153e-02 
+2026-12-01 04:53:44,451 INFO: [E14_s..][epoch:  0, iter:   1,400, lr:(3.000e-04,)] [eta: 1:21:26, time (data): 0.261 (0.001)] l_pix: 3.8992e-02 
+2026-12-01 04:54:10,701 INFO: [E14_s..][epoch:  0, iter:   1,500, lr:(3.000e-04,)] [eta: 1:21:00, time (data): 0.263 (0.001)] l_pix: 2.1616e-02 
+2026-12-01 04:54:36,942 INFO: [E14_s..][epoch:  0, iter:   1,600, lr:(3.000e-04,)] [eta: 1:20:33, time (data): 0.262 (0.001)] l_pix: 4.3368e-02 
+2026-12-01 04:55:03,172 INFO: [E14_s..][epoch:  0, iter:   1,700, lr:(3.000e-04,)] [eta: 1:20:06, time (data): 0.261 (0.001)] l_pix: 2.3992e-02 
+2026-12-01 04:55:29,379 INFO: [E14_s..][epoch:  0, iter:   1,800, lr:(3.000e-04,)] [eta: 1:19:39, time (data): 0.262 (0.001)] l_pix: 3.2822e-02 
+2026-12-01 04:55:55,580 INFO: [E14_s..][epoch:  0, iter:   1,900, lr:(3.000e-04,)] [eta: 1:19:13, time (data): 0.261 (0.001)] l_pix: 3.8492e-02 
+2026-12-01 04:56:21,783 INFO: [E14_s..][epoch:  0, iter:   2,000, lr:(3.000e-04,)] [eta: 1:18:46, time (data): 0.261 (0.001)] l_pix: 2.7237e-02 
+2026-12-01 04:56:21,784 INFO: Saving models and training states.
+2026-12-01 04:56:27,609 INFO: Validation ValSet,		 # psnr: 26.4348
+2026-12-01 04:56:53,924 INFO: [E14_s..][epoch:  0, iter:   2,100, lr:(3.000e-04,)] [eta: 1:19:10, time (data): 0.263 (0.001)] l_pix: 4.4010e-02 
+2026-12-01 04:57:20,319 INFO: [E14_s..][epoch:  1, iter:   2,200, lr:(3.000e-04,)] [eta: 1:18:42, time (data): 0.261 (0.001)] l_pix: 1.8911e-02 
+2026-12-01 04:57:46,537 INFO: [E14_s..][epoch:  1, iter:   2,300, lr:(3.000e-04,)] [eta: 1:18:13, time (data): 0.263 (0.001)] l_pix: 2.1367e-02 
+2026-12-01 04:58:12,764 INFO: [E14_s..][epoch:  1, iter:   2,400, lr:(3.000e-04,)] [eta: 1:17:44, time (data): 0.262 (0.001)] l_pix: 3.0402e-02 
+2026-12-01 04:58:39,009 INFO: [E14_s..][epoch:  1, iter:   2,500, lr:(3.000e-04,)] [eta: 1:17:16, time (data): 0.263 (0.001)] l_pix: 2.6295e-02 
+2026-12-01 04:59:05,252 INFO: [E14_s..][epoch:  1, iter:   2,600, lr:(3.000e-04,)] [eta: 1:16:48, time (data): 0.262 (0.001)] l_pix: 2.9060e-02 
+2026-12-01 04:59:31,487 INFO: [E14_s..][epoch:  1, iter:   2,700, lr:(3.000e-04,)] [eta: 1:16:20, time (data): 0.262 (0.001)] l_pix: 4.0174e-02 
+2026-12-01 04:59:57,710 INFO: [E14_s..][epoch:  1, iter:   2,800, lr:(3.000e-04,)] [eta: 1:15:52, time (data): 0.263 (0.001)] l_pix: 2.5722e-02 
+2026-12-01 05:00:23,930 INFO: [E14_s..][epoch:  1, iter:   2,900, lr:(3.000e-04,)] [eta: 1:15:24, time (data): 0.262 (0.001)] l_pix: 2.1777e-02 
+2026-12-01 05:00:50,179 INFO: [E14_s..][epoch:  1, iter:   3,000, lr:(3.000e-04,)] [eta: 1:14:56, time (data): 0.262 (0.001)] l_pix: 4.4490e-02 
+2026-12-01 05:01:16,410 INFO: [E14_s..][epoch:  1, iter:   3,100, lr:(3.000e-04,)] [eta: 1:14:28, time (data): 0.262 (0.001)] l_pix: 2.8609e-02 
+2026-12-01 05:01:42,648 INFO: [E14_s..][epoch:  1, iter:   3,200, lr:(3.000e-04,)] [eta: 1:14:01, time (data): 0.262 (0.001)] l_pix: 3.6659e-02 
+2026-12-01 05:02:08,881 INFO: [E14_s..][epoch:  1, iter:   3,300, lr:(3.000e-04,)] [eta: 1:13:33, time (data): 0.262 (0.001)] l_pix: 4.1656e-02 
+2026-12-01 05:02:35,124 INFO: [E14_s..][epoch:  1, iter:   3,400, lr:(3.000e-04,)] [eta: 1:13:06, time (data): 0.263 (0.001)] l_pix: 3.7405e-02 
+2026-12-01 05:03:01,369 INFO: [E14_s..][epoch:  1, iter:   3,500, lr:(3.000e-04,)] [eta: 1:12:39, time (data): 0.262 (0.001)] l_pix: 2.3994e-02 
+2026-12-01 05:03:27,602 INFO: [E14_s..][epoch:  1, iter:   3,600, lr:(3.000e-04,)] [eta: 1:12:12, time (data): 0.262 (0.001)] l_pix: 4.0534e-02 
+2026-12-01 05:03:53,817 INFO: [E14_s..][epoch:  1, iter:   3,700, lr:(3.000e-04,)] [eta: 1:11:44, time (data): 0.263 (0.001)] l_pix: 3.6800e-02 
+2026-12-01 05:04:20,031 INFO: [E14_s..][epoch:  1, iter:   3,800, lr:(3.000e-04,)] [eta: 1:11:17, time (data): 0.262 (0.001)] l_pix: 3.2838e-02 
+2026-12-01 05:04:46,239 INFO: [E14_s..][epoch:  1, iter:   3,900, lr:(3.000e-04,)] [eta: 1:10:50, time (data): 0.262 (0.001)] l_pix: 3.5802e-02 
+2026-12-01 05:05:12,474 INFO: [E14_s..][epoch:  1, iter:   4,000, lr:(3.000e-04,)] [eta: 1:10:23, time (data): 0.262 (0.001)] l_pix: 2.9615e-02 
+2026-12-01 05:05:12,474 INFO: Saving models and training states.
+2026-12-01 05:05:17,612 INFO: Validation ValSet,		 # psnr: 26.6402
+2026-12-01 05:05:43,975 INFO: [E14_s..][epoch:  1, iter:   4,100, lr:(3.000e-04,)] [eta: 1:10:16, time (data): 0.262 (0.001)] l_pix: 3.3418e-02 
+2026-12-01 05:06:10,208 INFO: [E14_s..][epoch:  1, iter:   4,200, lr:(3.000e-04,)] [eta: 1:09:48, time (data): 0.262 (0.001)] l_pix: 2.5054e-02 
+2026-12-01 05:06:36,628 INFO: [E14_s..][epoch:  2, iter:   4,300, lr:(3.000e-04,)] [eta: 1:09:22, time (data): 0.262 (0.001)] l_pix: 1.7368e-02 
+2026-12-01 05:07:02,867 INFO: [E14_s..][epoch:  2, iter:   4,400, lr:(3.000e-04,)] [eta: 1:08:54, time (data): 0.262 (0.001)] l_pix: 2.2634e-02 
+2026-12-01 05:07:29,107 INFO: [E14_s..][epoch:  2, iter:   4,500, lr:(3.000e-04,)] [eta: 1:08:27, time (data): 0.263 (0.001)] l_pix: 5.3264e-02 
+2026-12-01 05:07:55,336 INFO: [E14_s..][epoch:  2, iter:   4,600, lr:(3.000e-04,)] [eta: 1:07:59, time (data): 0.263 (0.001)] l_pix: 3.1754e-02 
+2026-12-01 05:08:21,557 INFO: [E14_s..][epoch:  2, iter:   4,700, lr:(3.000e-04,)] [eta: 1:07:32, time (data): 0.261 (0.001)] l_pix: 2.4911e-02 
+2026-12-01 05:08:47,776 INFO: [E14_s..][epoch:  2, iter:   4,800, lr:(3.000e-04,)] [eta: 1:07:05, time (data): 0.264 (0.001)] l_pix: 1.9101e-02 
+2026-12-01 05:09:13,998 INFO: [E14_s..][epoch:  2, iter:   4,900, lr:(3.000e-04,)] [eta: 1:06:37, time (data): 0.263 (0.001)] l_pix: 2.6458e-02 
+2026-12-01 05:09:40,228 INFO: [E14_s..][epoch:  2, iter:   5,000, lr:(3.000e-04,)] [eta: 1:06:10, time (data): 0.261 (0.001)] l_pix: 3.2490e-02 
+2026-12-01 05:10:06,501 INFO: [E14_s..][epoch:  2, iter:   5,100, lr:(3.000e-04,)] [eta: 1:05:43, time (data): 0.263 (0.001)] l_pix: 2.8932e-02 
+2026-12-01 05:10:32,752 INFO: [E14_s..][epoch:  2, iter:   5,200, lr:(3.000e-04,)] [eta: 1:05:16, time (data): 0.264 (0.001)] l_pix: 3.1157e-02 
+2026-12-01 05:10:59,000 INFO: [E14_s..][epoch:  2, iter:   5,300, lr:(3.000e-04,)] [eta: 1:04:49, time (data): 0.262 (0.001)] l_pix: 2.6888e-02 
+2026-12-01 05:11:25,265 INFO: [E14_s..][epoch:  2, iter:   5,400, lr:(3.000e-04,)] [eta: 1:04:22, time (data): 0.262 (0.001)] l_pix: 2.9079e-02 
+2026-12-01 05:11:51,534 INFO: [E14_s..][epoch:  2, iter:   5,500, lr:(3.000e-04,)] [eta: 1:03:55, time (data): 0.263 (0.001)] l_pix: 2.9880e-02 
+2026-12-01 05:12:17,804 INFO: [E14_s..][epoch:  2, iter:   5,600, lr:(3.000e-04,)] [eta: 1:03:28, time (data): 0.262 (0.001)] l_pix: 3.2410e-02 
+2026-12-01 05:12:44,058 INFO: [E14_s..][epoch:  2, iter:   5,700, lr:(3.000e-04,)] [eta: 1:03:01, time (data): 0.263 (0.001)] l_pix: 3.7752e-02 
+2026-12-01 05:13:10,304 INFO: [E14_s..][epoch:  2, iter:   5,800, lr:(3.000e-04,)] [eta: 1:02:34, time (data): 0.263 (0.001)] l_pix: 2.2447e-02 
+2026-12-01 05:13:36,541 INFO: [E14_s..][epoch:  2, iter:   5,900, lr:(3.000e-04,)] [eta: 1:02:07, time (data): 0.262 (0.001)] l_pix: 2.2980e-02 
+2026-12-01 05:14:02,774 INFO: [E14_s..][epoch:  2, iter:   6,000, lr:(3.000e-04,)] [eta: 1:01:40, time (data): 0.261 (0.001)] l_pix: 2.0280e-02 
+2026-12-01 05:14:02,774 INFO: Saving models and training states.
+2026-12-01 05:14:07,911 INFO: Validation ValSet,		 # psnr: 27.1429
+2026-12-01 05:14:34,312 INFO: [E14_s..][epoch:  2, iter:   6,100, lr:(3.000e-04,)] [eta: 1:01:25, time (data): 0.262 (0.001)] l_pix: 2.5407e-02 
+2026-12-01 05:15:00,568 INFO: [E14_s..][epoch:  2, iter:   6,200, lr:(2.999e-04,)] [eta: 1:00:58, time (data): 0.262 (0.001)] l_pix: 3.6292e-02 
+2026-12-01 05:15:26,837 INFO: [E14_s..][epoch:  2, iter:   6,300, lr:(2.997e-04,)] [eta: 1:00:31, time (data): 0.263 (0.001)] l_pix: 2.5358e-02 
+2026-12-01 05:15:53,295 INFO: [E14_s..][epoch:  3, iter:   6,400, lr:(2.994e-04,)] [eta: 1:00:05, time (data): 0.262 (0.001)] l_pix: 1.8709e-02 
+2026-12-01 05:16:19,567 INFO: [E14_s..][epoch:  3, iter:   6,500, lr:(2.991e-04,)] [eta: 0:59:38, time (data): 0.263 (0.001)] l_pix: 1.8408e-02 
+2026-12-01 05:16:45,828 INFO: [E14_s..][epoch:  3, iter:   6,600, lr:(2.987e-04,)] [eta: 0:59:11, time (data): 0.263 (0.001)] l_pix: 2.8281e-02 
+2026-12-01 05:17:12,095 INFO: [E14_s..][epoch:  3, iter:   6,700, lr:(2.982e-04,)] [eta: 0:58:44, time (data): 0.263 (0.001)] l_pix: 2.0780e-02 
+2026-12-01 05:17:38,368 INFO: [E14_s..][epoch:  3, iter:   6,800, lr:(2.976e-04,)] [eta: 0:58:17, time (data): 0.261 (0.001)] l_pix: 2.4636e-02 
+2026-12-01 05:18:04,648 INFO: [E14_s..][epoch:  3, iter:   6,900, lr:(2.970e-04,)] [eta: 0:57:50, time (data): 0.263 (0.001)] l_pix: 3.7103e-02 
+2026-12-01 05:18:30,924 INFO: [E14_s..][epoch:  3, iter:   7,000, lr:(2.963e-04,)] [eta: 0:57:23, time (data): 0.263 (0.001)] l_pix: 3.3561e-02 
+2026-12-01 05:18:57,213 INFO: [E14_s..][epoch:  3, iter:   7,100, lr:(2.955e-04,)] [eta: 0:56:56, time (data): 0.264 (0.001)] l_pix: 3.5850e-02 
+2026-12-01 05:19:23,526 INFO: [E14_s..][epoch:  3, iter:   7,200, lr:(2.946e-04,)] [eta: 0:56:29, time (data): 0.264 (0.001)] l_pix: 1.6313e-02 
+2026-12-01 05:19:49,816 INFO: [E14_s..][epoch:  3, iter:   7,300, lr:(2.937e-04,)] [eta: 0:56:02, time (data): 0.265 (0.001)] l_pix: 1.9118e-02 
+2026-12-01 05:20:16,087 INFO: [E14_s..][epoch:  3, iter:   7,400, lr:(2.927e-04,)] [eta: 0:55:36, time (data): 0.263 (0.001)] l_pix: 5.2173e-02 
+2026-12-01 05:20:42,349 INFO: [E14_s..][epoch:  3, iter:   7,500, lr:(2.916e-04,)] [eta: 0:55:09, time (data): 0.263 (0.001)] l_pix: 3.3639e-02 
+2026-12-01 05:21:08,600 INFO: [E14_s..][epoch:  3, iter:   7,600, lr:(2.905e-04,)] [eta: 0:54:42, time (data): 0.262 (0.001)] l_pix: 1.6242e-02 
+2026-12-01 05:21:34,855 INFO: [E14_s..][epoch:  3, iter:   7,700, lr:(2.893e-04,)] [eta: 0:54:15, time (data): 0.262 (0.001)] l_pix: 3.1831e-02 
+2026-12-01 05:22:01,127 INFO: [E14_s..][epoch:  3, iter:   7,800, lr:(2.880e-04,)] [eta: 0:53:48, time (data): 0.263 (0.001)] l_pix: 2.9401e-02 
+2026-12-01 05:22:27,385 INFO: [E14_s..][epoch:  3, iter:   7,900, lr:(2.866e-04,)] [eta: 0:53:22, time (data): 0.263 (0.001)] l_pix: 3.3225e-02 
+2026-12-01 05:22:53,657 INFO: [E14_s..][epoch:  3, iter:   8,000, lr:(2.852e-04,)] [eta: 0:52:55, time (data): 0.264 (0.001)] l_pix: 3.4141e-02 
+2026-12-01 05:22:53,661 INFO: Saving models and training states.
+2026-12-01 05:22:58,867 INFO: Validation ValSet,		 # psnr: 27.3974
+2026-12-01 05:23:25,285 INFO: [E14_s..][epoch:  3, iter:   8,100, lr:(2.837e-04,)] [eta: 0:52:36, time (data): 0.264 (0.001)] l_pix: 3.6020e-02 
+2026-12-01 05:23:51,575 INFO: [E14_s..][epoch:  3, iter:   8,200, lr:(2.822e-04,)] [eta: 0:52:09, time (data): 0.262 (0.001)] l_pix: 3.3679e-02 
+2026-12-01 05:24:17,855 INFO: [E14_s..][epoch:  3, iter:   8,300, lr:(2.805e-04,)] [eta: 0:51:42, time (data): 0.262 (0.001)] l_pix: 2.8290e-02 
+2026-12-01 05:24:44,138 INFO: [E14_s..][epoch:  3, iter:   8,400, lr:(2.789e-04,)] [eta: 0:51:15, time (data): 0.264 (0.001)] l_pix: 3.0282e-02 
+2026-12-01 05:25:10,609 INFO: [E14_s..][epoch:  4, iter:   8,500, lr:(2.771e-04,)] [eta: 0:50:49, time (data): 0.264 (0.001)] l_pix: 3.7610e-02 
+2026-12-01 05:25:36,880 INFO: [E14_s..][epoch:  4, iter:   8,600, lr:(2.753e-04,)] [eta: 0:50:22, time (data): 0.262 (0.001)] l_pix: 4.4482e-02 
+2026-12-01 05:26:03,154 INFO: [E14_s..][epoch:  4, iter:   8,700, lr:(2.734e-04,)] [eta: 0:49:55, time (data): 0.264 (0.001)] l_pix: 1.7464e-02 
+2026-12-01 05:26:29,425 INFO: [E14_s..][epoch:  4, iter:   8,800, lr:(2.715e-04,)] [eta: 0:49:28, time (data): 0.263 (0.001)] l_pix: 2.6410e-02 
+2026-12-01 05:26:55,700 INFO: [E14_s..][epoch:  4, iter:   8,900, lr:(2.695e-04,)] [eta: 0:49:01, time (data): 0.265 (0.001)] l_pix: 1.3286e-02 
+2026-12-01 05:27:21,969 INFO: [E14_s..][epoch:  4, iter:   9,000, lr:(2.674e-04,)] [eta: 0:48:35, time (data): 0.263 (0.001)] l_pix: 1.9356e-02 
+2026-12-01 05:27:48,231 INFO: [E14_s..][epoch:  4, iter:   9,100, lr:(2.653e-04,)] [eta: 0:48:08, time (data): 0.262 (0.001)] l_pix: 3.0766e-02 
+2026-12-01 05:28:14,502 INFO: [E14_s..][epoch:  4, iter:   9,200, lr:(2.631e-04,)] [eta: 0:47:41, time (data): 0.263 (0.001)] l_pix: 2.0732e-02 
+2026-12-01 05:28:40,792 INFO: [E14_s..][epoch:  4, iter:   9,300, lr:(2.609e-04,)] [eta: 0:47:14, time (data): 0.262 (0.001)] l_pix: 1.8277e-02 
+2026-12-01 05:29:07,047 INFO: [E14_s..][epoch:  4, iter:   9,400, lr:(2.586e-04,)] [eta: 0:46:48, time (data): 0.264 (0.001)] l_pix: 2.0119e-02 
+2026-12-01 05:29:33,289 INFO: [E14_s..][epoch:  4, iter:   9,500, lr:(2.562e-04,)] [eta: 0:46:21, time (data): 0.263 (0.002)] l_pix: 2.8353e-02 
+2026-12-01 05:29:59,515 INFO: [E14_s..][epoch:  4, iter:   9,600, lr:(2.538e-04,)] [eta: 0:45:54, time (data): 0.262 (0.001)] l_pix: 2.9449e-02 
+2026-12-01 05:30:25,744 INFO: [E14_s..][epoch:  4, iter:   9,700, lr:(2.514e-04,)] [eta: 0:45:27, time (data): 0.262 (0.001)] l_pix: 2.7892e-02 
+2026-12-01 05:30:51,969 INFO: [E14_s..][epoch:  4, iter:   9,800, lr:(2.489e-04,)] [eta: 0:45:01, time (data): 0.262 (0.001)] l_pix: 2.9139e-02 
+2026-12-01 05:31:18,169 INFO: [E14_s..][epoch:  4, iter:   9,900, lr:(2.463e-04,)] [eta: 0:44:34, time (data): 0.262 (0.001)] l_pix: 2.9193e-02 
+2026-12-01 05:31:44,374 INFO: [E14_s..][epoch:  4, iter:  10,000, lr:(2.437e-04,)] [eta: 0:44:07, time (data): 0.262 (0.001)] l_pix: 4.7434e-02 
+2026-12-01 05:31:44,374 INFO: Saving models and training states.
+2026-12-01 05:31:49,518 INFO: Validation ValSet,		 # psnr: 27.8336
+2026-12-01 05:32:15,734 INFO: [E14_s..][epoch:  4, iter:  10,100, lr:(2.411e-04,)] [eta: 0:43:45, time (data): 0.262 (0.001)] l_pix: 4.2922e-02 
+2026-12-01 05:32:41,935 INFO: [E14_s..][epoch:  4, iter:  10,200, lr:(2.384e-04,)] [eta: 0:43:18, time (data): 0.262 (0.001)] l_pix: 2.8471e-02 
+2026-12-01 05:33:08,146 INFO: [E14_s..][epoch:  4, iter:  10,300, lr:(2.357e-04,)] [eta: 0:42:52, time (data): 0.262 (0.001)] l_pix: 4.8391e-02 
+2026-12-01 05:33:34,342 INFO: [E14_s..][epoch:  4, iter:  10,400, lr:(2.329e-04,)] [eta: 0:42:25, time (data): 0.263 (0.001)] l_pix: 1.7282e-02 
+2026-12-01 05:34:00,542 INFO: [E14_s..][epoch:  4, iter:  10,500, lr:(2.301e-04,)] [eta: 0:41:58, time (data): 0.262 (0.001)] l_pix: 2.9990e-02 
+2026-12-01 05:34:26,956 INFO: [E14_s..][epoch:  5, iter:  10,600, lr:(2.272e-04,)] [eta: 0:41:31, time (data): 0.263 (0.001)] l_pix: 2.2127e-02 
+2026-12-01 05:34:53,175 INFO: [E14_s..][epoch:  5, iter:  10,700, lr:(2.243e-04,)] [eta: 0:41:05, time (data): 0.263 (0.002)] l_pix: 2.4175e-02 
+2026-12-01 05:35:19,416 INFO: [E14_s..][epoch:  5, iter:  10,800, lr:(2.214e-04,)] [eta: 0:40:38, time (data): 0.262 (0.001)] l_pix: 2.0679e-02 
+2026-12-01 05:35:45,629 INFO: [E14_s..][epoch:  5, iter:  10,900, lr:(2.184e-04,)] [eta: 0:40:11, time (data): 0.262 (0.001)] l_pix: 2.8678e-02 
+2026-12-01 05:36:11,843 INFO: [E14_s..][epoch:  5, iter:  11,000, lr:(2.154e-04,)] [eta: 0:39:44, time (data): 0.261 (0.001)] l_pix: 3.0611e-02 
+2026-12-01 05:36:38,053 INFO: [E14_s..][epoch:  5, iter:  11,100, lr:(2.124e-04,)] [eta: 0:39:18, time (data): 0.262 (0.001)] l_pix: 1.7774e-02 
+2026-12-01 05:37:04,271 INFO: [E14_s..][epoch:  5, iter:  11,200, lr:(2.093e-04,)] [eta: 0:38:51, time (data): 0.262 (0.001)] l_pix: 2.5562e-02 
+2026-12-01 05:37:30,509 INFO: [E14_s..][epoch:  5, iter:  11,300, lr:(2.062e-04,)] [eta: 0:38:24, time (data): 0.262 (0.002)] l_pix: 4.0882e-02 
+2026-12-01 05:37:56,719 INFO: [E14_s..][epoch:  5, iter:  11,400, lr:(2.031e-04,)] [eta: 0:37:58, time (data): 0.262 (0.001)] l_pix: 2.3107e-02 
+2026-12-01 05:38:22,928 INFO: [E14_s..][epoch:  5, iter:  11,500, lr:(1.999e-04,)] [eta: 0:37:31, time (data): 0.261 (0.001)] l_pix: 2.2793e-02 
+2026-12-01 05:38:49,144 INFO: [E14_s..][epoch:  5, iter:  11,600, lr:(1.967e-04,)] [eta: 0:37:04, time (data): 0.261 (0.001)] l_pix: 3.5890e-02 
+2026-12-01 05:39:15,358 INFO: [E14_s..][epoch:  5, iter:  11,700, lr:(1.935e-04,)] [eta: 0:36:37, time (data): 0.263 (0.001)] l_pix: 2.3690e-02 
+2026-12-01 05:39:41,586 INFO: [E14_s..][epoch:  5, iter:  11,800, lr:(1.903e-04,)] [eta: 0:36:11, time (data): 0.262 (0.001)] l_pix: 3.1676e-02 
+2026-12-01 05:40:07,808 INFO: [E14_s..][epoch:  5, iter:  11,900, lr:(1.871e-04,)] [eta: 0:35:44, time (data): 0.261 (0.001)] l_pix: 2.6038e-02 
+2026-12-01 05:40:34,026 INFO: [E14_s..][epoch:  5, iter:  12,000, lr:(1.838e-04,)] [eta: 0:35:18, time (data): 0.263 (0.001)] l_pix: 3.1344e-02 
+2026-12-01 05:40:34,027 INFO: Saving models and training states.
+2026-12-01 05:40:39,111 INFO: Validation ValSet,		 # psnr: 28.1989
+2026-12-01 05:41:05,361 INFO: [E14_s..][epoch:  5, iter:  12,100, lr:(1.805e-04,)] [eta: 0:34:54, time (data): 0.262 (0.001)] l_pix: 3.5868e-02 
+2026-12-01 05:41:31,590 INFO: [E14_s..][epoch:  5, iter:  12,200, lr:(1.772e-04,)] [eta: 0:34:27, time (data): 0.261 (0.001)] l_pix: 2.3428e-02 
+2026-12-01 05:41:57,827 INFO: [E14_s..][epoch:  5, iter:  12,300, lr:(1.739e-04,)] [eta: 0:34:01, time (data): 0.262 (0.001)] l_pix: 2.6764e-02 
+2026-12-01 05:42:24,076 INFO: [E14_s..][epoch:  5, iter:  12,400, lr:(1.706e-04,)] [eta: 0:33:34, time (data): 0.262 (0.001)] l_pix: 2.2668e-02 
+2026-12-01 05:42:50,320 INFO: [E14_s..][epoch:  5, iter:  12,500, lr:(1.673e-04,)] [eta: 0:33:07, time (data): 0.261 (0.001)] l_pix: 1.7040e-02 
+2026-12-01 05:43:16,582 INFO: [E14_s..][epoch:  5, iter:  12,600, lr:(1.639e-04,)] [eta: 0:32:41, time (data): 0.264 (0.001)] l_pix: 2.8574e-02 
+2026-12-01 05:43:43,047 INFO: [E14_s..][epoch:  6, iter:  12,700, lr:(1.606e-04,)] [eta: 0:32:14, time (data): 0.261 (0.001)] l_pix: 2.5709e-02 
+2026-12-01 05:44:09,293 INFO: [E14_s..][epoch:  6, iter:  12,800, lr:(1.572e-04,)] [eta: 0:31:48, time (data): 0.261 (0.001)] l_pix: 2.2994e-02 
+2026-12-01 05:44:35,520 INFO: [E14_s..][epoch:  6, iter:  12,900, lr:(1.539e-04,)] [eta: 0:31:21, time (data): 0.262 (0.001)] l_pix: 2.6559e-02 
+2026-12-01 05:45:01,764 INFO: [E14_s..][epoch:  6, iter:  13,000, lr:(1.505e-04,)] [eta: 0:30:54, time (data): 0.264 (0.001)] l_pix: 2.5675e-02 
+2026-12-01 05:45:28,008 INFO: [E14_s..][epoch:  6, iter:  13,100, lr:(1.472e-04,)] [eta: 0:30:28, time (data): 0.262 (0.001)] l_pix: 2.5730e-02 
+2026-12-01 05:45:54,265 INFO: [E14_s..][epoch:  6, iter:  13,200, lr:(1.438e-04,)] [eta: 0:30:01, time (data): 0.262 (0.001)] l_pix: 2.4345e-02 
+2026-12-01 05:46:20,535 INFO: [E14_s..][epoch:  6, iter:  13,300, lr:(1.405e-04,)] [eta: 0:29:34, time (data): 0.263 (0.001)] l_pix: 1.9815e-02 
+2026-12-01 05:46:46,811 INFO: [E14_s..][epoch:  6, iter:  13,400, lr:(1.371e-04,)] [eta: 0:29:08, time (data): 0.291 (0.001)] l_pix: 1.8351e-02 
+2026-12-01 05:47:13,062 INFO: [E14_s..][epoch:  6, iter:  13,500, lr:(1.338e-04,)] [eta: 0:28:41, time (data): 0.263 (0.001)] l_pix: 3.3673e-02 
+2026-12-01 05:47:39,314 INFO: [E14_s..][epoch:  6, iter:  13,600, lr:(1.305e-04,)] [eta: 0:28:15, time (data): 0.263 (0.001)] l_pix: 2.2415e-02 
+2026-12-01 05:48:05,543 INFO: [E14_s..][epoch:  6, iter:  13,700, lr:(1.271e-04,)] [eta: 0:27:48, time (data): 0.263 (0.001)] l_pix: 1.5063e-02 
+2026-12-01 05:48:31,766 INFO: [E14_s..][epoch:  6, iter:  13,800, lr:(1.238e-04,)] [eta: 0:27:21, time (data): 0.262 (0.001)] l_pix: 1.9358e-02 
+2026-12-01 05:48:57,984 INFO: [E14_s..][epoch:  6, iter:  13,900, lr:(1.205e-04,)] [eta: 0:26:55, time (data): 0.262 (0.001)] l_pix: 3.2396e-02 
+2026-12-01 05:49:24,199 INFO: [E14_s..][epoch:  6, iter:  14,000, lr:(1.173e-04,)] [eta: 0:26:28, time (data): 0.262 (0.001)] l_pix: 2.4569e-02 
+2026-12-01 05:49:24,199 INFO: Saving models and training states.
+2026-12-01 05:49:29,360 INFO: Validation ValSet,		 # psnr: 28.4963
+2026-12-01 05:49:55,596 INFO: [E14_s..][epoch:  6, iter:  14,100, lr:(1.140e-04,)] [eta: 0:26:04, time (data): 0.263 (0.001)] l_pix: 1.9757e-02 
+2026-12-01 05:50:21,806 INFO: [E14_s..][epoch:  6, iter:  14,200, lr:(1.108e-04,)] [eta: 0:25:37, time (data): 0.262 (0.001)] l_pix: 1.9289e-02 
+2026-12-01 05:50:48,025 INFO: [E14_s..][epoch:  6, iter:  14,300, lr:(1.075e-04,)] [eta: 0:25:10, time (data): 0.262 (0.001)] l_pix: 1.7661e-02 
+2026-12-01 05:51:14,264 INFO: [E14_s..][epoch:  6, iter:  14,400, lr:(1.043e-04,)] [eta: 0:24:44, time (data): 0.262 (0.001)] l_pix: 3.7817e-02 
+2026-12-01 05:51:40,526 INFO: [E14_s..][epoch:  6, iter:  14,500, lr:(1.012e-04,)] [eta: 0:24:17, time (data): 0.262 (0.001)] l_pix: 2.2118e-02 
+2026-12-01 05:52:06,794 INFO: [E14_s..][epoch:  6, iter:  14,600, lr:(9.800e-05,)] [eta: 0:23:51, time (data): 0.262 (0.001)] l_pix: 3.2222e-02 
+2026-12-01 05:52:33,067 INFO: [E14_s..][epoch:  6, iter:  14,700, lr:(9.487e-05,)] [eta: 0:23:24, time (data): 0.263 (0.001)] l_pix: 2.5105e-02 
+2026-12-01 05:52:59,515 INFO: [E14_s..][epoch:  7, iter:  14,800, lr:(9.177e-05,)] [eta: 0:22:58, time (data): 0.263 (0.002)] l_pix: 2.3502e-02 
+2026-12-01 05:53:25,767 INFO: [E14_s..][epoch:  7, iter:  14,900, lr:(8.870e-05,)] [eta: 0:22:31, time (data): 0.261 (0.001)] l_pix: 2.8318e-02 
+2026-12-01 05:53:51,997 INFO: [E14_s..][epoch:  7, iter:  15,000, lr:(8.566e-05,)] [eta: 0:22:04, time (data): 0.263 (0.001)] l_pix: 2.4623e-02 
+2026-12-01 05:54:18,231 INFO: [E14_s..][epoch:  7, iter:  15,100, lr:(8.266e-05,)] [eta: 0:21:38, time (data): 0.262 (0.001)] l_pix: 1.8655e-02 
+2026-12-01 05:54:44,464 INFO: [E14_s..][epoch:  7, iter:  15,200, lr:(7.969e-05,)] [eta: 0:21:11, time (data): 0.262 (0.001)] l_pix: 1.5092e-02 
+2026-12-01 05:55:10,715 INFO: [E14_s..][epoch:  7, iter:  15,300, lr:(7.675e-05,)] [eta: 0:20:45, time (data): 0.262 (0.001)] l_pix: 1.9580e-02 
+2026-12-01 05:55:36,981 INFO: [E14_s..][epoch:  7, iter:  15,400, lr:(7.385e-05,)] [eta: 0:20:18, time (data): 0.262 (0.001)] l_pix: 1.0816e-02 
+2026-12-01 05:56:03,268 INFO: [E14_s..][epoch:  7, iter:  15,500, lr:(7.099e-05,)] [eta: 0:19:51, time (data): 0.262 (0.001)] l_pix: 2.6919e-02 
+2026-12-01 05:56:29,571 INFO: [E14_s..][epoch:  7, iter:  15,600, lr:(6.817e-05,)] [eta: 0:19:25, time (data): 0.263 (0.001)] l_pix: 2.8678e-02 
+2026-12-01 05:56:55,843 INFO: [E14_s..][epoch:  7, iter:  15,700, lr:(6.539e-05,)] [eta: 0:18:58, time (data): 0.262 (0.001)] l_pix: 1.6230e-02 
+2026-12-01 05:57:22,088 INFO: [E14_s..][epoch:  7, iter:  15,800, lr:(6.265e-05,)] [eta: 0:18:32, time (data): 0.261 (0.001)] l_pix: 2.9383e-02 
+2026-12-01 05:57:48,324 INFO: [E14_s..][epoch:  7, iter:  15,900, lr:(5.996e-05,)] [eta: 0:18:05, time (data): 0.262 (0.001)] l_pix: 2.3439e-02 
+2026-12-01 05:58:14,550 INFO: [E14_s..][epoch:  7, iter:  16,000, lr:(5.731e-05,)] [eta: 0:17:39, time (data): 0.264 (0.001)] l_pix: 2.7713e-02 
+2026-12-01 05:58:14,550 INFO: Saving models and training states.
+2026-12-01 05:58:19,667 INFO: Validation ValSet,		 # psnr: 28.7146
+2026-12-01 05:58:45,896 INFO: [E14_s..][epoch:  7, iter:  16,100, lr:(5.471e-05,)] [eta: 0:17:13, time (data): 0.262 (0.001)] l_pix: 1.9983e-02 
+2026-12-01 05:59:12,100 INFO: [E14_s..][epoch:  7, iter:  16,200, lr:(5.216e-05,)] [eta: 0:16:47, time (data): 0.262 (0.001)] l_pix: 2.9980e-02 
+2026-12-01 05:59:38,306 INFO: [E14_s..][epoch:  7, iter:  16,300, lr:(4.966e-05,)] [eta: 0:16:20, time (data): 0.263 (0.001)] l_pix: 3.5724e-02 
+2026-12-01 06:00:04,518 INFO: [E14_s..][epoch:  7, iter:  16,400, lr:(4.721e-05,)] [eta: 0:15:54, time (data): 0.262 (0.001)] l_pix: 3.3757e-02 
+2026-12-01 06:00:30,726 INFO: [E14_s..][epoch:  7, iter:  16,500, lr:(4.481e-05,)] [eta: 0:15:27, time (data): 0.262 (0.001)] l_pix: 1.6370e-02 
+2026-12-01 06:00:56,940 INFO: [E14_s..][epoch:  7, iter:  16,600, lr:(4.247e-05,)] [eta: 0:15:01, time (data): 0.261 (0.001)] l_pix: 2.5573e-02 
+2026-12-01 06:01:23,141 INFO: [E14_s..][epoch:  7, iter:  16,700, lr:(4.017e-05,)] [eta: 0:14:34, time (data): 0.261 (0.001)] l_pix: 3.4074e-02 
+2026-12-01 06:01:49,333 INFO: [E14_s..][epoch:  7, iter:  16,800, lr:(3.794e-05,)] [eta: 0:14:07, time (data): 0.261 (0.001)] l_pix: 3.5541e-02 
+2026-12-01 06:02:15,726 INFO: [E14_s..][epoch:  8, iter:  16,900, lr:(3.576e-05,)] [eta: 0:13:41, time (data): 0.263 (0.001)] l_pix: 2.2797e-02 
+2026-12-01 06:02:41,935 INFO: [E14_s..][epoch:  8, iter:  17,000, lr:(3.364e-05,)] [eta: 0:13:14, time (data): 0.261 (0.001)] l_pix: 3.5377e-02 
+2026-12-01 06:03:08,139 INFO: [E14_s..][epoch:  8, iter:  17,100, lr:(3.157e-05,)] [eta: 0:12:48, time (data): 0.263 (0.001)] l_pix: 1.7289e-02 
+2026-12-01 06:03:34,335 INFO: [E14_s..][epoch:  8, iter:  17,200, lr:(2.957e-05,)] [eta: 0:12:21, time (data): 0.262 (0.001)] l_pix: 2.5696e-02 
+2026-12-01 06:04:00,537 INFO: [E14_s..][epoch:  8, iter:  17,300, lr:(2.763e-05,)] [eta: 0:11:55, time (data): 0.262 (0.001)] l_pix: 1.4726e-02 
+2026-12-01 06:04:26,745 INFO: [E14_s..][epoch:  8, iter:  17,400, lr:(2.575e-05,)] [eta: 0:11:28, time (data): 0.262 (0.001)] l_pix: 2.0792e-02 
+2026-12-01 06:04:52,978 INFO: [E14_s..][epoch:  8, iter:  17,500, lr:(2.393e-05,)] [eta: 0:11:02, time (data): 0.263 (0.001)] l_pix: 2.8850e-02 
+2026-12-01 06:05:19,256 INFO: [E14_s..][epoch:  8, iter:  17,600, lr:(2.218e-05,)] [eta: 0:10:35, time (data): 0.263 (0.001)] l_pix: 1.9479e-02 
+2026-12-01 06:05:45,523 INFO: [E14_s..][epoch:  8, iter:  17,700, lr:(2.049e-05,)] [eta: 0:10:09, time (data): 0.262 (0.001)] l_pix: 2.6342e-02 
+2026-12-01 06:06:11,796 INFO: [E14_s..][epoch:  8, iter:  17,800, lr:(1.887e-05,)] [eta: 0:09:42, time (data): 0.263 (0.001)] l_pix: 3.7806e-02 
+2026-12-01 06:06:38,065 INFO: [E14_s..][epoch:  8, iter:  17,900, lr:(1.731e-05,)] [eta: 0:09:15, time (data): 0.262 (0.001)] l_pix: 2.0043e-02 
+2026-12-01 06:07:04,338 INFO: [E14_s..][epoch:  8, iter:  18,000, lr:(1.582e-05,)] [eta: 0:08:49, time (data): 0.263 (0.002)] l_pix: 2.4944e-02 
+2026-12-01 06:07:04,338 INFO: Saving models and training states.
+2026-12-01 06:07:09,472 INFO: Validation ValSet,		 # psnr: 28.8609
+2026-12-01 06:07:35,855 INFO: [E14_s..][epoch:  8, iter:  18,100, lr:(1.440e-05,)] [eta: 0:08:23, time (data): 0.263 (0.001)] l_pix: 1.5850e-02 
+2026-12-01 06:08:02,102 INFO: [E14_s..][epoch:  8, iter:  18,200, lr:(1.304e-05,)] [eta: 0:07:56, time (data): 0.263 (0.001)] l_pix: 2.5343e-02 
+2026-12-01 06:08:28,356 INFO: [E14_s..][epoch:  8, iter:  18,300, lr:(1.176e-05,)] [eta: 0:07:30, time (data): 0.264 (0.001)] l_pix: 2.1919e-02 
+2026-12-01 06:08:54,614 INFO: [E14_s..][epoch:  8, iter:  18,400, lr:(1.054e-05,)] [eta: 0:07:03, time (data): 0.262 (0.001)] l_pix: 2.0881e-02 
+2026-12-01 06:09:20,881 INFO: [E14_s..][epoch:  8, iter:  18,500, lr:(9.401e-06,)] [eta: 0:06:37, time (data): 0.262 (0.001)] l_pix: 1.7200e-02 
+2026-12-01 06:09:47,152 INFO: [E14_s..][epoch:  8, iter:  18,600, lr:(8.327e-06,)] [eta: 0:06:10, time (data): 0.263 (0.001)] l_pix: 2.0999e-02 
+2026-12-01 06:10:13,441 INFO: [E14_s..][epoch:  8, iter:  18,700, lr:(7.326e-06,)] [eta: 0:05:44, time (data): 0.263 (0.001)] l_pix: 1.6502e-02 
+2026-12-01 06:10:39,722 INFO: [E14_s..][epoch:  8, iter:  18,800, lr:(6.396e-06,)] [eta: 0:05:17, time (data): 0.264 (0.001)] l_pix: 3.7008e-02 
+2026-12-01 06:11:06,009 INFO: [E14_s..][epoch:  8, iter:  18,900, lr:(5.540e-06,)] [eta: 0:04:51, time (data): 0.262 (0.001)] l_pix: 2.3215e-02 
+2026-12-01 06:11:32,464 INFO: [E14_s..][epoch:  9, iter:  19,000, lr:(4.756e-06,)] [eta: 0:04:24, time (data): 0.263 (0.001)] l_pix: 2.9341e-02 
+2026-12-01 06:11:58,746 INFO: [E14_s..][epoch:  9, iter:  19,100, lr:(4.045e-06,)] [eta: 0:03:58, time (data): 0.264 (0.001)] l_pix: 1.9122e-02 
+2026-12-01 06:12:25,041 INFO: [E14_s..][epoch:  9, iter:  19,200, lr:(3.409e-06,)] [eta: 0:03:31, time (data): 0.262 (0.001)] l_pix: 1.8003e-02 
+2026-12-01 06:12:51,320 INFO: [E14_s..][epoch:  9, iter:  19,300, lr:(2.846e-06,)] [eta: 0:03:05, time (data): 0.262 (0.001)] l_pix: 2.0751e-02 
+2026-12-01 06:13:17,589 INFO: [E14_s..][epoch:  9, iter:  19,400, lr:(2.358e-06,)] [eta: 0:02:38, time (data): 0.262 (0.001)] l_pix: 1.9592e-02 
+2026-12-01 06:13:43,840 INFO: [E14_s..][epoch:  9, iter:  19,500, lr:(1.944e-06,)] [eta: 0:02:12, time (data): 0.264 (0.001)] l_pix: 2.4518e-02 
+2026-12-01 06:14:10,093 INFO: [E14_s..][epoch:  9, iter:  19,600, lr:(1.605e-06,)] [eta: 0:01:45, time (data): 0.262 (0.001)] l_pix: 2.0852e-02 
+2026-12-01 06:14:36,347 INFO: [E14_s..][epoch:  9, iter:  19,700, lr:(1.341e-06,)] [eta: 0:01:19, time (data): 0.261 (0.001)] l_pix: 2.0329e-02 
+2026-12-01 06:15:02,581 INFO: [E14_s..][epoch:  9, iter:  19,800, lr:(1.152e-06,)] [eta: 0:00:52, time (data): 0.263 (0.001)] l_pix: 2.8036e-02 
+2026-12-01 06:15:28,803 INFO: [E14_s..][epoch:  9, iter:  19,900, lr:(1.038e-06,)] [eta: 0:00:26, time (data): 0.263 (0.001)] l_pix: 2.6967e-02 
+2026-12-01 06:15:55,020 INFO: [E14_s..][epoch:  9, iter:  20,000, lr:(1.000e-06,)] [eta: 0:00:00, time (data): 0.261 (0.001)] l_pix: 2.3461e-02 
+2026-12-01 06:15:55,020 INFO: Saving models and training states.
+2026-12-01 06:16:00,115 INFO: Validation ValSet,		 # psnr: 28.9281
+2026-12-01 06:16:00,116 INFO: End of training. Time consumed: 1:28:23
+2026-12-01 06:16:00,116 INFO: Save the latest model.
+2026-12-01 06:16:04,918 INFO: Validation ValSet,		 # psnr: 28.9281

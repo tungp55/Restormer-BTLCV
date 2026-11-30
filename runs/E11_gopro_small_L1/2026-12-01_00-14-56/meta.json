@@ -1,0 +1,13 @@
+{
+  "exp_id": "E11_gopro_small_L1",
+  "attempt": "2026-12-01_00-14-56",
+  "start": "2026-12-01T00:14:57+07:00",
+  "end": "2026-12-01T01:55:05+07:00",
+  "duration_s": 6008,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "200",
+  "resume_from": null,
+  "note": "E11 baseline, seed 200 (noise floor)",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer"
+}

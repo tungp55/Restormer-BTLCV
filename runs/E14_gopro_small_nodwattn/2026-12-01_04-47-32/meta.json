@@ -1,0 +1,13 @@
+{
+  "exp_id": "E14_gopro_small_nodwattn",
+  "attempt": "2026-12-01_04-47-32",
+  "start": "2026-12-01T04:47:33+07:00",
+  "end": "2026-12-01T06:18:20+07:00",
+  "duration_s": 5447,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "100",
+  "resume_from": null,
+  "note": "E14: MDTA without depthwise 3x3 on Q/K/V, seed 100",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer"
+}

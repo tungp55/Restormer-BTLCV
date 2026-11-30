@@ -1,0 +1,12 @@
+{
+  "n_log_points": 200,
+  "train_iters": 20000,
+  "n_resumes": 0,
+  "n_log_files": 1,
+  "train_time_s_last_segment": 5303,
+  "s_per_iter_median": 0.262,
+  "s_per_iter_mean": 0.26248,
+  "l_pix_last1000": 0.022163099999999998,
+  "val_psnr_last": 28.9281,
+  "val_psnr_last_iter": 20000
+}

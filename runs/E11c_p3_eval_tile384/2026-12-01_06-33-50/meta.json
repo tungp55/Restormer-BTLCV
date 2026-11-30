@@ -1,0 +1,13 @@
+{
+  "exp_id": "E11c_p3_eval_tile384",
+  "attempt": "2026-12-01_06-33-50",
+  "start": "2026-12-01T06:33:52+07:00",
+  "end": "2026-12-01T06:37:33+07:00",
+  "duration_s": 221,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "100",
+  "resume_from": null,
+  "note": "E14_small_noDWattn, final checkpoint, tile 384 overlap 64 fp32, 112 imgs (supplementary to the full-frame fp16 main eval)",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring"
+}

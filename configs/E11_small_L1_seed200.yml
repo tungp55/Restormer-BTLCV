@@ -1,0 +1,125 @@
+# P3 / E11: small Restormer (dim 24, blocks [2,3,3,4], refinement 2; 3.81 M params), L1 loss, ALL 16,824 GoPro patches,
+# fixed patch 128 x batch 8, 20k iterations, 1 GPU (RTX 4060 8 GB).  Baseline for E12-E14: the variants change exactly ONE line of this file
+# (see `diff configs/E11_small_L1.yml configs/E1x_*.yml`).  The second seed of E11 differs only in `name` and `manual_seed`.
+# Derived from Restormer/Motion_Deblurring/Options/Deblurring_Restormer.yml (see docs/05_train_smoke.md for the E02 config).
+# general settings
+name: E11_small_L1_seed200          # = experiments/<name>/ (checkpoints, logs) and tb_logger/<name>/
+model_type: ImageCleanModel
+scale: 1
+num_gpu: 1
+manual_seed: 200
+
+# dataset and data loader settings
+datasets:
+  train:
+    name: TrainSet
+    type: Dataset_PairedImage
+    dataroot_gt: ./Motion_Deblurring/Datasets/train/GoPro/target_crops     # full train set: 16,824 patches of 256x256 (random 128 crop per sample)
+    dataroot_lq: ./Motion_Deblurring/Datasets/train/GoPro/input_crops
+    geometric_augs: true
+
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+    # data loader
+    use_shuffle: true
+    num_worker_per_gpu: 4            # 14 GB RAM host: keep workers low
+    batch_size_per_gpu: 8
+
+    ### ------- Training on a single fixed patch size 128x128 (no progressive learning: it does not fit the 8 GB GPU) -------
+    mini_batch_sizes: [8]
+    iters: [20000]
+    gt_size: 128
+    gt_sizes: [128]
+    ### ------------------------------------------------------------------------------------------------------------------
+
+    dataset_enlarge_ratio: 1
+    prefetch_mode: ~
+
+  val:                               # monitoring only (cheap): 100 crops 256x256; no checkpoint is selected with it
+    name: ValSet
+    type: Dataset_PairedImage
+    dataroot_gt: ./Motion_Deblurring/Datasets/val/GoPro_sub100/target_crops
+    dataroot_lq: ./Motion_Deblurring/Datasets/val/GoPro_sub100/input_crops
+    io_backend:
+      type: disk
+
+# network structures: small Restormer
+network_g:
+  type: Restormer
+  inp_channels: 3
+  out_channels: 3
+  dim: 24
+  num_blocks: [2,3,3,4]
+  num_refinement_blocks: 2
+  heads: [1,2,4,8]
+  ffn_expansion_factor: 2.66
+  bias: False
+  LayerNorm_type: WithBias
+  dual_pixel_task: False
+
+# path
+path:
+  pretrain_network_g: ~
+  strict_load_g: true
+  resume_state: ~                    # basicsr.train resumes automatically from experiments/<name>/training_states/
+
+# training settings
+train:
+  total_iter: 20000
+  warmup_iter: -1 # no warm up
+  use_grad_clip: true
+
+  # The paper's 300k-iteration schedule (92k at 3e-4, then 208k cosine to 1e-6; 30.7% / 69.3%) scaled to 20k iterations.
+  scheduler:
+    type: CosineAnnealingRestartCyclicLR
+    periods: [6000, 14000]
+    restart_weights: [1,1]
+    eta_mins: [0.0003,0.000001]
+
+  mixing_augs:
+    mixup: false
+    mixup_beta: 1.2
+    use_identity: true
+
+  optim_g:
+    type: AdamW
+    lr: !!float 3e-4
+    weight_decay: !!float 1e-4
+    betas: [0.9, 0.999]
+
+  # losses
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1
+    reduction: mean
+
+# validation settings
+val:
+  window_size: 8
+  val_freq: !!float 2000
+  save_img: false
+  rgb2bgr: true
+  use_image: true
+  max_minibatch: 8
+
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 0
+      test_y_channel: false
+
+# logging settings
+logger:
+  print_freq: 100
+  save_checkpoint_freq: !!float 2000
+  use_tb_logger: true
+  wandb:
+    project: ~
+    resume_id: ~
+
+# dist training settings
+dist_params:
+  backend: nccl
+  port: 29500
