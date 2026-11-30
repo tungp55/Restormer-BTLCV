@@ -1,0 +1,14 @@
+{
+  "n_images": 112,
+  "loop_s_total": 274.630661004001,
+  "loop_s_per_image": 2.452059473250009,
+  "loop_s_median": 2.450087501500093,
+  "loop_s_first": 2.6079024509999726,
+  "loop_s_per_image_excl_first": 2.4506554824594686,
+  "windows_per_image": [
+    8
+  ],
+  "last_window": "partial",
+  "mean_coverage": 1.0,
+  "frac_px_multi_covered": 0.0
+}

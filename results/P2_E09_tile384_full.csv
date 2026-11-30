@@ -1,0 +1,5 @@
+config,exp,attempt,psnr_1111,psnr_999,psnr_112,ssim_basicsr_1111,ssim_basicsr_999,ssim_basicsr_112
+"E09 Restormer tile 384/64, fp32",E09_gopro_tile384_full,2026-11-30_11-59-55,33.6408,33.6561,33.5041,0.966086,0.966294,0.964237
+"E04 Restormer full-frame, fp16",E04_gopro_eval_fullframe_fp16,2026-11-29_22-10-03,32.9178,32.9279,32.8279,0.961133,0.961241,0.960174
+"E03 Restormer tile 720/64, fp32",E03_gopro_eval_pretrained,2026-11-29_17-43-43,33.2277,33.2404,33.1148,0.963268,0.963437,0.961756
+"E07 NAFNet + TLC, full-frame, fp16",E07_gopro_eval_nafnet,2026-11-30_09-01-47,33.71,33.7283,33.5472,0.96681,0.967023,0.964913

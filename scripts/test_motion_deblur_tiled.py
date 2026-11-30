@@ -14,6 +14,12 @@ Extra options (added for E04/E05):
   --full_frame            no tiling: ONE forward pass on the whole (padded) image, like test.py; --tile/--tile_overlap ignored
   --file_list FILE        only process the images whose stem (or file name) is listed, one per line ('#' = comment)
   --timing_json FILE      write per-run timing of the image loop (excludes model loading) + number of windows
+Extra option (added for E08):
+  --last_window shift|partial   what to do with the last window of an axis when the stride does not divide the length.
+                          shift (default, E03-E05): move it back so it ends at the border -> it overlaps its neighbour by
+                                MORE than --tile_overlap (e.g. tile 384 / overlap 0 on 1280 px: starts 0, 384, 768, 896).
+                          partial: keep the stride grid and clip the last window at the border (smaller last window) ->
+                                with --tile_overlap 0 the windows are strictly disjoint (no averaging at all).
 
 NOTE: tiling is NOT numerically identical to full-frame inference: Restormer's transposed attention uses
 global (per-tile) channel statistics, and borders of a tile see reflect/zero context instead of real pixels.
@@ -44,6 +50,8 @@ parser.add_argument('--tile', default=720, type=int, help='tile side in pixels (
 parser.add_argument('--tile_overlap', default=64, type=int, help='nominal overlap in pixels; stride = tile - overlap')
 parser.add_argument('--precision', default='fp32', choices=['fp32', 'fp16'],
                     help='fp16: torch.autocast(float16) around the forward pass')
+parser.add_argument('--last_window', default='shift', choices=['shift', 'partial'],
+                    help='shift: last window moved back to end at the border (default); partial: last window clipped (smaller)')
 parser.add_argument('--full_frame', action='store_true', help='no tiling: one forward pass on the whole padded image')
 parser.add_argument('--file_list', default=None, help='text file with image stems (or file names), one per line')
 parser.add_argument('--timing_json', default=None, help='write timing of the image loop here')
@@ -54,7 +62,7 @@ x = yaml.load(open('Options/Deblurring_Restormer.yml', mode='r'), Loader=yaml.CL
 x['network_g'].pop('type')
 model = Restormer(**x['network_g'])
 model.load_state_dict(torch.load(args.weights)['params'])
-_mode = 'full-frame' if args.full_frame else f'tiled: tile={args.tile} overlap={args.tile_overlap}'
+_mode = 'full-frame' if args.full_frame else f'tiled: tile={args.tile} overlap={args.tile_overlap} last_window={args.last_window}'
 print('===>Testing using weights: ', args.weights, f'| {_mode} | precision={args.precision}')
 model.cuda().eval()
 
@@ -65,31 +73,55 @@ def forward(x):
         return model(x).float()
 
 
-def starts(length, tile, stride):
-    """Window start positions covering [0, length); last window shifted back to end at the border."""
+def windows_1d(length, tile, stride):
+    """Windows [(start, size), ...] covering [0, length) along one axis. A length <= tile gives one window of that length."""
     if length <= tile:
-        return [0], length
-    s = list(range(0, length - tile, stride)) + [length - tile]
-    return s, tile
+        return [(0, length)]
+    if args.last_window == 'shift':  # last window shifted back to end at the border (E03-E05)
+        return [(p, tile) for p in list(range(0, length - tile, stride)) + [length - tile]]
+    st = [0]  # 'partial': stride grid, last window clipped at the border
+    while st[-1] + tile < length:
+        st.append(st[-1] + stride)
+    return [(p, min(tile, length - p)) for p in st]
 
 
-def ramp_1d(st, i, n, size):
-    """1D blending weights for window i of n (starts st, window size `size`)."""
+def ramp_1d(win, i):
+    """1D blending weights of window i: linear ramps over the overlap with the previous / next window (all 1 if disjoint)."""
+    st, size = win[i]
     w = np.ones(size, np.float32)
-    if i > 0:  # overlap with the previous window: [st[i], st[i-1] + size)
-        ov = st[i - 1] + size - st[i]
+    if i > 0:  # overlap with the previous window: [st, prev_end)
+        ov = win[i - 1][0] + win[i - 1][1] - st
         w[:ov] = np.minimum(w[:ov], (np.arange(ov, dtype=np.float32) + 1) / (ov + 1))
-    if i < n - 1:  # overlap with the next window: [st[i+1], st[i] + size)
-        ov = st[i] + size - st[i + 1]
+    if i < len(win) - 1:  # overlap with the next window: [next_start, end)
+        ov = st + size - win[i + 1][0]
         w[size - ov:] = np.minimum(w[size - ov:], (np.arange(ov, 0, -1, dtype=np.float32)) / (ov + 1))
     return w
+
+
+def layout(H, W):
+    """(windows along y, windows along x); all windows are the Cartesian product of the two axes."""
+    stride = args.tile - args.tile_overlap
+    return windows_1d(H, args.tile, stride), windows_1d(W, args.tile, stride)
 
 
 def n_windows(H, W):
     if args.full_frame:
         return 1
-    stride = args.tile - args.tile_overlap
-    return len(starts(H, args.tile, stride)[0]) * len(starts(W, args.tile, stride)[0])
+    wy, wx = layout(H, W)
+    return len(wy) * len(wx)
+
+
+def coverage(H, W):
+    """(mean number of windows covering a pixel, fraction of pixels covered by >= 2 windows) for an H x W image."""
+    if args.full_frame:
+        return 1.0, 0.0
+    cnt = []
+    for win, L in zip(layout(H, W), (H, W)):
+        c = np.zeros(L)
+        for p, size in win:
+            c[p:p + size] += 1
+        cnt.append(c)  # coverage count is the outer product of the two 1D counts (the windows form a grid)
+    return float(cnt[0].mean() * cnt[1].mean()), float(1 - (cnt[0] == 1).mean() * (cnt[1] == 1).mean())
 
 
 @torch.no_grad()
@@ -100,16 +132,12 @@ def restore_full(img):  # no tiling, exactly one forward pass over the whole ima
 @torch.no_grad()
 def restore_tiled(img):  # img: 1x3xHxW cuda float, H, W multiples of 8
     _, c, H, W = img.shape
-    stride = args.tile - args.tile_overlap
-    ys, th = starts(H, args.tile, stride)
-    xs, tw = starts(W, args.tile, stride)
+    wy, wx = layout(H, W)
     out = np.zeros((c, H, W), np.float32)
     acc = np.zeros((1, H, W), np.float32)
-    for iy, y0 in enumerate(ys):
-        wy = ramp_1d(ys, iy, len(ys), th)
-        for ix, x0 in enumerate(xs):
-            wx = ramp_1d(xs, ix, len(xs), tw)
-            w = (wy[:, None] * wx[None, :])[None]
+    for iy, (y0, th) in enumerate(wy):
+        for ix, (x0, tw) in enumerate(wx):
+            w = (ramp_1d(wy, iy)[:, None] * ramp_1d(wx, ix)[None, :])[None]
             patch = forward(img[:, :, y0:y0 + th, x0:x0 + tw]).cpu().numpy()[0]
             out[:, y0:y0 + th, x0:x0 + tw] += patch * w
             acc[:, y0:y0 + th, x0:x0 + tw] += w
@@ -129,7 +157,7 @@ if args.file_list:
     assert len(set(want)) == len(want), 'duplicate entries in --file_list'
     files = [by_stem[w] for w in want]
     print(f'===>--file_list {args.file_list}: {len(files)} images')
-loop_times, windows = [], set()
+loop_times, windows, cov = [], set(), set()
 with torch.no_grad():
     for file_ in tqdm(files):
         t_img = time.perf_counter()
@@ -144,6 +172,7 @@ with torch.no_grad():
         input_ = F.pad(input_, (0, padw, 0, padh), 'reflect')
 
         windows.add(n_windows(input_.shape[2], input_.shape[3]))
+        cov.add(coverage(input_.shape[2], input_.shape[3]))
         restored = (restore_full(input_) if args.full_frame else restore_tiled(input_))[:, :, :h, :w]
         restored = torch.clamp(restored, 0, 1).permute(0, 2, 3, 1).squeeze(0).numpy()
         out_path = os.path.join(result_dir, os.path.splitext(os.path.split(file_)[-1])[0] + '.png')
@@ -155,4 +184,5 @@ if args.timing_json:
     json.dump({'n_images': len(t), 'loop_s_total': float(t.sum()), 'loop_s_per_image': float(t.mean()),
                'loop_s_median': float(np.median(t)), 'loop_s_first': float(t[0]),
                'loop_s_per_image_excl_first': float(t[1:].mean()) if len(t) > 1 else float(t[0]),
-               'windows_per_image': sorted(windows)}, open(args.timing_json, 'w'), indent=2)
+               'windows_per_image': sorted(windows), 'last_window': args.last_window,
+               'mean_coverage': max(c[0] for c in cov), 'frac_px_multi_covered': max(c[1] for c in cov)}, open(args.timing_json, 'w'), indent=2)

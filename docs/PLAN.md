@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện BTL
 
-Cập nhật: 2026-11-30. Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
+Cập nhật: 2026-11-30 (P2 xong). Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
 
 ## Nguyên tắc
 
@@ -42,15 +42,21 @@ Mỗi model ghi PSNR, SSIM, số tham số, FLOPs (256×256) và thời gian/ả
 Repo baseline clone vào `BTL/baselines/<tên>/` và chỉ dùng để load kiến trúc.
 
 **Kết quả (cùng giao thức full-frame fp16, 1111 ảnh): NAFNet 33.71 > Restormer 32.92 > MPRNet 32.66 dB**, cả ba khớp số công bố ≤ 0.02 dB. NAFNet hơn Restormer +0.79 dB (CI [0.73, 0.85], 87% ảnh), với 2,5× ít FLOPs và 2,1× nhanh hơn;
-Restormer hơn MPRNet +0.26 dB (81,8% ảnh). Trên 112 ảnh, phần lớn khoảng cách NAFNet–Restormer (+0.72 dB) đi cùng với TLC (thống kê cục bộ lúc test, +0.55 dB): NAFNet + TLC ≈ Restormer tile 384 (+0.04 dB, không phân biệt được); mới là tương quan, E10 sẽ kiểm tra thêm.
+Restormer hơn MPRNet +0.26 dB (81,8% ảnh). Trên 112 ảnh, phần lớn khoảng cách NAFNet–Restormer (+0.72 dB) đi cùng với TLC (thống kê cục bộ lúc test, +0.55 dB): NAFNet + TLC ≈ Restormer tile 384 (+0.04 dB, không phân biệt được); mới là tương quan; E10 (P2) cho thấy NAFNet không TLC + tile 384 ≈ NAFNet + TLC, và E09 trên 1111 ảnh: NAFNet + TLC hơn Restormer tile 384 chỉ +0.069 dB.
 
-### P2. Củng cố kết quả tile ⏳ (Mục 4–5)
+### P2. Củng cố kết quả tile ✅ (Mục 4–5)
 
-| ID | Nội dung | Câu hỏi trả lời |
-|---|---|---|
-| E08 | Tile không chồng lấn (overlap 0), các kích thước 256/384/512/720 (112 ảnh) | Gain do cửa sổ nhỏ hay do lấy trung bình vùng chồng lấn? |
-| E09 | Tile 384/64 trên đủ 1111 ảnh | Xác nhận kết quả trên tập độc lập với tập chọn tham số |
-| E10 | Tile cho baseline (NAFNet/MPRNet) trên 112 ảnh | Hiện tượng có riêng ở Restormer (attention toàn cục) không? CNN thuần lẽ ra ít bị ảnh hưởng |
+| ID | Nội dung | Câu hỏi trả lời | Kết quả |
+|---|---|---|---|
+| E08 ✅ | Tile không chồng lấn (overlap 0), các kích thước 256/384/512/720 (112 ảnh, fp32) | Gain do cửa sổ nhỏ hay do lấy trung bình vùng chồng lấn? | "Overlap 0" với cửa sổ cuối dịch lùi vẫn còn chồng lấn (25-54% pixel ở tile 384/512; 720/0 trùng 720/64 từng bit); giảm overlap làm giảm 0.06-0.22 dB nhưng vẫn hơn full-frame +0.29 đến +0.59 dB |
+| E08b ✅ | (bổ sung) tile **rời nhau hoàn toàn** (`--last_window partial`), 112 ảnh | Như trên, tách sạch | **Cửa sổ nhỏ chiếm 50-75% gain** (tile rời nhau vẫn +0.34/+0.47/+0.40/+0.21 dB ở 256/384/512/720 so với full-frame); phần "trung bình" (+0.33/+0.21/+0.19/+0.07) thực chất vá thiệt hại sát đường nối (rời nhau mất 1.4-2.4 dB trong 8 px quanh đường nối; ≥ 64 px cách đường nối rời nhau = overlap) |
+| E09 ✅ | Tile 384/64 trên đủ 1111 ảnh | Xác nhận kết quả trên tập độc lập với tập chọn tham số | **33.641 dB / 0.9661**: +0.723 dB so với full-frame E04 (CI [+0.670, +0.776], 94,9% ảnh, 11/11 sequence), **+0.728 dB trên 999 ảnh không dùng để chọn tile 384**; hơn E03 +0.413 dB; vẫn kém NAFNet + TLC 0.069 dB (CI [+0.042, +0.097]) |
+| E10 ✅ | Tile cho baseline (NAFNet không TLC / MPRNet) trên 112 ảnh | Hiện tượng có riêng ở Restormer (attention toàn cục) không? | **Không**: tile 384/64 cho NAFNet +0.519 dB, MPRNet +0.541 dB (Restormer +0.676); tile 720/64: +0.256 / +0.300 (Restormer +0.287). Giả thuyết "CNN thuần ít bị" bị bác bỏ; cả hai baseline đều có pooling toàn cục trong channel attention. NAFNet không TLC + tile 384 ≈ NAFNet + TLC (−0.03 dB) |
+
+Chi tiết: `docs/10_tile_ablation.md`, `results/P2_*.csv`, `results/P2_summary.md`, `results/P2_E08_overlap.png`, `results/P2_E10_baselines.png`.
+
+**Kết luận P2:** gain của tiling ở thời điểm test (+0.72 dB trên 1111 ảnh) chủ yếu do **cửa sổ nhỏ hơn** (phù hợp với giả thuyết lệch thống kê toàn cục theo kênh giữa patch train và ảnh test; chưa chứng minh trực tiếp), không do ensemble ở vùng chồng, và **không riêng Restormer** (NAFNet/MPRNet cũng được lợi cùng cỡ; Restormer nhỉnh hơn +0.14-0.16 dB ở tile 384).
+Đây là cải thiện lúc suy luận, không phải model tốt hơn: số so với paper vẫn là full-frame (E04: 32.918 dB).
 
 ### P3. Thí nghiệm có train: ablation với model nhỏ ⏳ (Mục 4)
 

@@ -1,0 +1,23 @@
+{
+  "model": "mprnet",
+  "protocol": "full-frame, fp16",
+  "tlc": 0,
+  "tile": 0,
+  "tile_overlap": 0,
+  "precision": "fp16",
+  "weights": "baselines/MPRNet/Deblurring/pretrained_models/model_deblurring.pth",
+  "params_M": 20.127,
+  "gflops_256": 759.41,
+  "n_inference_images": 112,
+  "s_per_image": 1.8689,
+  "s_per_image_excl_first": 1.8682,
+  "forward_s_per_image": 1.8124,
+  "forward_s_median": 1.8127,
+  "forward_calls": 112,
+  "loop_s_total": 209.3114,
+  "peak_vram_torch_allocated_mib": 4364.9463,
+  "peak_vram_torch_reserved_mib": 5192.0,
+  "baseline_vram_nvidia_smi_mib": 41,
+  "peak_vram_nvidia_smi_mib": 5359,
+  "peak_vram_nvidia_smi_delta_mib": 5318
+}

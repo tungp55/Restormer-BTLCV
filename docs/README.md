@@ -15,6 +15,7 @@ Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được
 | [07_eval_gopro_pretrained.md](07_eval_gopro_pretrained.md) | E03: đánh giá checkpoint pretrained trên GoPro test (PSNR/SSIM, tiling vì OOM 8 GB), script đo metric |
 | [08_eval_fullframe_and_tile_sweep.md](08_eval_fullframe_and_tile_sweep.md) | E04: full-frame fp16 trên 1111 ảnh (32.918 dB, khớp paper); E05: quét tile 256-720 + fp16 trên tập con 112 ảnh, kiểm định ghép cặp |
 | [09_baselines_gopro.md](09_baselines_gopro.md) | P1 (E06, E07): MPRNet 32.658 dB, NAFNet-w64 33.710 dB (full-frame fp16, 1111 ảnh, cùng giao thức E04), params/GFLOPs, đóng góp của TLC, kiểm định ghép cặp; checkpoint baseline |
+| [10_tile_ablation.md](10_tile_ablation.md) | P2 (E08, E08b, E09, E10): tile không chồng lấn (cửa sổ nhỏ chiếm 50-75% gain; phần "trung bình" thực ra là vá đường nối), tile 384/64 trên 1111 ảnh (33.641 dB, +0.72 dB so với full-frame, +0.73 dB trên 999 ảnh độc lập), tiling cho NAFNet/MPRNet (+0.52/+0.54 dB ở tile 384: gain cùng cỡ Restormer, bác bỏ giả thuyết "CNN không bị"); `results/P2_*` |
 
 ## Cấu trúc thư mục BTL
 
@@ -39,4 +40,5 @@ BTL/
 - [x] Đánh giá pretrained trên GoPro test (PSNR/SSIM) + baseline (xem 07; tiled 720/64: 33.23 dB, SSIM 0.963).
 - [x] Full-frame fp16 (E04: 32.918 dB, SSIM 0.9611, khớp paper) và quét kích thước tile (E05: tile ≤ 512 hơn full-frame ~+0.6 dB), xem 08.
 - [x] Baseline P1 (xem 09): MPRNet 32.658 dB, NAFNet-w64 + TLC 33.710 dB, Restormer 32.918 dB (cùng giao thức full-frame fp16, 1111 ảnh); cả ba khớp số công bố ≤ 0.02 dB.
+- [x] P2 (xem 10): tile không chồng lấn, tile 384/64 trên 1111 ảnh (33.641 dB), tiling cho baseline; gain của tiling chủ yếu do cửa sổ nhỏ hơn và không riêng Restormer.
 - [ ] Thí nghiệm ablation với model nhỏ.

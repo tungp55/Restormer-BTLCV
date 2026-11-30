@@ -1,0 +1,11 @@
+{
+  "forward_calls": 672,
+  "forward_s_total": 269.5893143430112,
+  "forward_s_mean": 0.40117457491519526,
+  "forward_s_median": 0.30521711649998906,
+  "forward_s_first": 0.8578857660013455,
+  "forward_s_mean_excl_first": 0.4004939323055289,
+  "peak_vram_torch_allocated_mib": 2381.41650390625,
+  "peak_vram_torch_reserved_mib": 3198.0,
+  "wall_s": 280.92832705600085
+}
