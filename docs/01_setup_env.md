@@ -65,3 +65,16 @@ python basicsr/train.py -opt <file.yml> --launcher none
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name())"
 python -c "from basicsr.models.archs.restormer_arch import Restormer; print('ok')"
 ```
+
+## 1.6. Thư viện thêm cho baseline (P1)
+
+```bash
+pip install fvcore ptflops          # chỉ để đối chiếu cách đếm FLOPs (fvcore 0.1.5.post20221221, ptflops 0.7.5)
+```
+
+- Số FLOPs chính thức của báo cáo lấy từ `scripts/model_complexity.py` (`torch.utils.flop_counter.FlopCounterMode`, không cần gói ngoài);
+  `fvcore` cho kết quả khớp (Restormer 154.88, MPRNet 760.0, NAFNet 63.09 GFLOPs ở 256×256; xem [09](09_baselines_gopro.md)). `ptflops` chỉ được thử một lần.
+- **Không chạy ptflops / đếm FLOPs trên CPU với Restormer ở 256×256:** tiến trình dùng > 4,6 GB RAM, trên máy 14 GB đang mở VSCode thì kernel kill (OOM) tiến trình. Mọi phép đếm FLOPs chạy trên GPU.
+- MPRNet và NAFNet được clone vào `baselines/` (không sửa code; URL, commit, nguồn checkpoint, SHA-256: `baselines/README.md`). Cả hai chỉ dùng để nạp kiến trúc qua `scripts/baseline_models.py`,
+  nên **không cài thêm** gói nào của hai repo (không `pip install` NAFNet/basicsr của NAFNet, vì trùng tên với `basicsr` của Restormer).
+

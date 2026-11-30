@@ -1,0 +1,8 @@
+{
+  "restormer_params_M": 26.127,
+  "restormer_gflops_256": 154.88,
+  "mprnet_params_M": 20.127,
+  "mprnet_gflops_256": 759.41,
+  "nafnet_params_M": 67.889,
+  "nafnet_gflops_256": 63.05
+}

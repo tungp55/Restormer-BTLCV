@@ -1,0 +1,6 @@
+config,exp_id,n,psnr,ssim_basicsr
+"NAFNet TLC, full-frame fp16 (= E07)",E07_gopro_eval_nafnet,112,33.5472,0.9649
+"NAFNet noTLC, full-frame fp16",E07c_gopro_eval_nafnet_noTLC_subset112,112,32.9985,0.9617
+"NAFNet TLC, full-frame fp32",E07d_gopro_eval_nafnet_fp32_subset112,112,33.5475,0.9649
+Restormer full-frame fp16 (= E04),E04_gopro_eval_fullframe_fp16,112,32.8279,0.9602
+MPRNet full-frame fp16 (= E06),E06_gopro_eval_mprnet,112,32.5119,0.9567

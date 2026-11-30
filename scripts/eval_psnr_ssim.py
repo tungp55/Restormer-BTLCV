@@ -15,6 +15,7 @@ Usage:
     python scripts/eval_psnr_ssim.py --pred_dir P --gt_dir G [--input_dir I] [--out_dir D] [--file_list L]
 --file_list L : text file with image stems (or file names), one per line; only these images are evaluated
                 (pred/gt/input dirs may contain more files; every listed stem must exist in all of them).
+--paper_psnr / --paper_ssim : published numbers used for the *_delta_vs_paper keys (default: Restormer's 32.92 / 0.961).
 Writes D/per_image.csv and D/metrics.json (flat). D defaults to $RUN_DIR.
 """
 import argparse
@@ -138,7 +139,10 @@ def main():
     ap.add_argument('--skip_basicsr', action='store_true', help='skip basicsr SSIM (needs GPU)')
     ap.add_argument('--extra_json', default=None, help='flat JSON merged into metrics.json')
     ap.add_argument('--file_list', default=None, help='evaluate only the stems listed in this text file (one per line)')
+    ap.add_argument('--paper_psnr', type=float, default=PAPER['paper_psnr'], help='published PSNR of the evaluated model (default: Restormer)')
+    ap.add_argument('--paper_ssim', type=float, default=PAPER['paper_ssim'], help='published SSIM of the evaluated model (default: Restormer)')
     args = ap.parse_args()
+    PAPER.update(paper_psnr=args.paper_psnr, paper_ssim=args.paper_ssim)
     if not args.out_dir:
         sys.exit('--out_dir is required when $RUN_DIR is not set')
     os.makedirs(args.out_dir, exist_ok=True)

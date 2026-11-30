@@ -14,6 +14,7 @@ Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được
 | [06_checkpoints.md](06_checkpoints.md) | Tải 12 checkpoint pretrained từ mirror Hugging Face, kiểm tra load `strict=True` |
 | [07_eval_gopro_pretrained.md](07_eval_gopro_pretrained.md) | E03: đánh giá checkpoint pretrained trên GoPro test (PSNR/SSIM, tiling vì OOM 8 GB), script đo metric |
 | [08_eval_fullframe_and_tile_sweep.md](08_eval_fullframe_and_tile_sweep.md) | E04: full-frame fp16 trên 1111 ảnh (32.918 dB, khớp paper); E05: quét tile 256-720 + fp16 trên tập con 112 ảnh, kiểm định ghép cặp |
+| [09_baselines_gopro.md](09_baselines_gopro.md) | P1 (E06, E07): MPRNet 32.658 dB, NAFNet-w64 33.710 dB (full-frame fp16, 1111 ảnh, cùng giao thức E04), params/GFLOPs, đóng góp của TLC, kiểm định ghép cặp; checkpoint baseline |
 
 ## Cấu trúc thư mục BTL
 
@@ -21,14 +22,15 @@ Các bước đã chạy, theo thứ tự. Mỗi file ghi lệnh chạy được
 BTL/
 ├── instruction.txt          # đề bài
 ├── docs/                    # (thư mục này) hướng dẫn từng bước
-├── scripts/                 # script tự viết (organize, subset, benchmark, eval)
+├── scripts/                 # script tự viết (organize, subset, benchmark, eval, baseline)
 ├── configs/                 # YAML config tự tạo
 ├── runs/                    # mỗi experiment một thư mục, mỗi lần chạy một attempt (xem 00)
 ├── results/experiments.csv  # bảng tổng mọi attempt
 ├── patches/                 # thay đổi so với Restormer upstream
 ├── logs/                    # log thô cài đặt / tải dữ liệu (không vào git)
 ├── Restormer/               # repo gốc swz30/Restormer (đã sửa nhỏ, xem 01)
-└── image-deblurring/        # repo tham khảo hamzafer/image-deblurring (chỉ đọc)
+├── image-deblurring/        # repo tham khảo hamzafer/image-deblurring (chỉ đọc)
+└── baselines/               # MPRNet, NAFNet (không sửa; chỉ README.md vào git, xem 09)
 ```
 
 ## Việc còn lại
@@ -36,4 +38,5 @@ BTL/
 - [x] Tải checkpoint `motion_deblurring.pth` bằng trình duyệt (xem 02, 06).
 - [x] Đánh giá pretrained trên GoPro test (PSNR/SSIM) + baseline (xem 07; tiled 720/64: 33.23 dB, SSIM 0.963).
 - [x] Full-frame fp16 (E04: 32.918 dB, SSIM 0.9611, khớp paper) và quét kích thước tile (E05: tile ≤ 512 hơn full-frame ~+0.6 dB), xem 08.
+- [x] Baseline P1 (xem 09): MPRNet 32.658 dB, NAFNet-w64 + TLC 33.710 dB, Restormer 32.918 dB (cùng giao thức full-frame fp16, 1111 ảnh); cả ba khớp số công bố ≤ 0.02 dB.
 - [ ] Thí nghiệm ablation với model nhỏ.

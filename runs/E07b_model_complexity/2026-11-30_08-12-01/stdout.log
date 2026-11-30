@@ -1,0 +1,6 @@
+[2026-11-30 08:12:05] input 1x3x256x256, GFLOPs = multiply-adds / 1e9 (convention of the papers)
+[2026-11-30 08:12:05] model        params (M)     GFLOPs
+[2026-11-30 08:12:05] restormer         26.13     154.88
+[2026-11-30 08:12:05] mprnet            20.13     759.41
+[2026-11-30 08:12:05] nafnet            67.89      63.05
+[2026-11-30 08:12:05] wrote /home/tungp/DiHoc/CV/BTL/runs/E07b_model_complexity/2026-11-30_08-12-01/metrics.json

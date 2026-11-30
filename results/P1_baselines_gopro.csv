@@ -1,0 +1,5 @@
+model,protocol,exp_id,attempt,n_images,psnr,ssim_basicsr,ssim_skimage,published_psnr,published_ssim,psnr_minus_published,params_M,gflops_256,s_per_image,forward_s_per_image,vram_torch_alloc_mib,vram_nvidia_smi_mib,input_psnr
+Restormer,"full-frame, fp16",E04_gopro_eval_fullframe_fp16,2026-11-29_22-10-03,1111,32.9178,0.9611,0.9398,32.92,0.961,-0.0022,26.127,154.88,1.4078,1.2982,4315.4414,5854,25.6401
+Restormer,"tiled 720/64, fp32",E03_gopro_eval_pretrained,2026-11-29_17-43-43,1111,33.2277,0.9633,0.943,32.92,0.961,0.3077,26.127,154.88,2.9928,2.8847,4591.8794,6368,25.6401
+MPRNet,"full-frame, fp16",E06_gopro_eval_mprnet,2026-11-30_08-12-16,1111,32.658,0.9589,0.9362,32.66,0.959,-0.002,20.127,759.41,1.8729,1.8105,4364.9463,5359,25.6401
+NAFNet-w64 (TLC),"full-frame, fp16, TLC",E07_gopro_eval_nafnet,2026-11-30_09-01-47,1111,33.71,0.9668,0.9473,33.69,0.967,0.02,67.889,63.05,0.6597,0.6037,2084.7632,2613,25.6401

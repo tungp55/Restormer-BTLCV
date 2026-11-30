@@ -34,7 +34,7 @@ shift $((OPTIND - 1))
 EXP_ID="${1:?missing EXP_ID}"; shift
 [[ "${1:-}" == "--" ]] && shift
 [[ $# -gt 0 ]] || { echo "missing command after --" >&2; exit 2; }
-[[ "$EXP_ID" =~ ^E[0-9]{2,}_[A-Za-z0-9_]+$ ]] || { echo "EXP_ID must look like E03_gopro_eval" >&2; exit 2; }
+[[ "$EXP_ID" =~ ^E[0-9]{2,}[a-z]?_[A-Za-z0-9_]+$ ]] || { echo "EXP_ID must look like E03_gopro_eval" >&2; exit 2; }
 
 ATTEMPT="$(date +%Y-%m-%d_%H-%M-%S)"
 EXP_DIR="$BTL/runs/$EXP_ID"

@@ -1,0 +1,13 @@
+{
+  "exp_id": "E07_gopro_eval_nafnet",
+  "attempt": "2026-11-30_09-01-47",
+  "start": "2026-11-30T09:01:48+07:00",
+  "end": "2026-11-30T09:28:44+07:00",
+  "duration_s": 1616,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": null,
+  "resume_from": null,
+  "note": "NAFNet-width64 official GoPro ckpt; NAFNetLocal (TLC, as official test config); full-frame, fp16 autocast, all 1111 images; published 33.69/0.967",
+  "cwd": "/home/tungp/DiHoc/CV/BTL"
+}

@@ -1,0 +1,103 @@
+[2026-11-30 09:01:48] == inference: model=nafnet precision=fp16 tlc=1 tile=0 overlap=64 file_list=all -> /home/tungp/DiHoc/CV/BTL/baselines/results/E07_gopro_eval_nafnet/2026-11-30_09-01-47/GoPro | baseline VRAM 41 MiB
+[2026-11-30 09:01:50] ===> nafnet | weights /home/tungp/DiHoc/CV/BTL/baselines/NAFNet/experiments/pretrained_models/NAFNet-GoPro-width64.pth | full-frame, fp16, TLC
+[2026-11-30 09:01:50] ===> params 67.89 M, 63.05 GFLOPs (256x256)
+[2026-11-30 09:01:50] ===> 1111 images from /home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring/Datasets/test/GoPro/input -> /home/tungp/DiHoc/CV/BTL/baselines/results/E07_gopro_eval_nafnet/2026-11-30_09-01-47/GoPro
+[2026-11-30 09:14:03]   0%|          | 0/1111 [00:00<?, ?it/s]  8%|▊         | 92/1111 [01:00<11:11,  1.52it/s]  8%|▊         | 92/1111 [01:20<11:11,  1.52it/s] 16%|█▋        | 183/1111 [02:00<10:11,  1.52it/s] 16%|█▋        | 183/1111 [02:20<10:11,  1.52it/s] 25%|██▍       | 274/1111 [03:00<09:12,  1.52it/s] 25%|██▍       | 274/1111 [03:20<09:12,  1.52it/s] 33%|███▎      | 364/1111 [04:00<08:14,  1.51it/s] 33%|███▎      | 364/1111 [04:20<08:14,  1.51it/s] 41%|████      | 455/1111 [05:00<07:14,  1.51it/s] 41%|████      | 455/1111 [05:20<07:14,  1.51it/s] 49%|████▉     | 547/1111 [06:01<06:12,  1.51it/s] 49%|████▉     | 547/1111 [06:20<06:12,  1.51it/s] 57%|█████▋    | 638/1111 [07:01<05:12,  1.51it/s] 57%|█████▋    | 638/1111 [07:20<05:12,  1.51it/s] 66%|██████▌   | 729/1111 [08:01<04:12,  1.51it/s] 66%|██████▌   | 729/1111 [08:20<04:12,  1.51it/s] 74%|███████▍  | 821/1111 [09:02<03:11,  1.52it/s] 74%|███████▍  | 821/1111 [09:20<03:11,  1.52it/s] 82%|████████▏ | 912/1111 [10:02<02:11,  1.52it/s] 82%|████████▏ | 912/1111 [10:20<02:11,  1.52it/s] 90%|█████████ | 1003/1111 [11:02<01:11,  1.52it/s] 90%|█████████ | 1003/1111 [11:20<01:11,  1.52it/s] 99%|█████████▊| 1095/1111 [12:02<00:10,  1.52it/s]100%|██████████| 1111/1111 [12:12<00:00,  1.52it/s]
+[2026-11-30 09:14:04] {
+[2026-11-30 09:14:04]   "model": "nafnet",
+[2026-11-30 09:14:04]   "protocol": "full-frame, fp16, TLC",
+[2026-11-30 09:14:04]   "tlc": 1,
+[2026-11-30 09:14:04]   "tile": 0,
+[2026-11-30 09:14:04]   "tile_overlap": 0,
+[2026-11-30 09:14:04]   "precision": "fp16",
+[2026-11-30 09:14:04]   "weights": "baselines/NAFNet/experiments/pretrained_models/NAFNet-GoPro-width64.pth",
+[2026-11-30 09:14:04]   "params_M": 67.889,
+[2026-11-30 09:14:04]   "gflops_256": 63.05,
+[2026-11-30 09:14:04]   "n_inference_images": 1111,
+[2026-11-30 09:14:04]   "s_per_image": 0.6597,
+[2026-11-30 09:14:04]   "s_per_image_excl_first": 0.6597,
+[2026-11-30 09:14:04]   "forward_s_per_image": 0.6037,
+[2026-11-30 09:14:04]   "forward_s_median": 0.6036,
+[2026-11-30 09:14:04]   "forward_calls": 1111,
+[2026-11-30 09:14:04]   "loop_s_total": 732.9423,
+[2026-11-30 09:14:04]   "peak_vram_torch_allocated_mib": 2084.7632,
+[2026-11-30 09:14:04]   "peak_vram_torch_reserved_mib": 2446.0,
+[2026-11-30 09:14:04]   "baseline_vram_nvidia_smi_mib": 41,
+[2026-11-30 09:14:04]   "peak_vram_nvidia_smi_mib": 2613,
+[2026-11-30 09:14:04]   "peak_vram_nvidia_smi_delta_mib": 2572
+[2026-11-30 09:14:04] }
+[2026-11-30 09:14:04] == evaluation
+[2026-11-30 09:14:04] 1111 images | pred=/home/tungp/DiHoc/CV/BTL/baselines/results/E07_gopro_eval_nafnet/2026-11-30_09-01-47/GoPro | gt=/home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring/Datasets/test/GoPro/target | input=/home/tungp/DiHoc/CV/BTL/Restormer/Motion_Deblurring/Datasets/test/GoPro/input | workers=4
+[2026-11-30 09:14:23]   [psnr/ssim_skimage] 100/1111  (19s)
+[2026-11-30 09:14:40]   [psnr/ssim_skimage] 200/1111  (36s)
+[2026-11-30 09:14:57]   [psnr/ssim_skimage] 300/1111  (53s)
+[2026-11-30 09:15:14]   [psnr/ssim_skimage] 400/1111  (70s)
+[2026-11-30 09:15:31]   [psnr/ssim_skimage] 500/1111  (87s)
+[2026-11-30 09:15:49]   [psnr/ssim_skimage] 600/1111  (104s)
+[2026-11-30 09:16:06]   [psnr/ssim_skimage] 700/1111  (121s)
+[2026-11-30 09:16:23]   [psnr/ssim_skimage] 800/1111  (139s)
+[2026-11-30 09:16:41]   [psnr/ssim_skimage] 900/1111  (156s)
+[2026-11-30 09:16:59]   [psnr/ssim_skimage] 1000/1111  (174s)
+[2026-11-30 09:17:16]   [psnr/ssim_skimage] 1100/1111  (192s)
+[2026-11-30 09:17:18] basicsr SSIM (3D, GPU) ...
+[2026-11-30 09:18:21]   [basicsr ssim] 100/1111
+[2026-11-30 09:19:22]   [basicsr ssim] 200/1111
+[2026-11-30 09:20:24]   [basicsr ssim] 300/1111
+[2026-11-30 09:21:25]   [basicsr ssim] 400/1111
+[2026-11-30 09:22:27]   [basicsr ssim] 500/1111
+[2026-11-30 09:23:28]   [basicsr ssim] 600/1111
+[2026-11-30 09:24:30]   [basicsr ssim] 700/1111
+[2026-11-30 09:25:32]   [basicsr ssim] 800/1111
+[2026-11-30 09:26:33]   [basicsr ssim] 900/1111
+[2026-11-30 09:27:35]   [basicsr ssim] 1000/1111
+[2026-11-30 09:28:37]   [basicsr ssim] 1100/1111
+[2026-11-30 09:28:43] done: cpu 193s, basicsr 685s
+[2026-11-30 09:28:43] {
+[2026-11-30 09:28:43]   "n_images": 1111,
+[2026-11-30 09:28:43]   "psnr": 33.71002725041483,
+[2026-11-30 09:28:43]   "ssim_skimage": 0.9473308178877985,
+[2026-11-30 09:28:43]   "ssim_basicsr": 0.9668100934968565,
+[2026-11-30 09:28:43]   "n_inf_psnr": 0,
+[2026-11-30 09:28:43]   "psnr_std": 2.430556633347,
+[2026-11-30 09:28:43]   "psnr_min": 24.29632368608834,
+[2026-11-30 09:28:43]   "psnr_max": 40.88061398532367,
+[2026-11-30 09:28:43]   "psnr_median": 33.67374979528818,
+[2026-11-30 09:28:43]   "ssim_skimage_std": 0.02286194133123506,
+[2026-11-30 09:28:43]   "ssim_skimage_min": 0.8277978043527017,
+[2026-11-30 09:28:43]   "ssim_skimage_max": 0.9883659803468028,
+[2026-11-30 09:28:43]   "ssim_skimage_median": 0.9509193300400685,
+[2026-11-30 09:28:43]   "input_psnr": 25.640137742273197,
+[2026-11-30 09:28:43]   "input_ssim_skimage": 0.7903037584679243,
+[2026-11-30 09:28:43]   "input_ssim_basicsr": 0.8597473386276101,
+[2026-11-30 09:28:43]   "n_inf_input_psnr": 0,
+[2026-11-30 09:28:43]   "psnr_gain": 8.069889508141635,
+[2026-11-30 09:28:43]   "ssim_skimage_gain": 0.15702705941987416,
+[2026-11-30 09:28:43]   "n_psnr_worse_than_input": 1,
+[2026-11-30 09:28:43]   "psnr_delta_vs_paper": 0.02002725041483444,
+[2026-11-30 09:28:43]   "ssim_skimage_delta_vs_paper": -0.019669182112201478,
+[2026-11-30 09:28:43]   "ssim_basicsr_delta_vs_paper": -0.00018990650314343327,
+[2026-11-30 09:28:43]   "paper_psnr": 33.69,
+[2026-11-30 09:28:43]   "paper_ssim": 0.967,
+[2026-11-30 09:28:43]   "model": "nafnet",
+[2026-11-30 09:28:43]   "protocol": "full-frame, fp16, TLC",
+[2026-11-30 09:28:43]   "tlc": 1,
+[2026-11-30 09:28:43]   "tile": 0,
+[2026-11-30 09:28:43]   "tile_overlap": 0,
+[2026-11-30 09:28:43]   "precision": "fp16",
+[2026-11-30 09:28:43]   "weights": "baselines/NAFNet/experiments/pretrained_models/NAFNet-GoPro-width64.pth",
+[2026-11-30 09:28:43]   "params_M": 67.889,
+[2026-11-30 09:28:43]   "gflops_256": 63.05,
+[2026-11-30 09:28:43]   "n_inference_images": 1111,
+[2026-11-30 09:28:43]   "s_per_image": 0.6597,
+[2026-11-30 09:28:43]   "s_per_image_excl_first": 0.6597,
+[2026-11-30 09:28:43]   "forward_s_per_image": 0.6037,
+[2026-11-30 09:28:43]   "forward_s_median": 0.6036,
+[2026-11-30 09:28:43]   "forward_calls": 1111,
+[2026-11-30 09:28:43]   "loop_s_total": 732.9423,
+[2026-11-30 09:28:43]   "peak_vram_torch_allocated_mib": 2084.7632,
+[2026-11-30 09:28:43]   "peak_vram_torch_reserved_mib": 2446.0,
+[2026-11-30 09:28:43]   "baseline_vram_nvidia_smi_mib": 41,
+[2026-11-30 09:28:43]   "peak_vram_nvidia_smi_mib": 2613,
+[2026-11-30 09:28:43]   "peak_vram_nvidia_smi_delta_mib": 2572
+[2026-11-30 09:28:43] }
+[2026-11-30 09:28:44] == done. images: /home/tungp/DiHoc/CV/BTL/baselines/results/E07_gopro_eval_nafnet/2026-11-30_09-01-47/GoPro

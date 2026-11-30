@@ -7,6 +7,8 @@
 - **Attempt**: mỗi lần thực thi một experiment, thư mục đặt tên theo thời điểm bắt đầu
   `YYYY-mm-dd_HH-MM-SS`. **Không bao giờ ghi đè** lần chạy cũ.
 
+Tên có thể có một chữ cái thường sau số (`E07b_model_complexity`) cho thí nghiệm phụ của `E07`.
+
 Thay đổi config hoặc phương pháp → tạo **experiment mới**. Chạy lại cùng config (sau khi crash, sửa bug,
 resume, hoặc đổi seed) → **attempt mới** trong cùng experiment.
 
@@ -56,13 +58,13 @@ Lệnh bên trong có biến môi trường `$RUN_DIR` (thư mục attempt) đ�
 ## Dữ liệu nặng (không vào git)
 
 - Checkpoint và tensorboard: `Restormer/experiments/<name>/`, `Restormer/tb_logger/`
-- Ảnh output: `Restormer/<Task>/results/<EXP_ID>/` (ghi đường dẫn vào `notes.md`)
+- Ảnh output: `Restormer/<Task>/results/<EXP_ID>/` (ghi đường dẫn vào `notes.md`); của baseline: `baselines/results/<EXP_ID>/<attempt>/`
 - `logs/`: log thô của các bước cài đặt và tải dữ liệu
 
 ## Git
 
-Repo `BTL/` chỉ track `docs/ scripts/ configs/ runs/ results/ patches/`. Hai repo bên thứ ba
-(`Restormer/`, `image-deblurring/`) bị ignore. Thay đổi trong Restormer được lưu dưới dạng:
+Repo `BTL/` chỉ track `docs/ scripts/ configs/ runs/ results/ patches/` và `baselines/README.md`. Các repo bên thứ ba
+(`Restormer/`, `image-deblurring/`, `baselines/*`) bị ignore. Thay đổi trong Restormer được lưu dưới dạng:
 
 ```bash
 git -C Restormer diff > patches/restormer_local_changes.patch     # cập nhật mỗi khi sửa code Restormer

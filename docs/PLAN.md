@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện BTL
 
-Cập nhật: 2026-11-29. Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
+Cập nhật: 2026-11-30. Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
 
 ## Nguyên tắc
 
@@ -26,17 +26,23 @@ Cập nhật: 2026-11-29. Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ ch
 | E04 | Pretrained, GoPro, full-frame fp16 | **32.92 dB / 0.961, khớp paper** |
 | E05 | Quét kích thước tile (112 ảnh) | tile 384 hơn full-frame +0.68 dB |
 
-### P1. Baseline trên GoPro ⏳ (Mục 3)
+### P1. Baseline trên GoPro ✅ (Mục 3)
 
 So sánh Restormer với các model khác, **cùng giao thức** (full-frame fp16 trên 1111 ảnh, cùng script đánh giá).
 
 | ID | Model | Lý do chọn |
 |---|---|---|
-| E06 | MPRNet (CVPR 2021, cùng nhóm tác giả, CNN đa tầng) | Baseline chính trong bảng của paper Restormer |
-| E07 | NAFNet-width64 (ECCV 2022, CNN đơn giản, không attention) | Model mạnh, ra sau Restormer, đối chứng "có cần Transformer không" |
+| E06 ✅ | MPRNet (CVPR 2021, cùng nhóm tác giả, CNN đa tầng) | Baseline chính trong bảng của paper Restormer. **32.658 dB / 0.9589** (paper 32.66 / 0.959), 20.1 M params, 759 GFLOPs, 1,87 s/ảnh |
+| E07 ✅ | NAFNet-width64 + TLC (ECCV 2022, CNN đơn giản, không attention) | Model mạnh, ra sau Restormer, đối chứng "có cần Transformer không". **33.710 dB / 0.9668** (readme 33.7103 / 0.9668), 67.9 M params, 63 GFLOPs, 0,66 s/ảnh |
+| E07b ✅ | Params + GFLOPs @256² của ba model (GPU) | Restormer 26.1 M / 154.9; MPRNet 20.1 M / 759.4; NAFNet 67.9 M / 63.0 |
+| E07c ✅ | (bổ sung) NAFNet không TLC, 112 ảnh | TLC đóng góp **+0.55 dB**; không TLC vẫn hơn Restormer full-frame +0.17 dB |
+| E07d ✅ | (bổ sung) NAFNet + TLC ở fp32, 112 ảnh | fp16 vs fp32: −0.0003 dB, fp16 an toàn |
 
-Mỗi model ghi PSNR, SSIM, số tham số, FLOPs (256×256) và thời gian/ảnh → bảng chính của báo cáo.
+Mỗi model ghi PSNR, SSIM, số tham số, FLOPs (256×256) và thời gian/ảnh → bảng chính của báo cáo (`results/P1_baselines_gopro.{csv,md}`, chi tiết `docs/09_baselines_gopro.md`).
 Repo baseline clone vào `BTL/baselines/<tên>/` và chỉ dùng để load kiến trúc.
+
+**Kết quả (cùng giao thức full-frame fp16, 1111 ảnh): NAFNet 33.71 > Restormer 32.92 > MPRNet 32.66 dB**, cả ba khớp số công bố ≤ 0.02 dB. NAFNet hơn Restormer +0.79 dB (CI [0.73, 0.85], 87% ảnh), với 2,5× ít FLOPs và 2,1× nhanh hơn;
+Restormer hơn MPRNet +0.26 dB (81,8% ảnh). Trên 112 ảnh, phần lớn khoảng cách NAFNet–Restormer (+0.72 dB) đi cùng với TLC (thống kê cục bộ lúc test, +0.55 dB): NAFNet + TLC ≈ Restormer tile 384 (+0.04 dB, không phân biệt được); mới là tương quan, E10 sẽ kiểm tra thêm.
 
 ### P2. Củng cố kết quả tile ⏳ (Mục 4–5)
 

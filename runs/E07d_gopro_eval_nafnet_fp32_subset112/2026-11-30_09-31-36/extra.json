@@ -1,0 +1,23 @@
+{
+  "model": "nafnet",
+  "protocol": "full-frame, fp32, TLC",
+  "tlc": 1,
+  "tile": 0,
+  "tile_overlap": 0,
+  "precision": "fp32",
+  "weights": "baselines/NAFNet/experiments/pretrained_models/NAFNet-GoPro-width64.pth",
+  "params_M": 67.889,
+  "gflops_256": 63.05,
+  "n_inference_images": 112,
+  "s_per_image": 0.8347,
+  "s_per_image_excl_first": 0.8345,
+  "forward_s_per_image": 0.777,
+  "forward_s_median": 0.777,
+  "forward_calls": 112,
+  "loop_s_total": 93.4912,
+  "peak_vram_torch_allocated_mib": 2062.4653,
+  "peak_vram_torch_reserved_mib": 3008.0,
+  "baseline_vram_nvidia_smi_mib": 41,
+  "peak_vram_nvidia_smi_mib": 3169,
+  "peak_vram_nvidia_smi_delta_mib": 3128
+}

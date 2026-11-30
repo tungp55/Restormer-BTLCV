@@ -1,6 +1,9 @@
 # third-party repos (tracked as upstream URL + commit + patch, see patches/)
 Restormer/
 image-deblurring/
+# baseline repos + checkpoints + output images; only baselines/README.md (URL + commit + checkpoint source) is tracked
+baselines/*
+!baselines/README.md
 # raw tool logs (important ones are copied into runs/)
 logs/
 # heavy artefacts, just in case
