@@ -5,8 +5,8 @@ Bài tập lớn môn Thị giác máy tính — đề tài **Image Denoising an
 
 | | |
 |---|---|
-| Sinh viên | TODO: họ tên, MSSV |
-| Môn học / lớp / giảng viên | TODO |
+| Sinh viên | Phạm Quang Tùng |
+| Môn học / lớp | Thị giác máy tính / Khoa học máy tính 37 |
 | Repo | https://github.com/tungp55/Restormer-BTLCV (nhánh `btl`) |
 
 Toàn bộ chạy trên **một GPU laptop RTX 4060 8 GB, RAM 14 GB**. Mọi con số trong tài liệu đều truy được tới `metrics.json` / `per_image.csv` của một lần chạy (`runs/`) và dòng tương ứng trong `results/experiments.csv`.
@@ -225,7 +225,6 @@ Thời gian từng loại (GPU dùng chung, chỉ để ước lượng): đánh
 
 ## 10. Việc còn lại (điền tay)
 
-- Các chỗ `TODO` về họ tên, MSSV, môn học, giảng viên trong `README.md`, `report/report.md`, `report/slides.md`.
 - Slide Marp chưa được render và kiểm tra bố cục (Marp không có sẵn offline khi viết); nên mở thử bằng VS Code (extension Marp) trước khi trình bày.
 - P5 (denoising) chưa làm.
 

@@ -50,6 +50,6 @@ BTL/
 - [x] P2 (xem 10): tile không chồng lấn, tile 384/64 trên 1111 ảnh (33.641 dB), tiling cho baseline; gain của tiling chủ yếu do cửa sổ nhỏ hơn và không riêng Restormer.
 - [x] P3 (xem 11): ablation train với Restormer nhỏ: noise floor giữa hai seed 0.15 dB; chỉ GDFN → FFN thường (−0.33 dB) vượt noise; loss FFT và bỏ dwconv của MDTA không phân biệt được.
 - [x] P4 (xem 12): hình định tính, phân tích lỗi tile, phổ tần số, accuracy–complexity, giải thích hiện tượng tile (cơ chế còn là giả thuyết).
-- [x] P6 (xem `../README.md`, `../report/`): README gốc, báo cáo, slide Marp, hỏi đáp. Điền tay các chỗ `TODO` (họ tên, MSSV, môn, giảng viên).
+- [x] P6 (xem `../README.md`, `../report/`): README gốc, báo cáo, slide Marp, hỏi đáp.
 - [ ] P5 (denoising, tuỳ chọn): **chưa làm** (báo cáo ghi rõ là giới hạn).
 - [ ] Chưa làm (tuỳ chọn): render slide Marp (`marp`/`npx @marp-team/marp-cli` không có sẵn offline); xem lại bản PDF báo cáo sau khi sửa nội dung.

@@ -107,7 +107,7 @@ Gaussian color denoising (CBSD68, Kodak24; σ = 15/25/50) với checkpoint đã 
 | Slide | `report/slides.md` (Marp, 20 slide, có ghi chú người nói) | Mỗi tiêu chí chấm có một khối slide; hình lấy từ `results/` |
 | Chuẩn bị hỏi đáp | `report/qa_prep.md` | 23 câu hỏi dự kiến + trả lời ngắn dựa trên số liệu của nhóm |
 
-Việc để người dùng điền tay: họ tên/MSSV, tên môn, giảng viên (các chỗ `TODO` trong `README.md`, `report/report.md`, `report/slides.md`). Slide chưa được render (Marp không có sẵn offline); xem [README.md](README.md) mục "Việc còn lại".
+Thông tin sinh viên/môn/lớp đã điền (không ghi giảng viên). Slide chưa được render (Marp không có sẵn offline); xem [README.md](README.md) mục "Việc còn lại".
 
 ## Thứ tự chạy
 

@@ -21,7 +21,7 @@ style: |
 
 Tái lập · so sánh baseline · ablation có train · phân tích
 
-**Sinh viên:** TODO (họ tên, MSSV) · **Môn:** TODO · **Giảng viên:** TODO
+**Sinh viên:** Phạm Quang Tùng · **Môn:** Thị giác máy tính · **Lớp:** Khoa học máy tính 37
 
 Mã nguồn: github.com/tungp55/Restormer-BTLCV (nhánh `btl`)
 

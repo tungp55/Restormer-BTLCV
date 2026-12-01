@@ -4,9 +4,8 @@
 
 | | |
 |---|---|
-| Sinh viên | TODO: họ tên, MSSV (điền tay) |
-| Môn học / lớp | TODO: tên môn, mã lớp |
-| Giảng viên | TODO: họ tên |
+| Sinh viên | Phạm Quang Tùng |
+| Môn học / lớp | Thị giác máy tính / Khoa học máy tính 37 |
 | Mã nguồn | https://github.com/tungp55/Restormer-BTLCV (nhánh `btl`) |
 | Phạm vi | **Motion deblurring (GoPro)**. Phần denoising (P5 trong kế hoạch) **chưa làm**, xem mục 9 |
 
