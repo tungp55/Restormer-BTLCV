@@ -1,0 +1,11 @@
+[2026-12-01 08:56:36] == drunet sigmas=15,25,50 datasets=Kodak500_ffdnet_crop precision=fp32 oom_fallback=none drunet_mode=onesplit -> /home/tungp/DiHoc/CV/BTL/baselines/results/E18b_kodak500crop_drunet/2026-12-01_08-56-35
+[2026-12-01 08:56:36]                total        used        free      shared  buff/cache   available
+[2026-12-01 08:56:36] Mem:            14Gi       6.1Gi       1.3Gi       1.2Gi       8.7Gi       8.5Gi
+[2026-12-01 08:56:38] ===> drunet | /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth | params 32.64 M, 138.78 GFLOPs (256x256, +1 sigma-map channel for DRUNet) | precision fp32 oom_fallback None drunet_mode onesplit
+[2026-12-01 08:56:38] ===> sigma 15: weights /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth
+[2026-12-01 08:56:47]   Kodak500_ffdnet_crop sigma 15:  24 imgs  PSNR 35.192  SSIM 0.9287 (dpir 0.9287)  noisy 24.61 dB  fwd 0.109 s  peak 228 MiB
+[2026-12-01 08:56:48] ===> sigma 25: weights /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth
+[2026-12-01 08:56:56]   Kodak500_ffdnet_crop sigma 25:  24 imgs  PSNR 32.776  SSIM 0.8912 (dpir 0.8912)  noisy 20.18 dB  fwd 0.108 s  peak 229 MiB
+[2026-12-01 08:56:56] ===> sigma 50: weights /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth
+[2026-12-01 08:57:06]   Kodak500_ffdnet_crop sigma 50:  24 imgs  PSNR 29.720  SSIM 0.8199 (dpir 0.8199)  noisy 14.16 dB  fwd 0.109 s  peak 230 MiB
+[2026-12-01 08:57:06] wrote /home/tungp/DiHoc/CV/BTL/runs/E18b_kodak500crop_drunet/2026-12-01_08-56-35/metrics.json

@@ -1,0 +1,13 @@
+{
+  "exp_id": "E17b_gaussian_color_drunet_fullimage",
+  "attempt": "2026-12-01_08-47-59",
+  "start": "2026-12-01T08:48:00+07:00",
+  "end": "2026-12-01T08:55:26+07:00",
+  "duration_s": 446,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "0",
+  "resume_from": null,
+  "note": "DRUNet whole image in one forward (replicate pad to a multiple of 8) instead of the official quadrants; check of the inference protocol",
+  "cwd": "/home/tungp/DiHoc/CV/BTL"
+}

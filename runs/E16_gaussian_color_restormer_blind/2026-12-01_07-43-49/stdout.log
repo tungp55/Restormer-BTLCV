@@ -1,0 +1,171 @@
+[2026-12-01 07:43:50] == restormer_blind sigmas=15,25,50 datasets=CBSD68,Kodak,McMaster,Urban100 precision=fp32 oom_fallback=fp16 drunet_mode=onesplit -> /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/results/E16_gaussian_color_restormer_blind/2026-12-01_07-43-49
+[2026-12-01 07:43:50]                total        used        free      shared  buff/cache   available
+[2026-12-01 07:43:50] Mem:            14Gi       5.6Gi       3.1Gi       1.2Gi       7.4Gi       8.9Gi
+[2026-12-01 07:43:52] ===> restormer_blind | /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/pretrained_models/gaussian_color_denoising_blind.pth | params 26.11 M, 154.88 GFLOPs (256x256, +1 sigma-map channel for DRUNet) | precision fp32 oom_fallback fp16
+[2026-12-01 07:43:52] ===> sigma 15: weights /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/pretrained_models/gaussian_color_denoising_blind.pth
+[2026-12-01 07:44:30]   CBSD68    sigma 15:  68 imgs  PSNR 34.386  SSIM 0.9354 (dpir 0.9354)  noisy 24.62 dB  fwd 0.398 s  peak 1495 MiB
+[2026-12-01 07:45:04]   Kodak     sigma 15:  24 imgs  PSNR 35.440  SSIM 0.9304 (dpir 0.9304)  noisy 24.61 dB  fwd 0.989 s  peak 3512 MiB
+[2026-12-01 07:45:20]   McMaster  sigma 15:  18 imgs  PSNR 35.551  SSIM 0.9339 (dpir 0.9339)  noisy 24.61 dB  fwd 0.628 s  peak 2306 MiB
+[2026-12-01 07:45:24]   OOM in fp32 on img_002.png (768, 1024) -> retry in fp16
+[2026-12-01 07:45:32]   OOM in fp32 on img_005.png (768, 1024) -> retry in fp16
+[2026-12-01 07:45:36]   OOM in fp32 on img_006.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:45:44]   OOM in fp32 on img_009.png (796, 1024) -> retry in fp16
+[2026-12-01 07:45:48]   OOM in fp32 on img_010.png (816, 1024) -> retry in fp16
+[2026-12-01 07:45:53]   OOM in fp32 on img_012.png (768, 1024) -> retry in fp16
+[2026-12-01 07:45:56]   OOM in fp32 on img_013.png (764, 1024) -> retry in fp16
+[2026-12-01 07:46:00]   OOM in fp32 on img_014.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:46:03]   OOM in fp32 on img_015.png (772, 1024) -> retry in fp16
+[2026-12-01 07:46:07]   OOM in fp32 on img_016.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:46:11]   OOM in fp32 on img_017.png (692, 1024) -> retry in fp16
+[2026-12-01 07:46:14]   OOM in fp32 on img_018.png (768, 1024) -> retry in fp16
+[2026-12-01 07:46:20]   OOM in fp32 on img_020.png (960, 1280) -> retry in fp16
+[2026-12-01 07:46:25]   OOM in fp32 on img_021.png (1200, 796) -> retry in fp16
+[2026-12-01 07:46:31]   OOM in fp32 on img_023.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:46:37]   OOM in fp32 on img_025.png (736, 1024) -> retry in fp16
+[2026-12-01 07:46:41]   OOM in fp32 on img_026.png (768, 1024) -> retry in fp16
+[2026-12-01 07:46:44]   OOM in fp32 on img_027.png (832, 1024) -> retry in fp16
+[2026-12-01 07:47:10]   OOM in fp32 on img_037.png (1024, 740) -> retry in fp16
+[2026-12-01 07:47:13]   OOM in fp32 on img_038.png (1024, 768) -> retry in fp16
+[2026-12-01 07:47:16]   OOM in fp32 on img_039.png (1024, 768) -> retry in fp16
+[2026-12-01 07:47:22]   OOM in fp32 on img_041.png (680, 1024) -> retry in fp16
+[2026-12-01 07:47:32]   OOM in fp32 on img_045.png (768, 1024) -> retry in fp16
+[2026-12-01 07:47:41]   OOM in fp32 on img_048.png (1024, 684) -> retry in fp16
+[2026-12-01 07:47:58]   OOM in fp32 on img_055.png (768, 1024) -> retry in fp16
+[2026-12-01 07:48:02]   OOM in fp32 on img_056.png (768, 1024) -> retry in fp16
+[2026-12-01 07:48:05]   OOM in fp32 on img_057.png (724, 1024) -> retry in fp16
+[2026-12-01 07:48:21]   OOM in fp32 on img_063.png (980, 1000) -> retry in fp16
+[2026-12-01 07:48:29]   OOM in fp32 on img_066.png (864, 1024) -> retry in fp16
+[2026-12-01 07:48:36]   OOM in fp32 on img_068.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:48:40]   OOM in fp32 on img_069.png (824, 1200) -> retry in fp16
+[2026-12-01 07:48:43]   OOM in fp32 on img_070.png (768, 1024) -> retry in fp16
+[2026-12-01 07:48:46]   OOM in fp32 on img_071.png (768, 1024) -> retry in fp16
+[2026-12-01 07:48:52]   OOM in fp32 on img_073.png (764, 1024) -> retry in fp16
+[2026-12-01 07:49:06]   OOM in fp32 on img_078.png (732, 1024) -> retry in fp16
+[2026-12-01 07:49:09]   OOM in fp32 on img_079.png (768, 1024) -> retry in fp16
+[2026-12-01 07:49:12]   OOM in fp32 on img_080.png (1036, 776) -> retry in fp16
+[2026-12-01 07:49:16]   OOM in fp32 on img_081.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:49:20]   OOM in fp32 on img_082.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:49:24]   OOM in fp32 on img_083.png (1024, 1004) -> retry in fp16
+[2026-12-01 07:49:28]   OOM in fp32 on img_084.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:49:34]   OOM in fp32 on img_086.png (768, 1024) -> retry in fp16
+[2026-12-01 07:49:38]   OOM in fp32 on img_087.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:49:44]   OOM in fp32 on img_089.png (1024, 768) -> retry in fp16
+[2026-12-01 07:49:52]   OOM in fp32 on img_092.png (692, 1024) -> retry in fp16
+[2026-12-01 07:49:55]   OOM in fp32 on img_093.png (768, 1024) -> retry in fp16
+[2026-12-01 07:49:59]   OOM in fp32 on img_094.png (768, 1024) -> retry in fp16
+[2026-12-01 07:50:02]   OOM in fp32 on img_095.png (768, 1024) -> retry in fp16
+[2026-12-01 07:50:05]   OOM in fp32 on img_096.png (768, 1024) -> retry in fp16
+[2026-12-01 07:50:13]   OOM in fp32 on img_099.png (804, 1024) -> retry in fp16
+[2026-12-01 07:50:17]   OOM in fp32 on img_100.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:50:19]   Urban100  sigma 15: 100 imgs  PSNR 35.056  SSIM 0.9519 (dpir 0.9519)  noisy 24.61 dB  fwd 1.433 s  peak 6625 MiB
+[2026-12-01 07:50:53]   CBSD68    sigma 25:  68 imgs  PSNR 31.775  SSIM 0.8941 (dpir 0.8941)  noisy 20.18 dB  fwd 0.383 s  peak 1496 MiB
+[2026-12-01 07:51:27]   Kodak     sigma 25:  24 imgs  PSNR 33.023  SSIM 0.8936 (dpir 0.8936)  noisy 20.17 dB  fwd 0.970 s  peak 3512 MiB
+[2026-12-01 07:51:43]   McMaster  sigma 25:  18 imgs  PSNR 33.311  SSIM 0.9057 (dpir 0.9057)  noisy 20.18 dB  fwd 0.618 s  peak 2306 MiB
+[2026-12-01 07:51:46]   OOM in fp32 on img_002.png (768, 1024) -> retry in fp16
+[2026-12-01 07:51:55]   OOM in fp32 on img_005.png (768, 1024) -> retry in fp16
+[2026-12-01 07:51:58]   OOM in fp32 on img_006.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:52:07]   OOM in fp32 on img_009.png (796, 1024) -> retry in fp16
+[2026-12-01 07:52:10]   OOM in fp32 on img_010.png (816, 1024) -> retry in fp16
+[2026-12-01 07:52:15]   OOM in fp32 on img_012.png (768, 1024) -> retry in fp16
+[2026-12-01 07:52:18]   OOM in fp32 on img_013.png (764, 1024) -> retry in fp16
+[2026-12-01 07:52:22]   OOM in fp32 on img_014.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:52:26]   OOM in fp32 on img_015.png (772, 1024) -> retry in fp16
+[2026-12-01 07:52:29]   OOM in fp32 on img_016.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:52:33]   OOM in fp32 on img_017.png (692, 1024) -> retry in fp16
+[2026-12-01 07:52:36]   OOM in fp32 on img_018.png (768, 1024) -> retry in fp16
+[2026-12-01 07:52:43]   OOM in fp32 on img_020.png (960, 1280) -> retry in fp16
+[2026-12-01 07:52:47]   OOM in fp32 on img_021.png (1200, 796) -> retry in fp16
+[2026-12-01 07:52:53]   OOM in fp32 on img_023.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:53:00]   OOM in fp32 on img_025.png (736, 1024) -> retry in fp16
+[2026-12-01 07:53:03]   OOM in fp32 on img_026.png (768, 1024) -> retry in fp16
+[2026-12-01 07:53:07]   OOM in fp32 on img_027.png (832, 1024) -> retry in fp16
+[2026-12-01 07:53:33]   OOM in fp32 on img_037.png (1024, 740) -> retry in fp16
+[2026-12-01 07:53:36]   OOM in fp32 on img_038.png (1024, 768) -> retry in fp16
+[2026-12-01 07:53:39]   OOM in fp32 on img_039.png (1024, 768) -> retry in fp16
+[2026-12-01 07:53:44]   OOM in fp32 on img_041.png (680, 1024) -> retry in fp16
+[2026-12-01 07:53:55]   OOM in fp32 on img_045.png (768, 1024) -> retry in fp16
+[2026-12-01 07:54:03]   OOM in fp32 on img_048.png (1024, 684) -> retry in fp16
+[2026-12-01 07:54:21]   OOM in fp32 on img_055.png (768, 1024) -> retry in fp16
+[2026-12-01 07:54:25]   OOM in fp32 on img_056.png (768, 1024) -> retry in fp16
+[2026-12-01 07:54:28]   OOM in fp32 on img_057.png (724, 1024) -> retry in fp16
+[2026-12-01 07:54:44]   OOM in fp32 on img_063.png (980, 1000) -> retry in fp16
+[2026-12-01 07:54:52]   OOM in fp32 on img_066.png (864, 1024) -> retry in fp16
+[2026-12-01 07:54:59]   OOM in fp32 on img_068.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:55:03]   OOM in fp32 on img_069.png (824, 1200) -> retry in fp16
+[2026-12-01 07:55:06]   OOM in fp32 on img_070.png (768, 1024) -> retry in fp16
+[2026-12-01 07:55:09]   OOM in fp32 on img_071.png (768, 1024) -> retry in fp16
+[2026-12-01 07:55:15]   OOM in fp32 on img_073.png (764, 1024) -> retry in fp16
+[2026-12-01 07:55:28]   OOM in fp32 on img_078.png (732, 1024) -> retry in fp16
+[2026-12-01 07:55:32]   OOM in fp32 on img_079.png (768, 1024) -> retry in fp16
+[2026-12-01 07:55:35]   OOM in fp32 on img_080.png (1036, 776) -> retry in fp16
+[2026-12-01 07:55:38]   OOM in fp32 on img_081.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:55:42]   OOM in fp32 on img_082.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:55:47]   OOM in fp32 on img_083.png (1024, 1004) -> retry in fp16
+[2026-12-01 07:55:51]   OOM in fp32 on img_084.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:55:57]   OOM in fp32 on img_086.png (768, 1024) -> retry in fp16
+[2026-12-01 07:56:00]   OOM in fp32 on img_087.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:56:07]   OOM in fp32 on img_089.png (1024, 768) -> retry in fp16
+[2026-12-01 07:56:15]   OOM in fp32 on img_092.png (692, 1024) -> retry in fp16
+[2026-12-01 07:56:18]   OOM in fp32 on img_093.png (768, 1024) -> retry in fp16
+[2026-12-01 07:56:21]   OOM in fp32 on img_094.png (768, 1024) -> retry in fp16
+[2026-12-01 07:56:24]   OOM in fp32 on img_095.png (768, 1024) -> retry in fp16
+[2026-12-01 07:56:28]   OOM in fp32 on img_096.png (768, 1024) -> retry in fp16
+[2026-12-01 07:56:36]   OOM in fp32 on img_099.png (804, 1024) -> retry in fp16
+[2026-12-01 07:56:39]   OOM in fp32 on img_100.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:56:41]   Urban100  sigma 25: 100 imgs  PSNR 32.906  SSIM 0.9308 (dpir 0.9308)  noisy 20.18 dB  fwd 1.434 s  peak 6625 MiB
+[2026-12-01 07:57:16]   CBSD68    sigma 50:  68 imgs  PSNR 28.595  SSIM 0.8131 (dpir 0.8131)  noisy 14.16 dB  fwd 0.383 s  peak 1496 MiB
+[2026-12-01 07:57:49]   Kodak     sigma 50:  24 imgs  PSNR 30.001  SSIM 0.8235 (dpir 0.8235)  noisy 14.15 dB  fwd 0.968 s  peak 3512 MiB
+[2026-12-01 07:58:05]   McMaster  sigma 50:  18 imgs  PSNR 30.287  SSIM 0.8516 (dpir 0.8516)  noisy 14.16 dB  fwd 0.620 s  peak 2306 MiB
+[2026-12-01 07:58:09]   OOM in fp32 on img_002.png (768, 1024) -> retry in fp16
+[2026-12-01 07:58:17]   OOM in fp32 on img_005.png (768, 1024) -> retry in fp16
+[2026-12-01 07:58:20]   OOM in fp32 on img_006.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:58:29]   OOM in fp32 on img_009.png (796, 1024) -> retry in fp16
+[2026-12-01 07:58:32]   OOM in fp32 on img_010.png (816, 1024) -> retry in fp16
+[2026-12-01 07:58:37]   OOM in fp32 on img_012.png (768, 1024) -> retry in fp16
+[2026-12-01 07:58:40]   OOM in fp32 on img_013.png (764, 1024) -> retry in fp16
+[2026-12-01 07:58:44]   OOM in fp32 on img_014.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:58:48]   OOM in fp32 on img_015.png (772, 1024) -> retry in fp16
+[2026-12-01 07:58:51]   OOM in fp32 on img_016.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:58:55]   OOM in fp32 on img_017.png (692, 1024) -> retry in fp16
+[2026-12-01 07:58:59]   OOM in fp32 on img_018.png (768, 1024) -> retry in fp16
+[2026-12-01 07:59:05]   OOM in fp32 on img_020.png (960, 1280) -> retry in fp16
+[2026-12-01 07:59:09]   OOM in fp32 on img_021.png (1200, 796) -> retry in fp16
+[2026-12-01 07:59:16]   OOM in fp32 on img_023.png (1024, 1024) -> retry in fp16
+[2026-12-01 07:59:22]   OOM in fp32 on img_025.png (736, 1024) -> retry in fp16
+[2026-12-01 07:59:25]   OOM in fp32 on img_026.png (768, 1024) -> retry in fp16
+[2026-12-01 07:59:29]   OOM in fp32 on img_027.png (832, 1024) -> retry in fp16
+[2026-12-01 07:59:54]   OOM in fp32 on img_037.png (1024, 740) -> retry in fp16
+[2026-12-01 07:59:57]   OOM in fp32 on img_038.png (1024, 768) -> retry in fp16
+[2026-12-01 08:00:00]   OOM in fp32 on img_039.png (1024, 768) -> retry in fp16
+[2026-12-01 08:00:06]   OOM in fp32 on img_041.png (680, 1024) -> retry in fp16
+[2026-12-01 08:00:16]   OOM in fp32 on img_045.png (768, 1024) -> retry in fp16
+[2026-12-01 08:00:25]   OOM in fp32 on img_048.png (1024, 684) -> retry in fp16
+[2026-12-01 08:00:43]   OOM in fp32 on img_055.png (768, 1024) -> retry in fp16
+[2026-12-01 08:00:46]   OOM in fp32 on img_056.png (768, 1024) -> retry in fp16
+[2026-12-01 08:00:49]   OOM in fp32 on img_057.png (724, 1024) -> retry in fp16
+[2026-12-01 08:01:05]   OOM in fp32 on img_063.png (980, 1000) -> retry in fp16
+[2026-12-01 08:01:13]   OOM in fp32 on img_066.png (864, 1024) -> retry in fp16
+[2026-12-01 08:01:20]   OOM in fp32 on img_068.png (1024, 1024) -> retry in fp16
+[2026-12-01 08:01:24]   OOM in fp32 on img_069.png (824, 1200) -> retry in fp16
+[2026-12-01 08:01:27]   OOM in fp32 on img_070.png (768, 1024) -> retry in fp16
+[2026-12-01 08:01:31]   OOM in fp32 on img_071.png (768, 1024) -> retry in fp16
+[2026-12-01 08:01:36]   OOM in fp32 on img_073.png (764, 1024) -> retry in fp16
+[2026-12-01 08:01:50]   OOM in fp32 on img_078.png (732, 1024) -> retry in fp16
+[2026-12-01 08:01:54]   OOM in fp32 on img_079.png (768, 1024) -> retry in fp16
+[2026-12-01 08:01:57]   OOM in fp32 on img_080.png (1036, 776) -> retry in fp16
+[2026-12-01 08:02:00]   OOM in fp32 on img_081.png (1024, 1024) -> retry in fp16
+[2026-12-01 08:02:04]   OOM in fp32 on img_082.png (1024, 1024) -> retry in fp16
+[2026-12-01 08:02:08]   OOM in fp32 on img_083.png (1024, 1004) -> retry in fp16
+[2026-12-01 08:02:13]   OOM in fp32 on img_084.png (1024, 1024) -> retry in fp16
+[2026-12-01 08:02:19]   OOM in fp32 on img_086.png (768, 1024) -> retry in fp16
+[2026-12-01 08:02:22]   OOM in fp32 on img_087.png (1024, 1024) -> retry in fp16
+[2026-12-01 08:02:29]   OOM in fp32 on img_089.png (1024, 768) -> retry in fp16
+[2026-12-01 08:02:37]   OOM in fp32 on img_092.png (692, 1024) -> retry in fp16
+[2026-12-01 08:02:40]   OOM in fp32 on img_093.png (768, 1024) -> retry in fp16
+[2026-12-01 08:02:44]   OOM in fp32 on img_094.png (768, 1024) -> retry in fp16
+[2026-12-01 08:02:47]   OOM in fp32 on img_095.png (768, 1024) -> retry in fp16
+[2026-12-01 08:02:50]   OOM in fp32 on img_096.png (768, 1024) -> retry in fp16
+[2026-12-01 08:02:58]   OOM in fp32 on img_099.png (804, 1024) -> retry in fp16
+[2026-12-01 08:03:02]   OOM in fp32 on img_100.png (1024, 1024) -> retry in fp16
+[2026-12-01 08:03:04]   Urban100  sigma 50: 100 imgs  PSNR 30.016  SSIM 0.8894 (dpir 0.8894)  noisy 14.15 dB  fwd 1.431 s  peak 6625 MiB
+[2026-12-01 08:03:04] wrote /home/tungp/DiHoc/CV/BTL/runs/E16_gaussian_color_restormer_blind/2026-12-01_07-43-49/metrics.json

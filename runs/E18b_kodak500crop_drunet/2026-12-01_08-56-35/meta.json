@@ -1,0 +1,13 @@
+{
+  "exp_id": "E18b_kodak500crop_drunet",
+  "attempt": "2026-12-01_08-56-35",
+  "start": "2026-12-01T08:56:36+07:00",
+  "end": "2026-12-01T08:57:06+07:00",
+  "duration_s": 30,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "0",
+  "resume_from": null,
+  "note": "Kodak24 500x500 centre crop (cszn/FFDNet repo): DRUNet",
+  "cwd": "/home/tungp/DiHoc/CV/BTL"
+}

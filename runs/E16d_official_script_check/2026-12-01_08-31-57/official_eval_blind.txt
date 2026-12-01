@@ -1,0 +1,22 @@
+For CBSD68 dataset Noise Level 15 PSNR: 34.386160
+
+For CBSD68 dataset Noise Level 25 PSNR: 31.775309
+
+For CBSD68 dataset Noise Level 50 PSNR: 28.594673
+
+For Kodak dataset Noise Level 15 PSNR: 35.439562
+
+For Kodak dataset Noise Level 25 PSNR: 33.022798
+
+For Kodak dataset Noise Level 50 PSNR: 30.001464
+
+For McMaster dataset Noise Level 15 PSNR: 35.550929
+
+For McMaster dataset Noise Level 25 PSNR: 33.311421
+
+For McMaster dataset Noise Level 50 PSNR: 30.286690
+
+Traceback (most recent call last):
+  File "/home/tungp/DiHoc/CV/BTL/Restormer/Denoising/evaluate_gaussian_color_denoising.py", line 46, in <module>
+    assert len(path_list) != 0, "Predicted files not found"
+AssertionError: Predicted files not found

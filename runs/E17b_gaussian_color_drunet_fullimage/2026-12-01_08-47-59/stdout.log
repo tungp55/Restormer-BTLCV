@@ -1,0 +1,20 @@
+[2026-12-01 08:48:00] == drunet sigmas=15,25,50 datasets=CBSD68,Kodak,McMaster,Urban100 precision=fp32 oom_fallback=none drunet_mode=full -> /home/tungp/DiHoc/CV/BTL/baselines/results/E17b_gaussian_color_drunet_fullimage/2026-12-01_08-47-59
+[2026-12-01 08:48:00]                total        used        free      shared  buff/cache   available
+[2026-12-01 08:48:00] Mem:            14Gi       6.1Gi       1.8Gi       1.2Gi       8.2Gi       8.5Gi
+[2026-12-01 08:48:02] ===> drunet | /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth | params 32.64 M, 138.78 GFLOPs (256x256, +1 sigma-map channel for DRUNet) | precision fp32 oom_fallback None drunet_mode full
+[2026-12-01 08:48:02] ===> sigma 15: weights /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth
+[2026-12-01 08:48:18]   CBSD68    sigma 15:  68 imgs  PSNR 34.199  SSIM 0.9342 (dpir 0.9342)  noisy 24.62 dB  fwd 0.078 s  peak 363 MiB
+[2026-12-01 08:48:32]   Kodak     sigma 15:  24 imgs  PSNR 35.312  SSIM 0.9292 (dpir 0.9292)  noisy 24.61 dB  fwd 0.173 s  peak 699 MiB
+[2026-12-01 08:48:38]   McMaster  sigma 15:  18 imgs  PSNR 35.342  SSIM 0.9323 (dpir 0.9323)  noisy 24.61 dB  fwd 0.112 s  peak 497 MiB
+[2026-12-01 08:50:29]   Urban100  sigma 15: 100 imgs  PSNR 34.822  SSIM 0.9505 (dpir 0.9505)  noisy 24.61 dB  fwd 0.353 s  peak 1920 MiB
+[2026-12-01 08:50:30] ===> sigma 25: weights /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth
+[2026-12-01 08:50:42]   CBSD68    sigma 25:  68 imgs  PSNR 31.520  SSIM 0.8921 (dpir 0.8921)  noisy 20.18 dB  fwd 0.068 s  peak 363 MiB
+[2026-12-01 08:50:56]   Kodak     sigma 25:  24 imgs  PSNR 32.895  SSIM 0.8917 (dpir 0.8917)  noisy 20.17 dB  fwd 0.172 s  peak 700 MiB
+[2026-12-01 08:51:03]   McMaster  sigma 25:  18 imgs  PSNR 33.038  SSIM 0.9028 (dpir 0.9028)  noisy 20.18 dB  fwd 0.110 s  peak 498 MiB
+[2026-12-01 08:52:58]   Urban100  sigma 25: 100 imgs  PSNR 32.601  SSIM 0.9282 (dpir 0.9282)  noisy 20.18 dB  fwd 0.349 s  peak 1921 MiB
+[2026-12-01 08:52:58] ===> sigma 50: weights /home/tungp/DiHoc/CV/BTL/baselines/DPIR/model_zoo/drunet_color.pth
+[2026-12-01 08:53:12]   CBSD68    sigma 50:  68 imgs  PSNR 28.178  SSIM 0.8089 (dpir 0.8089)  noisy 14.16 dB  fwd 0.076 s  peak 366 MiB
+[2026-12-01 08:53:26]   Kodak     sigma 50:  24 imgs  PSNR 29.869  SSIM 0.8208 (dpir 0.8208)  noisy 14.15 dB  fwd 0.171 s  peak 702 MiB
+[2026-12-01 08:53:32]   McMaster  sigma 50:  18 imgs  PSNR 29.872  SSIM 0.8448 (dpir 0.8448)  noisy 14.16 dB  fwd 0.111 s  peak 500 MiB
+[2026-12-01 08:55:25]   Urban100  sigma 50: 100 imgs  PSNR 29.595  SSIM 0.8834 (dpir 0.8834)  noisy 14.15 dB  fwd 0.350 s  peak 1923 MiB
+[2026-12-01 08:55:25] wrote /home/tungp/DiHoc/CV/BTL/runs/E17b_gaussian_color_drunet_fullimage/2026-12-01_08-47-59/metrics.json

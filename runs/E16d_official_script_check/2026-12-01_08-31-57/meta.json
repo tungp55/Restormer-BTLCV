@@ -1,0 +1,13 @@
+{
+  "exp_id": "E16d_official_script_check",
+  "attempt": "2026-12-01_08-31-57",
+  "start": "2026-12-01T08:31:59+07:00",
+  "end": "2026-12-01T08:36:35+07:00",
+  "duration_s": 276,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "0",
+  "resume_from": null,
+  "note": "official Restormer test+evaluate scripts as-is (blind sigma 15/25/50, non-blind sigma 25; CBSD68/Kodak/McMaster) vs our wrapper (E16/E16b)",
+  "cwd": "/home/tungp/DiHoc/CV/BTL/Restormer/Denoising"
+}

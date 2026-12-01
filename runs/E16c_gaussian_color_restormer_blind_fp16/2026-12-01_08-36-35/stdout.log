@@ -1,0 +1,18 @@
+[2026-12-01 08:36:37] == restormer_blind sigmas=15,25,50 datasets=CBSD68,Kodak,McMaster,Urban100 precision=fp16 oom_fallback=none drunet_mode=onesplit -> /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/results/E16c_gaussian_color_restormer_blind_fp16/2026-12-01_08-36-35
+[2026-12-01 08:36:37]                total        used        free      shared  buff/cache   available
+[2026-12-01 08:36:37] Mem:            14Gi       6.3Gi       1.0Gi       1.3Gi       8.9Gi       8.3Gi
+[2026-12-01 08:36:39] ===> restormer_blind | /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/pretrained_models/gaussian_color_denoising_blind.pth | params 26.11 M, 154.88 GFLOPs (256x256, +1 sigma-map channel for DRUNet) | precision fp16 oom_fallback None
+[2026-12-01 08:36:39] ===> sigma 15: weights /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/pretrained_models/gaussian_color_denoising_blind.pth
+[2026-12-01 08:37:02]   CBSD68    sigma 15:  68 imgs  PSNR 34.386  SSIM 0.9353 (dpir 0.9353)  noisy 24.62 dB  fwd 0.181 s  peak 833 MiB
+[2026-12-01 08:37:23]   Kodak     sigma 15:  24 imgs  PSNR 35.439  SSIM 0.9304 (dpir 0.9304)  noisy 24.61 dB  fwd 0.467 s  peak 1887 MiB
+[2026-12-01 08:37:33]   McMaster  sigma 15:  18 imgs  PSNR 35.551  SSIM 0.9339 (dpir 0.9339)  noisy 24.61 dB  fwd 0.300 s  peak 1260 MiB
+[2026-12-01 08:40:30]   Urban100  sigma 15: 100 imgs  PSNR 35.056  SSIM 0.9519 (dpir 0.9519)  noisy 24.61 dB  fwd 0.964 s  peak 5664 MiB
+[2026-12-01 08:40:50]   CBSD68    sigma 25:  68 imgs  PSNR 31.775  SSIM 0.8941 (dpir 0.8941)  noisy 20.18 dB  fwd 0.181 s  peak 833 MiB
+[2026-12-01 08:41:10]   Kodak     sigma 25:  24 imgs  PSNR 33.023  SSIM 0.8936 (dpir 0.8936)  noisy 20.17 dB  fwd 0.463 s  peak 1887 MiB
+[2026-12-01 08:41:20]   McMaster  sigma 25:  18 imgs  PSNR 33.311  SSIM 0.9057 (dpir 0.9057)  noisy 20.18 dB  fwd 0.300 s  peak 1260 MiB
+[2026-12-01 08:44:13]   Urban100  sigma 25: 100 imgs  PSNR 32.906  SSIM 0.9308 (dpir 0.9308)  noisy 20.18 dB  fwd 0.967 s  peak 5664 MiB
+[2026-12-01 08:44:34]   CBSD68    sigma 50:  68 imgs  PSNR 28.595  SSIM 0.8131 (dpir 0.8131)  noisy 14.16 dB  fwd 0.181 s  peak 833 MiB
+[2026-12-01 08:44:54]   Kodak     sigma 50:  24 imgs  PSNR 30.001  SSIM 0.8234 (dpir 0.8234)  noisy 14.15 dB  fwd 0.463 s  peak 1887 MiB
+[2026-12-01 08:45:04]   McMaster  sigma 50:  18 imgs  PSNR 30.287  SSIM 0.8516 (dpir 0.8516)  noisy 14.16 dB  fwd 0.300 s  peak 1260 MiB
+[2026-12-01 08:47:58]   Urban100  sigma 50: 100 imgs  PSNR 30.016  SSIM 0.8894 (dpir 0.8894)  noisy 14.15 dB  fwd 0.966 s  peak 5664 MiB
+[2026-12-01 08:47:58] wrote /home/tungp/DiHoc/CV/BTL/runs/E16c_gaussian_color_restormer_blind_fp16/2026-12-01_08-36-35/metrics.json

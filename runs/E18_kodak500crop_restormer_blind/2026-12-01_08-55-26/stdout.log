@@ -1,0 +1,9 @@
+[2026-12-01 08:55:27] == restormer_blind sigmas=15,25,50 datasets=Kodak500_ffdnet_crop precision=fp32 oom_fallback=none drunet_mode=onesplit -> /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/results/E18_kodak500crop_restormer_blind/2026-12-01_08-55-26
+[2026-12-01 08:55:27]                total        used        free      shared  buff/cache   available
+[2026-12-01 08:55:27] Mem:            14Gi       6.2Gi       1.2Gi       1.2Gi       8.7Gi       8.4Gi
+[2026-12-01 08:55:29] ===> restormer_blind | /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/pretrained_models/gaussian_color_denoising_blind.pth | params 26.11 M, 154.88 GFLOPs (256x256, +1 sigma-map channel for DRUNet) | precision fp32 oom_fallback None
+[2026-12-01 08:55:29] ===> sigma 15: weights /home/tungp/DiHoc/CV/BTL/Restormer/Denoising/pretrained_models/gaussian_color_denoising_blind.pth
+[2026-12-01 08:55:51]   Kodak500_ffdnet_crop sigma 15:  24 imgs  PSNR 35.324  SSIM 0.9301 (dpir 0.9301)  noisy 24.61 dB  fwd 0.614 s  peak 2306 MiB
+[2026-12-01 08:56:13]   Kodak500_ffdnet_crop sigma 25:  24 imgs  PSNR 32.909  SSIM 0.8933 (dpir 0.8933)  noisy 20.18 dB  fwd 0.615 s  peak 2306 MiB
+[2026-12-01 08:56:34]   Kodak500_ffdnet_crop sigma 50:  24 imgs  PSNR 29.861  SSIM 0.8234 (dpir 0.8234)  noisy 14.16 dB  fwd 0.616 s  peak 2306 MiB
+[2026-12-01 08:56:34] wrote /home/tungp/DiHoc/CV/BTL/runs/E18_kodak500crop_restormer_blind/2026-12-01_08-55-26/metrics.json

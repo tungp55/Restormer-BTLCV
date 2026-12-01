@@ -1,0 +1,13 @@
+{
+  "exp_id": "E16c_gaussian_color_restormer_blind_fp16",
+  "attempt": "2026-12-01_08-36-35",
+  "start": "2026-12-01T08:36:37+07:00",
+  "end": "2026-12-01T08:47:59+07:00",
+  "duration_s": 682,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "0",
+  "resume_from": null,
+  "note": "Restormer blind, fp16 autocast on ALL images (precision check vs E16 fp32 / mixed)",
+  "cwd": "/home/tungp/DiHoc/CV/BTL"
+}

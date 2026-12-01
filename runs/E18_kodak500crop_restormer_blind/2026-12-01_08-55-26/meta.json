@@ -1,0 +1,13 @@
+{
+  "exp_id": "E18_kodak500crop_restormer_blind",
+  "attempt": "2026-12-01_08-55-26",
+  "start": "2026-12-01T08:55:27+07:00",
+  "end": "2026-12-01T08:56:35+07:00",
+  "duration_s": 68,
+  "status": "ok",
+  "exit_code": 0,
+  "seed": "0",
+  "resume_from": null,
+  "note": "Kodak24 as the 500x500 centre crop of the cszn/FFDNet repo (NOT the original 768x512): Restormer blind; shows why the published numbers need the original",
+  "cwd": "/home/tungp/DiHoc/CV/BTL"
+}
