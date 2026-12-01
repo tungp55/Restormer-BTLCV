@@ -18,7 +18,7 @@ Code mới nằm trong `BTL/ext/` và `BTL/scripts/` (**không sửa gì trong `
 | | Paper (Restormer đầy đủ) | P3 (mọi run) |
 |---|---|---|
 | Kiến trúc | dim 48, blocks [4,6,6,8], refinement 4 (26,1 M) | **dim 24, blocks [2,3,3,4], refinement 2** (3,813 M; 21,65 GFLOPs @256², E01 ước 3,8 M) |
-| Dữ liệu train | GoPro, 16 824 patch (256×256, cắt từ ảnh train) | **toàn bộ 16 824 patch**, crop ngẫu nhiên 128×128 + lật/xoay |
+| Dữ liệu train | GoPro, 16 824 patch (**512×512**, overlap 256, cắt từ ảnh train bằng `generate_patches_gopro.py`; xem [03](03_prepare_gopro.md)) | **toàn bộ 16 824 patch**, crop ngẫu nhiên 128×128 + lật/xoay |
 | Patch / batch | progressive 128→384, batch 8→1 mỗi GPU × 8 GPU | **cố định 128, batch 8**, 1 GPU (không progressive: không vừa 8 GB) |
 | Số iter | 300 000 | **20 000** (≈ 9,5 epoch; 160 k mẫu, so với ~11 triệu mẫu của lịch progressive của paper: 92k·64 + 64k·40 + 48k·32 + 36k·16 + 36k·8 + 24k·8, gấp ~70 lần) |
 | Optimizer | AdamW, lr 3e-4, weight decay 1e-4, β = (0.9, 0.999) | giống paper |

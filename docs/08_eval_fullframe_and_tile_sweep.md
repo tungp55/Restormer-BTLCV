@@ -141,11 +141,11 @@ p-value hai phía, chưa hiệu chỉnh cho việc so nhiều cặp. Tile 384 đ
 - **Độ chính xác không phải nguyên nhân:** tile 720 fp16 và fp32 giống nhau tới 0,0005 dB (CI), trong khi fp16 nhanh ~1,9× (1,55 vs 3,00 s/ảnh) và dùng ít VRAM hơn (2,45 vs 4,48 GiB). Vậy chênh E04 vs E03 là do tiling, không phải do fp16.
   Giữa full-frame fp16 và tile 720 fp16 (cùng precision) vẫn cách +0.287 dB, 92% ảnh.
 - **Yếu tố gây nhiễu chưa tách được:** khi tile nhỏ đi, độ phủ trung bình mỗi pixel tăng (full 1,0×; tile 720 1,12×; tile 512 và 256 ~1,7×; tile 384 ~1,9×) vì các cửa sổ chồng nhau và được trộn,
-  tương đương một dạng ensemble khi test; biên cửa sổ cũng thấy ngữ cảnh reflect/zero. Số liệu này chưa tách được "cửa sổ nhỏ hơn" khỏi "trung bình nhiều dự đoán". Thí nghiệm đối chứng đề xuất: tile 256/384/512 với overlap 0,
+  tương đương một dạng ensemble khi test; biên cửa sổ cũng thấy ngữ cảnh reflect/zero. Số liệu này chưa tách được "cửa sổ nhỏ hơn" khỏi "trung bình nhiều dự đoán". Thí nghiệm đối chứng đề xuất (đã làm ở E08/E08b, xem [10](10_tile_ablation.md)): tile 256/384/512 với overlap 0,
   hoặc TLC thực sự (thống kê toàn cục tính trên toàn ảnh, dùng cho từng cửa sổ).
 - **Tốc độ / VRAM:** thời gian xấp xỉ tỷ lệ với số pixel được xử lý (kể cả vùng chồng). fp32 tile 720 (1,04 M px) 3,00 s; tile 512 (1,57 M px) 4,33 s; tile 384 (1,77 M px) 4,75 s; tile 256 (1,57 M px) 3,98 s.
   VRAM giảm mạnh theo tile (0,67 GiB ở tile 256, 4,48 GiB ở tile 720 fp32). fp16 cho thời gian gần full-frame (tile 720 fp16: 1,55 s; full-frame fp16: 1,40 s). Chưa chạy tile ≤ 512 ở fp16; vì fp16 không đổi PSNR ở tile 720
   nên có thể kỳ vọng tile 384 fp16 nhanh ~2× với PSNR tương đương, nhưng đó là suy luận, chưa đo.
 - **Khi báo cáo:** số để so với paper là **E04** (full-frame fp16: 32.918 dB / 0.9611; nói rõ fp16 autocast vì fp32 OOM 8 GB). Kết quả E03 (33.228 dB) và tile 384 (+0.68 dB trên tập con 112 ảnh) cần ghi rõ là
-  "tiled" và là cải thiện ở thời điểm test, không phải model tốt hơn paper. Tile 384 chưa được chạy trên cả 1111 ảnh.
+  "tiled" và là cải thiện ở thời điểm test, không phải model tốt hơn paper. Tile 384 chưa được chạy trên cả 1111 ảnh *tại thời điểm viết mục này*; đã chạy ở E09 (33.641 dB, +0.723 dB so với full-frame), xem [10](10_tile_ablation.md).
 - Thời gian chạy trên GPU laptop dùng chung, mỗi attempt chạy tuần tự nhưng không kiểm soát nhiệt độ/xung nhịp: coi là ước lượng (E05 tile 720 fp32 2,99-3,00 s/ảnh trùng E03 2,99 s/ảnh, full-frame fp16 1,40 s trùng E04 1,41 s).

@@ -63,7 +63,7 @@ Lệnh bên trong có biến môi trường `$RUN_DIR` (thư mục attempt) đ�
 
 ## Git
 
-Repo `BTL/` chỉ track `docs/ scripts/ configs/ ext/ runs/ results/ patches/` và `baselines/README.md`. Các repo bên thứ ba
+Repo `BTL/` chỉ track `README.md`, `instruction.txt`, `docs/ scripts/ configs/ ext/ runs/ results/ patches/ report/` và `baselines/README.md`. Các repo bên thứ ba
 (`Restormer/`, `image-deblurring/`, `baselines/*`) bị ignore. Thay đổi trong Restormer được lưu dưới dạng:
 
 ```bash

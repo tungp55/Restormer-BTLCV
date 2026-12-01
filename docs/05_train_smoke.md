@@ -46,7 +46,7 @@ Output:
 
 - Pipeline chạy OK trên PyTorch 2.5 + 1 GPU, không cần sửa code train.
 - Model mới chỉ hơn identity **+0.15 dB**: gần như mới học được ánh xạ đồng nhất.
-  Lý do: 3000 iter × batch 2 = 6 000 mẫu, so với paper 300k iter × batch 64 ≈ 19 triệu mẫu (ít hơn ~3 000 lần).
+  Lý do: 3000 iter × batch 2 = 6 000 mẫu, so với lịch progressive của paper ≈ 11 triệu mẫu (92k·64 + 64k·40 + 48k·32 + 36k·16 + 36k·8 + 24k·8; xem [11](11_training_ablation.md)), tức ít hơn ~1 800 lần.
   Paper đạt 32.92 dB trên GoPro test.
 - ⇒ Không thể train lại model đầy đủ trên máy này để đạt kết quả paper. Hướng đi:
   dùng **checkpoint pretrained** cho đánh giá định lượng, và dùng **model nhỏ** (xem `04_benchmark.md`)

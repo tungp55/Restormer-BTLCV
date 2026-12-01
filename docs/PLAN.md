@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện BTL
 
-Cập nhật: 2026-12-01 (P3 xong, trừ E15 tuỳ chọn; P4 xong). Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
+Cập nhật: 2026-12-01 (P3 xong, trừ E15 tuỳ chọn; P4 xong; P6 xong; **P5 chưa làm**). Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
 
 ## Nguyên tắc
 
@@ -92,16 +92,23 @@ Không chạy model mới: mọi hình/bảng dựng từ PNG output và `metric
 
 Chi tiết: `docs/12_analysis.md`, `results/figures/P4_*.png`, `results/P4_*.{csv,md}`.
 
-### P5. Denoising (tuỳ chọn, nếu còn thời gian) ⏳
+### P5. Denoising (tuỳ chọn, nếu còn thời gian) ⏳ — **chưa làm**
 
 Gaussian color denoising (CBSD68, Kodak24; σ = 15/25/50) với checkpoint đã có, cùng một baseline (DnCNN/FFDNet).
 
-### P6. Báo cáo + slide + README ⏳ (Mục 1, 6)
+**Trạng thái:** không thực hiện (ngoài thời gian/tài nguyên); chỉ mới tải và kiểm tra load `strict=True` 12 checkpoint denoising/defocus/deraining ([06](06_checkpoints.md)). Báo cáo ghi rõ đây là giới hạn (mục 9) và chỉ trình bày deblurring.
 
-- Báo cáo: bài toán, kiến trúc (MDTA, GDFN, progressive learning), loss, khác biệt so với baseline, kết quả P0–P4.
-- Slide trình bày.
-- README ở gốc `BTL/`: cách cài, cách chạy lại từng experiment.
+### P6. Báo cáo + slide + README ✅ (Mục 1, 6)
+
+| Sản phẩm | File | Nội dung |
+|---|---|---|
+| README gốc (trang chủ GitHub) | `README.md` | Tóm tắt + bảng kết quả chính, cấu trúc repo, cài đặt (env, patch, dữ liệu, checkpoint, baseline theo commit), **bảng ID → lệnh → tài liệu → kết quả cho E01–E14**, quy ước log, phần cứng và thời gian |
+| Báo cáo (tiếng Việt) | `report/report.md` (+ `report/report.pdf`, dựng bằng `scripts/md_to_pdf.py`) | Bài toán, kiến trúc (MDTA, GDFN, progressive learning, loss), baseline, thiết lập, kết quả P0–P1, tile (P2), ablation (P3), phân tích (P4), giới hạn, kết luận, tài liệu tham khảo; có bảng đối chiếu tiêu chí chấm |
+| Slide | `report/slides.md` (Marp, 20 slide, có ghi chú người nói) | Mỗi tiêu chí chấm có một khối slide; hình lấy từ `results/` |
+| Chuẩn bị hỏi đáp | `report/qa_prep.md` | 23 câu hỏi dự kiến + trả lời ngắn dựa trên số liệu của nhóm |
+
+Việc để người dùng điền tay: họ tên/MSSV, tên môn, giảng viên (các chỗ `TODO` trong `README.md`, `report/report.md`, `report/slides.md`). Slide chưa được render (Marp không có sẵn offline); xem [README.md](README.md) mục "Việc còn lại".
 
 ## Thứ tự chạy
 
-P1 (E06, E07) → P2 (E08–E10) → P3 (E11–E14, mỗi run ~1,7 giờ; ✅) → P4 (✅) → P6. P5 nếu còn thời gian.
+P1 (E06, E07) → P2 (E08–E10) → P3 (E11–E14, mỗi run ~1,7 giờ; ✅) → P4 (✅) → P6 (✅). **P5 (denoising) chưa làm.**
