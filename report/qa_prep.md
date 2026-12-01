@@ -104,14 +104,15 @@ Cùng giao thức full-frame fp16 trên 1111 ảnh: NAFNet + TLC hơn +0.792 dB 
 
 Trên GoPro, **không quyết định**: NAFNet (CNN không attention, không hàm kích hoạt) hơn Restormer. Và phần lớn khoảng cách liên quan tới việc model có dùng **thống kê cục bộ lúc test** (TLC cho NAFNet +0.549 dB; tile cho Restormer +0.723 dB; NAFNet không TLC + tile 384 ≈ NAFNet + TLC). Đây là quan sát tương quan, chưa phải kết luận nhân quả.
 
-### 21. Vì sao chưa làm denoising?
+### 21. Phần denoising làm đến đâu? Vì sao Restormer hơn DRUNet nhưng thua NAFNet ở deblurring?
 
-Đề tài gốc có cả deblurring và denoising; do giới hạn thời gian và tài nguyên nhóm tập trung làm sâu deblurring (tái lập, baseline, ablation có train, phân tích). Denoising (P5 trong `docs/PLAN.md`) là phần tuỳ chọn **chưa làm**; nhóm mới tải và kiểm tra load `strict=True` các checkpoint denoising (`docs/06`). Hướng tiếp: Gaussian color denoising (CBSD68, Kodak24; σ = 15/25/50) với một baseline như DnCNN/FFDNet.
+Denoising chỉ ở mức **đánh giá checkpoint công bố** (không train): Gaussian màu σ = 15/25/50 trên CBSD68, Kodak24, McMaster, Urban100. Restormer blind/non-blind khớp Bảng 5 của paper trong ±0.005 dB; script gốc cho ảnh giống hệt wrapper (440/440). So với DRUNet (cùng ảnh nhiễu, DRUNet còn được cho đúng σ), Restormer hơn +0.08 (CBSD68) đến +0.40 dB (Urban100 σ = 50), thắng 626/630 cặp ảnh–σ, nhưng chậm 4–6× và tốn VRAM 7–10× ở fp32 (`docs/13`).
+Không mâu thuẫn với P1: DRUNet (2020) là CNN đời cũ hơn, NAFNet (2022) mới hơn Restormer; NAFNet không có checkpoint Gaussian màu nên không so trực tiếp được. Kết luận đúng là: lợi thế kiến trúc phụ thuộc nhiệm vụ và đối thủ; Transformer không tự động thắng. Lợi thế lớn nhất ở Urban100 (cấu trúc lặp, ảnh lớn) hợp với giả thuyết attention toàn cục theo kênh tận dụng ngữ cảnh xa, nhưng nhóm chưa kiểm chứng bằng ablation.
 
 ### 22. Hạn chế lớn nhất của công trình là gì?
 
-(1) Không train được model đầy đủ nên không tự kiểm chứng được tác dụng của progressive learning và của MDTA/GDFN ở quy mô paper; (2) ablation chỉ có model nhỏ, 20k iter, 1–2 seed, nên phát hiện được tác động ≳ 0.26 dB; (3) cơ chế của hiện tượng tile mới là giả thuyết; (4) thời gian đo trên GPU laptop dùng chung chỉ là ước lượng; (5) chưa làm denoising. Danh sách đầy đủ: `report/report.md`, mục 9.
+(1) Không train được model đầy đủ nên không tự kiểm chứng được tác dụng của progressive learning và của MDTA/GDFN ở quy mô paper; (2) ablation chỉ có model nhỏ, 20k iter, 1–2 seed, nên phát hiện được tác động ≳ 0.26 dB; (3) cơ chế của hiện tượng tile mới là giả thuyết; (4) thời gian đo trên GPU laptop dùng chung chỉ là ước lượng; (5) denoising chỉ đánh giá checkpoint (một seed nhiễu, một baseline, không train). Danh sách đầy đủ: `report/report.md`, mục 10.
 
 ### 23. Nếu có thêm thời gian, nhóm sẽ làm gì tiếp?
 
-(a) Đo trực tiếp độ lệch thống kê toàn cục theo kênh giữa patch train và ảnh đầy đủ (đầu ra pooling, ma trận attention), và thử TLC cho Restormer — đây là cách kiểm chứng giả thuyết tile; (b) seed thứ ba cho E11 và seed thứ hai cho E12–E14 để siết noise floor; (c) E12 với `norm='ortho'`; (d) độ nhạy với learning rate (E15); (e) P5 denoising.
+(a) Đo trực tiếp độ lệch thống kê toàn cục theo kênh giữa patch train và ảnh đầy đủ (đầu ra pooling, ma trận attention), và thử TLC cho Restormer — đây là cách kiểm chứng giả thuyết tile; (b) seed thứ ba cho E11 và seed thứ hai cho E12–E14 để siết noise floor; (c) E12 với `norm='ortho'`; (d) độ nhạy với learning rate (E15); (e) denoising với nhiều seed nhiễu, nhiễu thật (SIDD) và baseline mới hơn DRUNet.

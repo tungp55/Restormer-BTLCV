@@ -1,7 +1,7 @@
-# Restormer cho khử mờ chuyển động (GoPro): tái lập, baseline, ablation, phân tích
+# Restormer cho khử mờ chuyển động và khử nhiễu: tái lập, baseline, ablation, phân tích
 
 Bài tập lớn môn Thị giác máy tính — đề tài **Image Denoising and Deblurring using Transformer-based Image Restoration**
-([Restormer, CVPR 2022](https://github.com/swz30/Restormer)). Phần đã làm: **motion deblurring trên GoPro** (denoising chưa làm, xem [Giới hạn](#9-giới-hạn)).
+([Restormer, CVPR 2022](https://github.com/swz30/Restormer)). Phần đã làm: **motion deblurring trên GoPro** (tái lập, baseline, ablation có train, phân tích) và **Gaussian color denoising** (tái lập + baseline DRUNet, chỉ đánh giá).
 
 | | |
 |---|---|
@@ -24,6 +24,17 @@ GoPro test, **1111 ảnh 1280×720**, full-frame, fp16 autocast, cùng một b�
 
 Ba model đều khớp số công bố trong ≤ 0.02 dB. Thời gian là ước lượng trên GPU dùng chung.
 
+Gaussian color denoising, PSNR (dB) σ = 15 / 25 / 50, cùng ảnh nhiễu (seed 0). Nguồn: `results/P5_denoising.{csv,md}`, [`docs/13`](docs/13_denoising.md).
+
+| Bộ test | DRUNet (E17) | **Restormer blind** (E16) | Restormer − DRUNet |
+|---|---|---|---|
+| CBSD68 (68) | 34.30 / 31.69 / 28.51 | **34.39 / 31.78 / 28.59** | +0.08 / +0.08 / +0.09 |
+| Kodak24 (24) | 35.31 / 32.89 / 29.87 | **35.44 / 33.02 / 30.00** | +0.13 / +0.13 / +0.13 |
+| McMaster (18) | 35.41 / 33.15 / 30.08 | **35.55 / 33.31 / 30.29** | +0.15 / +0.17 / +0.20 |
+| Urban100 (100) | 34.83 / 32.61 / 29.61 | **35.06 / 32.91 / 30.02** | +0.23 / +0.30 / +0.40 |
+
+Restormer khớp Bảng 5 của paper trong ±0.005 dB (DRUNet ±0.017 dB); thắng 626/630 cặp ảnh–σ, nhưng chậm hơn ~4–6× và tốn VRAM hơn ~7–10× (fp32).
+
 Thí nghiệm thay đổi tham số / thành phần (chi tiết trong báo cáo):
 
 | Thí nghiệm | Kết quả |
@@ -38,7 +49,7 @@ Thí nghiệm thay đổi tham số / thành phần (chi tiết trong báo cáo)
 | [`report/report.md`](report/report.md) (+ `report/report.pdf` nếu đã dựng) | **Báo cáo đầy đủ** (tiếng Việt): bài toán, kiến trúc, baseline, thiết lập, kết quả, ablation, phân tích, giới hạn |
 | [`report/slides.md`](report/slides.md) | Slide trình bày (định dạng Marp, 20 slide, có ghi chú người nói). Render: `npx @marp-team/marp-cli report/slides.md --pdf` (cần mạng lần đầu) hoặc extension Marp trong VS Code |
 | [`report/qa_prep.md`](report/qa_prep.md) | Chuẩn bị trả lời câu hỏi |
-| [`docs/README.md`](docs/README.md) | Mục lục `docs/00`–`docs/12` (nhật ký từng bước, lệnh copy-paste được, kết quả) và [`docs/PLAN.md`](docs/PLAN.md) (kế hoạch + trạng thái từng experiment) |
+| [`docs/README.md`](docs/README.md) | Mục lục `docs/00`–`docs/13` (nhật ký từng bước, lệnh copy-paste được, kết quả) và [`docs/PLAN.md`](docs/PLAN.md) (kế hoạch + trạng thái từng experiment) |
 | `runs/<EXP_ID>/notes.md` | Mục đích và nhận xét từng experiment |
 
 ## 3. Cấu trúc thư mục
@@ -121,9 +132,10 @@ Chi tiết và SHA-256: [`docs/06_checkpoints.md`](docs/06_checkpoints.md), [`ba
 
 - **Restormer motion deblurring**: tải bằng trình duyệt từ https://drive.google.com/file/d/1pwcOhDS5Erzk8yfAbu7pXTud606SB4-L/view và lưu thành `Restormer/Motion_Deblurring/pretrained_models/motion_deblurring.pth` (Google Drive hay vượt quota với `gdown`).
 - 12 checkpoint còn lại (denoising, defocus, deraining) từ mirror Hugging Face `deepinv/Restormer` (lệnh `curl` trong `docs/06`); kiểm tra load: `python scripts/verify_checkpoints.py`.
+- **Denoising (P5):** dữ liệu test CBSD68 / Kodak24 / McMaster / Urban100 (mirror, có SHA-256) và baseline DRUNet (`cszn/DPIR` @ `15bca3fc` + `drunet_color.pth` từ KAIR release): lệnh trong [`docs/13`](docs/13_denoising.md) mục 13.1–13.2 và [`baselines/README.md`](baselines/README.md).
 - **Baseline MPRNet / NAFNet** (clone đúng commit + tải checkpoint bằng `gdown` + kiểm tra SHA-256): làm theo khối lệnh trong [`baselines/README.md`](baselines/README.md) (MPRNet @ `43feb2a`, NAFNet @ `2b4af71`). Hai repo chỉ dùng để nạp kiến trúc qua `scripts/baseline_models.py`, không cài thêm gói nào của chúng.
 
-## 5. Chạy lại các experiment E01–E14
+## 5. Chạy lại các experiment E01–E18
 
 Quy ước: kích hoạt env (`conda activate restormer`), đứng ở gốc repo, và **chạy GPU tuần tự từng job một** (GPU 8 GB, RAM 14 GB; kiểm tra `free -h` trước). Mọi lệnh đi qua `scripts/run.sh`, nên mỗi lần chạy tạo `runs/<EXP_ID>/<attempt>/` và một dòng trong `results/experiments.csv`.
 
@@ -152,6 +164,8 @@ SUB=$PWD/runs/E05_gopro_tile_sweep/subset_files.txt          # tập con 112 ả
 | E13 | GDFN → FFN thường | `RUNS=E13 bash scripts/p3_queue.sh` | [11](docs/11_training_ablation.md) | như E11 |
 | E14 | MDTA không depthwise conv | `RUNS=E14 bash scripts/p3_queue.sh` | [11](docs/11_training_ablation.md) | như E11 |
 | E11c | Cùng 5 checkpoint, tile 384/64 fp32 | `bash scripts/p3_tile_eval.sh` | [11](docs/11_training_ablation.md) | `results/P3_tile384_supplement.{csv,md}` |
+| E16 | Restormer blind, Gaussian màu σ 15/25/50, 4 bộ test | `scripts/run.sh -s 0 E16_gaussian_color_restormer_blind -- env MODEL=restormer_blind OOM_FALLBACK=fp16 bash scripts/p5_denoise_eval.sh` | [13](docs/13_denoising.md) | `results/P5_denoising.{csv,md}` |
+| E16b–E18b | Restormer non-blind, fp16, kiểm tra script gốc; DRUNet (chính thức / cả ảnh); Kodak crop 500 | `bash scripts/p5_queue.sh` rồi `python scripts/summarize_p5.py` và `python scripts/p5_qualitative.py` | [13](docs/13_denoising.md) | `results/P5_*` |
 
 Ghi chú:
 
@@ -220,14 +234,13 @@ Thời gian từng loại (GPU dùng chung, chỉ để ước lượng): đánh
 - Không train được model đầy đủ (không có progressive learning); model nhỏ trong ablation chỉ train 20k iter (~1/70 số mẫu của paper) và chỉ có 2 seed cho baseline, 1 seed cho E12–E14, nên chỉ so được tương đối.
 - Phần lớn so sánh biến thể chạy trên tập con 112 ảnh (PSNR thấp hơn ~0.1 dB so với 1111 ảnh); không bao giờ trộn hai tập trong cùng một so sánh.
 - GPU laptop dùng chung: thời gian chạy chỉ là ước lượng. Cơ chế giải thích hiện tượng tile mới là **giả thuyết**.
-- **Denoising chưa làm** (P5 trong `docs/PLAN.md`); chỉ mới tải và kiểm tra load các checkpoint denoising.
-- Danh sách đầy đủ: báo cáo, mục 9.
+- Denoising chỉ đánh giá checkpoint công bố: nhiễu Gaussian màu σ 15/25/50, một lần lấy mẫu nhiễu, một baseline (DRUNet); không train, không nhiễu thật.
+- Danh sách đầy đủ: báo cáo, mục 10.
 
-## 10. Việc còn lại (điền tay)
+## 10. Việc còn lại
 
 - Slide Marp chưa được render và kiểm tra bố cục (Marp không có sẵn offline khi viết); nên mở thử bằng VS Code (extension Marp) trước khi trình bày.
-- P5 (denoising) chưa làm.
 
 ## 11. Nguồn và giấy phép
 
-Restormer (swz30/Restormer, MIT), MPRNet (swz30/MPRNet), NAFNet (megvii-research/NAFNet) là mã của tác giả gốc, không nằm trong repo này (chỉ ghi URL, commit và SHA-256). Dữ liệu GoPro: Nah et al., CVPR 2017. Tài liệu tham khảo đầy đủ: cuối `report/report.md`.
+Restormer (swz30/Restormer, MIT), MPRNet (swz30/MPRNet), NAFNet (megvii-research/NAFNet), DPIR/DRUNet (cszn/DPIR) là mã của tác giả gốc, không nằm trong repo này (chỉ ghi URL, commit và SHA-256). Dữ liệu GoPro: Nah et al., CVPR 2017; CBSD68, Kodak24, McMaster, Urban100 (xem `docs/13`). Tài liệu tham khảo đầy đủ: cuối `report/report.md`.

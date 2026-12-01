@@ -1,4 +1,4 @@
-# Khử mờ chuyển động bằng Restormer trên GoPro: tái lập, so sánh baseline, ablation và phân tích
+# Restormer cho khử mờ chuyển động và khử nhiễu: tái lập, so sánh baseline, ablation và phân tích
 
 **Bài tập lớn môn Thị giác máy tính** — đề tài: *Image Denoising and Deblurring using Transformer-based Image Restoration* (Restormer, CVPR 2022)
 
@@ -7,20 +7,21 @@
 | Sinh viên | Phạm Quang Tùng |
 | Môn học / lớp | Thị giác máy tính / Khoa học máy tính 37 |
 | Mã nguồn | https://github.com/tungp55/Restormer-BTLCV (nhánh `btl`) |
-| Phạm vi | **Motion deblurring (GoPro)**. Phần denoising (P5 trong kế hoạch) **chưa làm**, xem mục 9 |
+| Phạm vi | **Motion deblurring (GoPro)**: tái lập, baseline, ablation, phân tích (mục 5–8). **Gaussian color denoising** (CBSD68, Kodak24, McMaster, Urban100): tái lập + baseline DRUNet, chỉ đánh giá (mục 9) |
 
 ---
 
 ## Tóm tắt
 
-Báo cáo trình bày việc tìm hiểu, chạy lại và mở rộng Restormer — một Transformer cho khôi phục ảnh độ phân giải cao — trên bài toán khử mờ chuyển động (tập GoPro, 1111 ảnh test 1280×720), chạy hoàn toàn trên một GPU laptop 8 GB. Công việc gồm bốn phần:
+Báo cáo trình bày việc tìm hiểu, chạy lại và mở rộng Restormer — một Transformer cho khôi phục ảnh độ phân giải cao — trên hai bài toán của đề tài: khử mờ chuyển động (tập GoPro, 1111 ảnh test 1280×720; trọng tâm) và khử nhiễu Gaussian màu (chỉ đánh giá), chạy hoàn toàn trên một GPU laptop 8 GB. Công việc gồm năm phần:
 
 1. **Tái lập kết quả của paper bằng checkpoint công bố.** Suy luận full-frame, fp16: **32.918 dB / SSIM 0.9611**, khớp số của paper (32.92 / 0.961) trong ±0.002 dB. Suy luận tile 720 (E03) cho 33.228 dB, cao hơn paper 0.31 dB nhưng đó là hiệu ứng của cách suy luận, không phải model tốt hơn.
 2. **So sánh với hai baseline cùng giao thức** (full-frame fp16, 1111 ảnh): MPRNet 32.658 dB, NAFNet-w64 (có TLC) **33.710 dB** — cả hai khớp số công bố trong ≤ 0.02 dB. NAFNet hơn Restormer +0.79 dB với ít FLOPs hơn 2.5× và nhanh hơn 2.1×.
 3. **Thí nghiệm thay đổi tham số / thành phần.** (a) Kích thước tile lúc suy luận: tile 384/64 cho **+0.72 dB** trên 1111 ảnh so với full-frame; thí nghiệm tile rời nhau cho thấy phần lớn gain là do *cửa sổ nhỏ hơn*, và baseline NAFNet/MPRNet cũng được lợi cùng cỡ. (b) Tự train Restormer nhỏ (3.8 M tham số, 20k iter) và đổi đúng một yếu tố mỗi lần, có đo độ dao động giữa hai seed (0.15 dB): **GDFN → FFN thường mất 0.33 dB** (vượt dao động seed); thêm loss FFT (+0.00 dB) và bỏ depthwise conv của MDTA (−0.09 dB) **không phân biệt được với nhiễu**.
 4. **Phân tích**: ảnh định tính, 57/1111 ảnh mà tile thua full-frame (chủ yếu là ảnh gần sắc), phổ tần số, đánh đổi độ chính xác – độ phức tạp.
+5. **Khử nhiễu Gaussian màu** (σ = 15/25/50 trên CBSD68, Kodak24, McMaster, Urban100): Restormer blind và non-blind **khớp Bảng 5 của paper trong ±0.005 dB** ở cả 12 ô; so với baseline CNN **DRUNet** (cùng nhiễu, cùng giao thức) Restormer hơn **+0.08 đến +0.40 dB** (thắng 626/630 cặp ảnh–σ), khoảng cách lớn nhất ở Urban100 và tăng theo σ, nhưng chậm hơn ~4–6× và tốn VRAM hơn ~7–10× ở fp32.
 
-Các giới hạn quan trọng (mục 9): không train được model đầy đủ (26.1 M, chỉ vừa batch 2×128 trên 8 GB, không chạy được progressive learning); model nhỏ chỉ train 20k iter (~1/70 số mẫu của lịch train trong paper) nên chỉ so được *tương đối* giữa các biến thể; chỉ 2 seed cho baseline nhỏ; cơ chế giải thích hiện tượng tile mới là **giả thuyết** chưa kiểm chứng trực tiếp; denoising chưa làm.
+Các giới hạn quan trọng (mục 10): không train được model đầy đủ (26.1 M, chỉ vừa batch 2×128 trên 8 GB, không chạy được progressive learning); model nhỏ chỉ train 20k iter (~1/70 số mẫu của lịch train trong paper) nên chỉ so được *tương đối* giữa các biến thể; chỉ 2 seed cho baseline nhỏ; cơ chế giải thích hiện tượng tile mới là **giả thuyết** chưa kiểm chứng trực tiếp; phần denoising chỉ đánh giá checkpoint công bố (không train, không ablation, một lần lấy mẫu nhiễu).
 
 Mọi con số trong báo cáo lấy từ `results/*.md|csv` hoặc `runs/*/metrics.json` (các số chính đã được đối chiếu lại với các file này).
 
@@ -30,9 +31,9 @@ Mọi con số trong báo cáo lấy từ `results/*.md|csv` hoặc `runs/*/metr
 |---|---|---|
 | 1 | Hiểu mô hình và bài toán (problem, kiến trúc, thành phần mới, loss, khác baseline) | Mục 1, 2, 3 |
 | 2 | Cài đặt và chạy được (môi trường, dataset, checkpoint, train/inference, log, tái lập) | Mục 4, Phụ lục B, `README.md` |
-| 3 | Thực nghiệm định lượng (metric đúng, baseline vs model, bảng rõ) | Mục 5, 6 |
+| 3 | Thực nghiệm định lượng (metric đúng, baseline vs model, bảng rõ) | Mục 5, 6, 9 |
 | 4 | ≥ 2 thí nghiệm đổi hyperparameter / thành phần | Mục 6 (kích thước tile, overlap, kiểu cửa sổ) và mục 7 (loss, GDFN, MDTA) |
-| 5 | Phân tích (vì sao tốt/xấu, failure case, ưu/nhược, accuracy–complexity) | Mục 8 |
+| 5 | Phân tích (vì sao tốt/xấu, failure case, ưu/nhược, accuracy–complexity) | Mục 8, 9.4 |
 | 6 | Báo cáo + slide + GitHub sạch + README + tái lập | Tài liệu này, `report/slides.md`, `report/qa_prep.md`, `README.md`, Phụ lục B |
 
 ### Mục lục
@@ -45,11 +46,12 @@ Mọi con số trong báo cáo lấy từ `results/*.md|csv` hoặc `runs/*/metr
 6. Thí nghiệm tiling lúc suy luận (P2)
 7. Thí nghiệm có train: ablation với Restormer nhỏ (P3)
 8. Phân tích (P4)
-9. Giới hạn
-10. Kết luận
-11. Tài liệu tham khảo
+9. Khử nhiễu Gaussian màu (P5)
+10. Giới hạn
+11. Kết luận
+12. Tài liệu tham khảo
 - Phụ lục A: ký hiệu và quy ước đọc bảng
-- Phụ lục B: danh sách experiment E01–E14
+- Phụ lục B: danh sách experiment E01–E18
 
 ---
 
@@ -72,7 +74,7 @@ Restormer đề xuất đổi **chiều tính attention** (theo kênh, không th
 
 ### 1.3. Đóng góp của bài tập lớn này
 
-Bài tập lớn không đề xuất kiến trúc mới. Phần việc của nhóm là: (i) dựng môi trường chạy được trên GPU đời mới (RTX 4060) thay cho PyTorch 1.8 của repo gốc; (ii) tái lập số của paper và hai baseline với **một giao thức đánh giá thống nhất**; (iii) thiết kế các thí nghiệm thay đổi tham số/thành phần, gồm cả thí nghiệm **tự train** có kiểm soát nhiễu seed; (iv) phân tích nguyên nhân và các trường hợp lỗi, nêu rõ cái gì đã đo, cái gì mới là giả thuyết. Mã mới nằm ở `scripts/`, `ext/`, `configs/`; **thư mục `Restormer/` không bị sửa** ngoài vài dòng tương thích trong `patches/`.
+Bài tập lớn không đề xuất kiến trúc mới. Phần việc của nhóm là: (i) dựng môi trường chạy được trên GPU đời mới (RTX 4060) thay cho PyTorch 1.8 của repo gốc; (ii) tái lập số của paper và hai baseline với **một giao thức đánh giá thống nhất**; (iii) thiết kế các thí nghiệm thay đổi tham số/thành phần, gồm cả thí nghiệm **tự train** có kiểm soát nhiễu seed; (iv) phân tích nguyên nhân và các trường hợp lỗi, nêu rõ cái gì đã đo, cái gì mới là giả thuyết; (v) tái lập phần khử nhiễu Gaussian màu và so với baseline DRUNet. Mã mới nằm ở `scripts/`, `ext/`, `configs/`; **thư mục `Restormer/` không bị sửa** ngoài vài dòng tương thích trong `patches/`.
 
 ---
 
@@ -629,7 +631,7 @@ PSNR so với số tham số, GFLOPs @256×256 và thời gian/ảnh. **Hai tậ
 - Attention **toàn cục mà tuyến tính theo độ phân giải** (ma trận C×C, 48×48 ở mỗi head), nên chạy được full-frame 1280×720 ở fp16 trong 4.2 GiB và không cần chia cửa sổ để *tồn tại*.
 - **Chất lượng cạnh tranh** với số tham số vừa phải (26.1 M): hơn MPRNet +0.26 dB (81.8% ảnh) với ít FLOPs hơn 4.9×.
 - **GDFN có đóng góp đo được** trong thí nghiệm train (−0.33 dB khi bỏ, vượt noise).
-- Một kiến trúc dùng chung cho nhiều tác vụ (13 checkpoint cho deblur, denoise, deraining, defocus; ta mới dùng motion deblurring).
+- Một kiến trúc dùng chung cho nhiều tác vụ (13 checkpoint cho deblur, denoise, deraining, defocus; ta đã dùng motion deblurring và Gaussian color denoising, mục 9).
 
 **Nhược điểm.**
 
@@ -666,7 +668,55 @@ PSNR so với số tham số, GFLOPs @256×256 và thời gian/ảnh. **Hai tậ
 
 ---
 
-## 9. Giới hạn
+## 9. Khử nhiễu Gaussian màu (P5)
+
+Chi tiết, lệnh chạy và nguồn dữ liệu: `docs/13_denoising.md`; số liệu: `results/P5_denoising.md|csv`, `results/P5_paired_tests.csv`.
+
+### 9.1. Thiết lập
+
+- **Bài toán:** ảnh sạch cộng nhiễu Gaussian i.i.d. σ ∈ {15, 25, 50} (thang 0–255), khôi phục ảnh RGB. Metric: PSNR trên RGB như script đánh giá chính thức (SSIM skimage để tham khảo; paper chỉ báo PSNR).
+- **Dữ liệu test:** CBSD68 (68 ảnh), Kodak24 (24 ảnh, bản gốc 768×512), McMaster (18 ảnh), Urban100 (100 ảnh, độ phân giải gốc). Nhiễu sinh với seed cố định 0 như script test của Restormer, nên mọi model thấy **cùng một ảnh nhiễu**.
+- **Model:** Restormer **blind** (một checkpoint cho mọi σ, không biết σ, E16) và **non-blind** (một checkpoint cho mỗi σ, E16b), đều là checkpoint công bố. Baseline: **DRUNet** (Zhang et al., TPAMI 2021) từ repo DPIR, checkpoint `drunet_color.pth`, nhận thêm bản đồ mức nhiễu (ta cho đúng σ thật, tức là có lợi cho DRUNet), suy luận theo giao thức chính thức của DPIR (chia 4 góc phần tư), E17.
+- **Kiểm tra giao thức:** chạy nguyên văn script test + evaluate của Restormer (E16d) cho **440/440 ảnh giống hệt từng pixel** với wrapper của nhóm. Hai bẫy dữ liệu bị phát hiện nhờ đối chiếu số công bố: Kodak24 bản crop 500×500 của repo FFDNet làm cả hai model thấp ~0.12–0.15 dB (E18, E18b), và một mirror Urban100 trên Hugging Face bị thu nhỏ một nửa (đã loại).
+
+### 9.2. Kết quả (PSNR dB; số công bố trong ngoặc là Bảng 5 của paper Restormer)
+
+| Bộ | σ | DRUNet (E17) | Restormer blind (E16) | Restormer non-blind (E16b) | Blind − DRUNet, của ta (công bố) |
+|---|---|---|---|---|---|
+| CBSD68 | 15 / 25 / 50 | 34.30 / 31.69 / 28.51 | **34.39 / 31.78 / 28.59** | 34.40 / 31.79 / 28.60 | +0.08 / +0.08 / +0.09 (+0.09 / +0.09 / +0.08) |
+| Kodak24 | 15 / 25 / 50 | 35.31 / 32.89 / 29.87 | **35.44 / 33.02 / 30.00** | 35.47 / 33.04 / 30.01 | +0.13 / +0.13 / +0.13 (+0.13 / +0.13 / +0.14) |
+| McMaster | 15 / 25 / 50 | 35.41 / 33.15 / 30.08 | **35.55 / 33.31 / 30.29** | 35.61 / 33.34 / 30.30 | +0.15 / +0.17 / +0.20 (+0.15 / +0.17 / +0.21) |
+| Urban100 | 15 / 25 / 50 | 34.83 / 32.61 / 29.61 | **35.06 / 32.91 / 30.02** | 35.13 / 32.96 / 30.02 | +0.23 / +0.30 / +0.40 (+0.25 / +0.31 / +0.41) |
+
+- **Tái lập:** Restormer blind và non-blind lệch số công bố tối đa 0.005 dB (làm tròn) ở 12/12 ô; DRUNet lệch tối đa 0.017 dB (Urban100 σ = 15).
+- **Kiểm định ghép cặp** (PSNR từng ảnh, cùng nhiễu): Restormer blind hơn DRUNet ở **626/630** cặp ảnh–σ; CI 95% của mọi ô đều > 0, p ≤ 1.3e-6.
+- **Blind vs non-blind:** non-blind chỉ hơn +0.004 … +0.079 dB; một checkpoint blind là đủ.
+
+![Hình: khử nhiễu σ = 50, DRUNet vs Restormer](../results/figures/P5_qualitative_sigma50.png)
+
+*Hình 9.1. σ = 50, hai ảnh chọn theo luật cố định (chênh Restormer − DRUNet bằng trung vị của bộ): Urban100 `img_075` (+0.36 dB) và Kodak24 `kodim11` (+0.11 dB); crop là cửa sổ hai output khác nhau nhiều nhất. Cả hai model khôi phục được hoạ tiết lặp đều nhưng đều mất chi tiết nhỏ đã chìm trong nhiễu; khác biệt giữa hai model nhỏ hơn nhiều so với khác biệt với ảnh gốc. Đây là minh hoạ, bằng chứng là bảng ghép cặp.*
+
+### 9.3. Độ phức tạp (RTX 4060 Laptop 8 GB, một ảnh một lần, chỉ tính forward)
+
+| Model | Params (M) | GFLOPs @256² | s/ảnh CBSD68 / McMaster / Kodak24 | VRAM đỉnh (GiB) CBSD68 / Kodak24 |
+|---|---|---|---|---|
+| DRUNet, fp32 | 32.64 | 138.8 | **0.076 / 0.108 / 0.250** | **0.21 / 0.35** |
+| Restormer blind, fp32 | **26.11** | 154.9 | 0.388 / 0.622 / 0.976 | 1.46 / 3.43 |
+| Restormer blind, fp16 (E16c) | 26.11 | 154.9 | 0.181 / 0.300 / 0.464 | 0.81 / 1.84 |
+
+Restormer **ít tham số hơn 20%**, FLOPs nhiều hơn 12%, nhưng **chậm hơn 3.9–5.8×** và **tốn VRAM hơn 7–10×** ở fp32. Urban100 (tới ~1.2 Mpixel) không vừa 8 GB ở fp32 với Restormer: 51/100 ảnh phải chạy fp16; E16c (fp16 toàn bộ) lệch fp32 ≤ 0.0025 dB mỗi ảnh nên không đổi con số nào. Như ở P1, FLOPs không dự đoán được thời gian: MDTA có nhiều phép chuyển vị/chuẩn hoá trên feature map độ phân giải đầy đủ (bị giới hạn bởi băng thông bộ nhớ), còn DRUNet là chuỗi conv 3×3 rất hợp cuDNN.
+
+### 9.4. Phân tích
+
+1. **Lợi thế nhất quán nhưng khiêm tốn, phụ thuộc loại ảnh.** Nhỏ nhất ở CBSD68 (ảnh nhỏ 481×321, kết cấu tự nhiên, +0.08 dB, không đổi theo σ), lớn nhất ở Urban100 (ảnh kiến trúc độ phân giải cao, nhiều đường thẳng và hoạ tiết lặp, +0.23 → +0.40 dB, tăng theo σ). **Giả thuyết** (chưa kiểm chứng bằng ablation của nhóm): attention toàn cục theo kênh của MDTA khai thác được cấu trúc lặp ở xa và ngữ cảnh rộng, càng có ích khi nhiễu mạnh; DRUNet là CNN với vùng nhìn cục bộ hơn. Bảng 7 của paper (ablation trên Urban100) cho cùng chiều.
+2. **Cái giá là thời gian và bộ nhớ, không phải tham số:** +0.08 … +0.40 dB đổi lấy ~4–6× thời gian và ~7–10× VRAM. Với ảnh nhỏ, +0.08 dB (CBSD68) khó có ý nghĩa thực tế.
+3. **So sánh công bằng về thông tin:** Restormer blind không biết σ vẫn hơn DRUNet được cho σ đúng.
+4. **Đối chiếu với deblurring:** ở GoPro, CNN NAFNet (2022) hơn Restormer 0.79 dB; ở denoising Gaussian, Restormer hơn CNN DRUNet (2020). Hai baseline khác thế hệ và NAFNet không có checkpoint Gaussian màu, nên P5 **không** cho phép kết luận "Transformer tốt hơn CNN"; lợi thế kiến trúc phụ thuộc nhiệm vụ và đối thủ.
+5. **Giao thức có thể quan trọng ngang khác biệt giữa model:** chạy DRUNet cả ảnh với replicate-pad (E17b) kém giao thức chính thức 0.06–0.33 dB trung bình (một ảnh tới −2.04 dB), gấp 1–4 lần khoảng cách Restormer − DRUNet ở CBSD68; bản Kodak24 bị crop lệch 0.12–0.15 dB. Vì vậy nhóm kiểm tra bộ dữ liệu và giao thức bằng số công bố trước khi so sánh.
+
+---
+
+## 10. Giới hạn
 
 1. **Không train đầy đủ.** Model 26.1 M chỉ vừa batch 2×128 ở fp32 trên 8 GB, không chạy được progressive learning (patch tới 384), nên ước tính train đầy đủ cỡ hàng tháng. Mọi số của model đầy đủ là **checkpoint công bố**, không phải do nhóm train.
 2. **Model nhỏ, ngân sách train rất ngắn.** 3.8 M tham số, 20k iter × batch 8 (≈ 9.5 epoch, ~1/70 số mẫu của paper), chưa hội tụ; kết quả chỉ đáng tin để so các biến thể *với nhau*, không để suy ra tác động ở model đầy đủ. Thấp hơn Restormer đầy đủ ~5.4 dB.
@@ -676,23 +726,24 @@ PSNR so với số tham số, GFLOPs @256×256 và thời gian/ảnh. **Hai tậ
 6. **Giao thức không giống tuyệt đối paper:** fp16 autocast (fp32 full-frame OOM), không có MATLAB nên SSIM (b) là xấp xỉ; FLOPs Restormer đo 154.9 so với ≈ 140 trong paper.
 7. **Cơ chế của hiện tượng tile là giả thuyết**, chưa đo trực tiếp (mục 8.6). Các giải thích cho ảnh khó (lệch căn chỉnh GT) chưa kiểm chứng.
 8. **Ablation có yếu tố gây nhiễu:** E13 đổi cả capacity (−18.1% tham số); E12 chỉ một trọng số và một chuẩn hoá FFT (`ortho` chưa chạy); E14 chỉ bỏ dwconv chứ không bỏ attention.
-9. **Chưa làm denoising (P5).** Đề tài gốc có cả Image Denoising; báo cáo này chỉ gồm deblurring. Nhóm đã tải và kiểm tra load được các checkpoint denoising (mục 4.3) nhưng không chạy đánh giá hay train.
+9. **Denoising chỉ ở mức đánh giá (mục 9).** Chỉ nhiễu Gaussian màu σ = 15/25/50, một lần lấy mẫu nhiễu (seed 0, không đo phương sai theo nhiễu); không có ảnh xám, nhiễu thật (SIDD), train hay ablation cho denoising; chỉ một baseline (DRUNet). Script non-blind gốc của Restormer không chạy được với nhiều σ một lúc (tên YAML ghép từ cả chuỗi σ), nên chạy từng σ. Dữ liệu lấy từ mirror (link Drive gốc lỗi), đã kiểm chứng bằng số công bố và SHA-256.
 10. **Một số bước không qua `run.sh`** (đã ghi trong từng `docs/NN_*.md`): thử nhanh vài ảnh trước khi chạy, script phân tích CPU P4, các tính toán `summarize_*.py`. Mọi suy luận GPU tạo ra số trong bảng đều là attempt `valid=yes` trong `results/experiments.csv`.
 11. **Số tham chiếu từ paper:** số của paper Restormer (Bảng 7, GFLOPs ≈ 140) lấy từ bản HTML/ghi chú và nhóm chưa đối chiếu với PDF; số của MPRNet/NAFNet lấy từ README của họ, có đối chiếu bằng chạy lại (≤ 0.02 dB).
 
 ---
 
-## 10. Kết luận
+## 11. Kết luận
 
 - **Tái lập:** với checkpoint công bố, giao thức full-frame fp16 cho **32.918 dB / 0.9611**, khớp paper (32.92 / 0.961); MPRNet và NAFNet cũng khớp số công bố trong ≤ 0.02 dB. Cùng giao thức: **NAFNet + TLC 33.710 > Restormer 32.918 > MPRNet 32.658 dB**. Trên GoPro, Restormer vượt MPRNet nhưng không vượt NAFNet; Transformer không quyết định kết quả ở bài toán này.
 - **Hyperparameter suy luận:** tile 384/64 cho +0.72 dB so với full-frame trên 1111 ảnh (94.9% ảnh, 11/11 sequence). Gain chủ yếu do cửa sổ nhỏ hơn, không do ensemble hay precision, và không riêng Restormer (MPRNet, NAFNet cũng được +0.5 dB). Đây là cải thiện lúc suy luận, **không phải model tốt hơn paper**.
 - **Ablation có train:** với Restormer nhỏ 20k iter, noise floor giữa hai seed là 0.15 dB. **GDFN → FFN thường mất 0.33 dB** (vượt noise; lẫn capacity); loss FFT (+0.00) và bỏ dwconv của MDTA (−0.09) không phân biệt được với noise.
+- **Khử nhiễu Gaussian màu:** checkpoint Restormer blind/non-blind khớp Bảng 5 của paper trong ±0.005 dB trên 4 bộ × 3 mức nhiễu; Restormer hơn DRUNet +0.08 … +0.40 dB (626/630 cặp ảnh–σ), lớn nhất ở Urban100 và ở nhiễu mạnh, với giá ~4–6× thời gian và ~7–10× VRAM. Kết hợp với P1: Restormer mạnh ở denoising so với DRUNet nhưng thua NAFNet ở deblurring; kiến trúc Transformer không tự động thắng.
 - **Phân tích:** tile thua ở 5.1% ảnh, chủ yếu ảnh gần sắc; lỗi lớn là sai số cấu trúc trong một cửa sổ; tile giảm sai số ở mọi dải bước sóng; NAFNet + TLC là điểm tốt nhất trên trục chất lượng – FLOPs – thời gian, Restormer tile 384 đổi 3.3× thời gian lấy +0.72 dB.
-- **Hướng tiếp theo** (chưa làm): (a) đo trực tiếp thống kê toàn cục theo kênh ở train vs test, và thử TLC cho Restormer; (b) seed thứ ba cho E11 và seed thứ hai cho E12–E14 để siết noise floor; (c) E12 với `norm='ortho'`; (d) độ nhạy với learning rate; (e) P5: khử nhiễu Gaussian với checkpoint đã tải.
+- **Hướng tiếp theo** (chưa làm): (a) đo trực tiếp thống kê toàn cục theo kênh ở train vs test, và thử TLC cho Restormer; (b) seed thứ ba cho E11 và seed thứ hai cho E12–E14 để siết noise floor; (c) E12 với `norm='ortho'`; (d) độ nhạy với learning rate; (e) denoising: nhiều seed nhiễu, nhiễu thật (SIDD), baseline mới hơn DRUNet.
 
 ---
 
-## 11. Tài liệu tham khảo
+## 12. Tài liệu tham khảo
 
 1. S. W. Zamir, A. Arora, S. Khan, M. Hayat, F. S. Khan, M.-H. Yang. *Restormer: Efficient Transformer for High-Resolution Image Restoration.* CVPR 2022. arXiv:2111.09881. Mã: https://github.com/swz30/Restormer
 2. S. W. Zamir, A. Arora, S. Khan, M. Hayat, F. S. Khan, M.-H. Yang, L. Shao. *Multi-Stage Progressive Image Restoration* (MPRNet). CVPR 2021. arXiv:2102.02808. Mã: https://github.com/swz30/MPRNet
@@ -707,7 +758,11 @@ PSNR so với số tham số, GFLOPs @256×256 và thời gian/ảnh. **Hai tậ
 11. A. El-Nouby et al. *XCiT: Cross-Covariance Image Transformers.* NeurIPS 2021.
 12. I. Loshchilov, F. Hutter. *Decoupled Weight Decay Regularization* (AdamW). ICLR 2019.
 13. Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli. *Image Quality Assessment: From Error Visibility to Structural Similarity.* IEEE TIP 2004.
-14. Tài liệu nội bộ của dự án: `docs/00`–`docs/12`, `docs/PLAN.md`, `results/`, `runs/*/notes.md`.
+14. K. Zhang, Y. Li, W. Zuo, L. Zhang, L. Van Gool, R. Timofte. *Plug-and-Play Image Restoration with Deep Denoiser Prior* (DRUNet/DPIR). IEEE TPAMI 2021. Mã: https://github.com/cszn/DPIR
+15. D. Martin, C. Fowlkes, D. Tal, J. Malik. *A Database of Human Segmented Natural Images…* (BSD; CBSD68). ICCV 2001.
+16. L. Zhang, X. Wu, A. Buades, X. Li. *Color Demosaicking by Local Directional Interpolation and Nonlocal Adaptive Thresholding* (McMaster). J. Electronic Imaging 2011.
+17. J.-B. Huang, A. Singh, N. Ahuja. *Single Image Super-Resolution from Transformed Self-Exemplars* (Urban100). CVPR 2015.
+18. Tài liệu nội bộ của dự án: `docs/00`–`docs/13`, `docs/PLAN.md`, `results/`, `runs/*/notes.md`.
 
 ---
 
@@ -743,4 +798,10 @@ PSNR so với số tham số, GFLOPs @256×256 và thời gian/ảnh. **Hai tậ
 | E14 | MDTA không dwconv | 112 | −0.091 dB (noise) | `docs/11` |
 | E11c | Cùng 5 checkpoint, tile 384/64 fp32 | 112 | kết luận không đổi | `docs/11` |
 | P4 | Phân tích định tính, lỗi tile, phổ, accuracy–complexity | — | mục 8 | `docs/12` |
-| E15 / P5 | LR sweep; denoising | — | **chưa làm** | `docs/PLAN.md` |
+| E16 / E16b | Restormer blind / non-blind, Gaussian màu σ 15/25/50 | CBSD68, Kodak24, McMaster, Urban100 | khớp paper ±0.005 dB | `docs/13` |
+| E16c | Restormer blind fp16 | như trên | lệch fp32 ≤ 0.0025 dB/ảnh | `docs/13` |
+| E16d | Script gốc test + evaluate của Restormer | 3 bộ nhỏ | 440/440 ảnh giống hệt wrapper | `docs/13` |
+| E17 | DRUNet (DPIR), giao thức chính thức | 4 bộ | khớp công bố ≤ 0.017 dB; kém Restormer 0.08–0.40 dB | `docs/13` |
+| E17b | DRUNet cả ảnh một lần | 4 bộ | kém 0.06–0.33 dB khi phải pad | `docs/13` |
+| E18 / E18b | Kodak24 crop 500×500 (Restormer / DRUNet) | 24 | thấp ~0.12–0.15 dB: bẫy dữ liệu | `docs/13` |
+| E15 | LR sweep | — | **chưa làm** | `docs/PLAN.md` |

@@ -17,7 +17,7 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Khử mờ chuyển động bằng Restormer trên GoPro
+# Restormer: khử mờ chuyển động và khử nhiễu
 
 Tái lập · so sánh baseline · ablation có train · phân tích
 
@@ -26,7 +26,7 @@ Tái lập · so sánh baseline · ablation có train · phân tích
 Mã nguồn: github.com/tungp55/Restormer-BTLCV (nhánh `btl`)
 
 <!--
-Ghi chú: mở đầu bằng một câu về phạm vi. Đề tài gốc có cả denoising và deblurring; nhóm làm deblurring trên GoPro, denoising (P5) chưa làm; nói trước để không bị hỏi bất ngờ.
+Ghi chú: mở đầu bằng một câu về phạm vi. Đề tài gốc có cả denoising và deblurring; trọng tâm là deblurring trên GoPro (tái lập, baseline, ablation, phân tích); denoising Gaussian màu làm ở mức tái lập + so với DRUNet (không train).
 Toàn bộ chạy trên một GPU laptop 8 GB, nên có hai loại bằng chứng: (a) đánh giá checkpoint công bố, (b) tự train model nhỏ để ablation.
 -->
 
@@ -38,12 +38,12 @@ Toàn bộ chạy trên một GPU laptop 8 GB, nên có hai loại bằng chứn
 |---|---|---|
 | 1 | Hiểu mô hình và bài toán | 3 – 7 |
 | 2 | Cài đặt và chạy được, log, tái lập | 8 |
-| 3 | Thực nghiệm định lượng (baseline vs model) | 9, 13 |
+| 3 | Thực nghiệm định lượng (baseline vs model) | 9, 13, 18 |
 | 4 | ≥ 2 thí nghiệm đổi hyperparameter / thành phần | 10 – 13 |
-| 5 | Phân tích: vì sao, failure case, ưu/nhược, trade-off | 14 – 17 |
-| 6 | Báo cáo, slide, GitHub, README, tái lập | 8, 20 |
+| 5 | Phân tích: vì sao, failure case, ưu/nhược, trade-off | 14 – 19 |
+| 6 | Báo cáo, slide, GitHub, README, tái lập | 8, 22 |
 
-Kết quả chính: Restormer **32.918 dB** (khớp paper) · NAFNet + TLC **33.710 dB** · tile 384 **+0.72 dB** lúc suy luận · GDFN → FFN thường **−0.33 dB**.
+Kết quả chính: Restormer **32.918 dB** (khớp paper) · NAFNet + TLC **33.710 dB** · tile 384 **+0.72 dB** lúc suy luận · GDFN → FFN thường **−0.33 dB** · khử nhiễu: Restormer hơn DRUNet **+0.08…+0.40 dB**.
 
 <!--
 Ghi chú: slide này là "bản đồ" cho người chấm. Mỗi tiêu chí có một khối slide.
@@ -337,13 +337,42 @@ Ghi chú: Thí nghiệm kiểm chứng đề xuất (chưa chạy): ghi thống 
 
 ---
 
+## Khử nhiễu Gaussian màu: Restormer vs DRUNet (tiêu chí 3, 5)
+
+PSNR (dB), σ = 15 / 25 / 50, cùng ảnh nhiễu (seed 0); Restormer blind = một checkpoint cho mọi σ.
+
+| Bộ | DRUNet | **Restormer blind** | Δ |
+|---|---|---|---|
+| CBSD68 | 34.30 / 31.69 / 28.51 | **34.39 / 31.78 / 28.59** | +0.08…+0.09 |
+| Kodak24 | 35.31 / 32.89 / 29.87 | **35.44 / 33.02 / 30.00** | +0.13 |
+| McMaster | 35.41 / 33.15 / 30.08 | **35.55 / 33.31 / 30.29** | +0.15…+0.20 |
+| Urban100 | 34.83 / 32.61 / 29.61 | **35.06 / 32.91 / 30.02** | +0.23…+0.40 |
+
+- **Tái lập:** khớp Bảng 5 của paper ±0.005 dB (12/12 ô); script gốc cho ảnh giống hệt wrapper (440/440).
+- Restormer thắng **626/630** cặp ảnh–σ; lợi thế lớn nhất ở **Urban100** (cấu trúc lặp, ảnh lớn) và tăng theo σ.
+- **Cái giá:** ít tham số hơn 20% nhưng **chậm 4–6×**, **VRAM 7–10×** (fp32); Urban100 fp32 không vừa 8 GB.
+
+<!--
+Ghi chú: DRUNet được cho đúng σ thật (có lợi cho DRUNet) mà Restormer blind vẫn hơn. Không kết luận "Transformer > CNN": ở GoPro NAFNet (CNN, 2022) hơn Restormer; DRUNet (2020) cũ hơn. Bẫy dữ liệu: Kodak24 bản crop 500x500 làm thấp 0.12-0.15 dB, phát hiện nhờ đối chiếu số công bố.
+-->
+
+---
+
+![bg contain](../results/figures/P5_qualitative_sigma50.png)
+
+<!--
+Ghi chú: sigma=50, ảnh chọn theo trung vị chênh lệch (không chọn tay). Khác biệt giữa hai model nhỏ so với khác biệt với ảnh gốc; chi tiết nhỏ đã mất dưới nhiễu.
+-->
+
+---
+
 ## Giới hạn (trung thực)
 
 - **Không train đầy đủ:** model 26.1 M chỉ vừa batch 2×128 trên 8 GB, không progressive. Số model đầy đủ là **checkpoint công bố**.
 - **Model nhỏ, ngắn:** 3.8 M, 20k iter (~1/70 số mẫu của paper); chỉ so *tương đối* giữa các biến thể (thấp hơn Restormer đầy đủ ~5.4 dB).
 - **Mẫu nhỏ:** E11 chỉ 2 seed (noise floor 1 bậc tự do), E12–E14 một seed; delta < ~0.26 dB **không phát hiện được**. Tile/baseline/ablation trên 112 ảnh; p-value chưa hiệu chỉnh.
 - **GPU laptop dùng chung:** thời gian chỉ là ước lượng; E13 lẫn capacity; E12 mới thử một trọng số + một chuẩn hoá FFT.
-- **Denoising (P5) chưa làm.** Cơ chế của hiện tượng tile mới là **giả thuyết**.
+- **Denoising chỉ đánh giá:** Gaussian màu, một seed nhiễu, một baseline; không train. Cơ chế của hiện tượng tile mới là **giả thuyết**.
 
 <!--
 Ghi chú: nói giới hạn trước khi bị hỏi. "Không phát hiện được" khác "bằng 0".
@@ -357,14 +386,15 @@ Ghi chú: nói giới hạn trước khi bị hỏi. "Không phát hiện đư�
 2. **Hyperparameter suy luận:** tile 384/64 **+0.72 dB** (1111 ảnh); chủ yếu do **cửa sổ nhỏ**, không riêng Restormer; không phải model tốt hơn paper.
 3. **Ablation có train:** noise floor **0.15 dB**; **GDFN → FFN thường −0.33 dB** (trên noise, lẫn capacity); **FFT loss +0.00** và **MDTA không dwconv −0.09**: chưa phân biệt được.
 4. **Phân tích:** tile thua ở 5.1% ảnh (gần sắc); sai số giảm ở mọi dải; NAFNet + TLC tối ưu về chất lượng/FLOPs/thời gian.
+5. **Khử nhiễu:** Restormer khớp paper, hơn DRUNet **+0.08…+0.40 dB** nhưng chậm 4–6×; kiến trúc Transformer không tự động thắng (GoPro: thua NAFNet).
 
-**Hướng tiếp:** đo thống kê toàn cục theo kênh train vs test, TLC cho Restormer, thêm seed, E12 `ortho`, LR sweep, P5 (denoising).
+**Hướng tiếp:** đo thống kê toàn cục theo kênh train vs test, TLC cho Restormer, thêm seed, E12 `ortho`, LR sweep, denoising với nhiều seed nhiễu và nhiễu thật (SIDD).
 
 ---
 
 ## Mã nguồn, tái lập và hỏi đáp (tiêu chí 6)
 
-- **GitHub:** github.com/tungp55/Restormer-BTLCV (nhánh `btl`): `README.md` (cài đặt + **một lệnh cho mỗi experiment E01–E14**), `docs/00`–`12` (nhật ký từng bước), `runs/` (command, env, log, `metrics.json`, `per_image.csv` của 39 attempt hợp lệ), `results/` (bảng + hình, dựng lại bằng `scripts/summarize_*.py`, `scripts/p4_*.py`).
+- **GitHub:** github.com/tungp55/Restormer-BTLCV (nhánh `btl`): `README.md` (cài đặt + **một lệnh cho mỗi experiment E01–E18**), `docs/00`–`13` (nhật ký từng bước), `runs/` (command, env, log, `metrics.json`, `per_image.csv` của 47 attempt hợp lệ), `results/` (bảng + hình, dựng lại bằng `scripts/summarize_*.py`, `scripts/p4_*.py`).
 - `Restormer/` và `baselines/` **không bị sửa** (`patches/`, `baselines/README.md` ghi commit + SHA-256).
 - Báo cáo: `report/report.md`; chuẩn bị hỏi đáp: `report/qa_prep.md`.
 
@@ -372,5 +402,5 @@ Ghi chú: nói giới hạn trước khi bị hỏi. "Không phát hiện đư�
 
 <!--
 Ghi chú: nếu được hỏi "tái lập thế nào?": README mục 4 (cài đặt) và mục 5 (bảng lệnh). Chỉ attempt valid=yes trong results/experiments.csv được dùng.
-Các câu dễ gặp (xem qa_prep.md): vì sao attention tuyến tính, vì sao tile giúp, vì sao FFT loss không giúp, vì sao E03 khác paper, P3 có công bằng không, vì sao NAFNet hơn Restormer, vì sao chưa làm denoising.
+Các câu dễ gặp (xem qa_prep.md): vì sao attention tuyến tính, vì sao tile giúp, vì sao FFT loss không giúp, vì sao E03 khác paper, P3 có công bằng không, vì sao NAFNet hơn Restormer, vì sao Restormer hơn DRUNet ở denoising mà thua NAFNet ở deblurring.
 -->
