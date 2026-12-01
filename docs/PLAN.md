@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện BTL
 
-Cập nhật: 2026-12-01 (P3 xong, trừ E15 tuỳ chọn). Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
+Cập nhật: 2026-12-01 (P3 xong, trừ E15 tuỳ chọn; P4 xong). Trạng thái: ✅ xong · 🔄 đang chạy · ⏳ chưa làm · ⛔ bỏ
 
 ## Nguyên tắc
 
@@ -78,12 +78,19 @@ Phần mở rộng (loss, block mới) nằm trong `BTL/ext/`, được đăng k
 
 **Kết luận P3:** ở ngân sách 20k iter, chỉ **GDFN → FFN thường (−0.33 dB)** vượt noise floor giữa hai seed (0.15 dB); loss FFT và dwconv của MDTA cho khác biệt **nhỏ hơn dao động giữa seed**, nên không kết luận được hiệu ứng bằng 0 hay khác 0 (n = 2 seed, 1 bậc tự do).
 
-### P4. Phân tích ⏳ (Mục 5)
+### P4. Phân tích ✅ (Mục 5)
 
-- Ảnh minh hoạ: tốt nhất / tệ nhất / failure case (crop phóng to, bản đồ sai số).
-- Phân tích phổ tần số: output vs GT (liên quan E12).
-- Bảng accuracy–complexity: PSNR vs params / FLOPs / thời gian (Restormer, baseline, model nhỏ, các tile).
-- Giải thích hiện tượng tile (E05, E08, E10).
+Không chạy model mới: mọi hình/bảng dựng từ PNG output và `metrics.json` / `per_image.csv` đã có (script CPU `scripts/p4_*.py`, đọc từng ảnh một).
+
+| Việc | Kết quả |
+|---|---|
+| Ảnh minh hoạ (input, GT, Restormer full-frame, tile 384, MPRNet, NAFNet; crop phóng to; bản đồ sai số cùng thang màu) | 5 ảnh chọn theo luật từ `per_image.csv`: gain lớn nhất (`GOPR0881_11_01-000229`, +13.27 dB so với input), điển hình (`GOPR0385_11_01-003062`), khó nhất (`GOPR0384_11_05-004081`), tile thua nhiều nhất (`GOPR0384_11_00-000086`, −6.24 dB), tile hơn nhiều nhất (`GOPR0854_11_00-000080`: full-frame Restormer/MPRNet gần như không khử mờ, tile/TLC +6 dB) |
+| Lỗi của tile (57/1111 ảnh = 5.1% thua full-frame) | Là các **ảnh gần sắc**: gain của tile giảm đơn điệu từ +1.0 dB (mờ nặng) xuống −0.14 dB (gần sắc), 85% ảnh gần sắc bị thua; 37/57 thua ≤ 0.25 dB, chỉ 8 ảnh thua > 1 dB (sai số cấu trúc trong **một cửa sổ**, không ở đường nối, không phải lệch màu/độ sáng). 29/57 nằm ở `GOPR0396` (thua nhẹ), các ca thua lớn ở `GOPR0384` |
+| Phổ tần số (112 ảnh; 1111 cho 4 model lớn) | Tile giảm sai số ở mọi dải bước sóng (−7% đến −18%, nhiều nhất ở 4-8 px) mà không đổi phổ công suất; loss FFT (E12) đổi sai số mỗi dải trong ±3%, cùng cỡ chênh giữa hai seed E11, tổng không đổi (gợi ý nhỏ, chưa kết luận: dịch 2-4% sai số từ dải mịn sang dải thô) |
+| Accuracy–complexity (không trộn 1111 và 112 ảnh trên một trục) | NAFNet + TLC tốt nhất về PSNR / GFLOPs / giây (33.710 dB, 63 GFLOPs, 0,66 s) nhưng nhiều tham số nhất; Restormer tile 384 đổi 3,3× thời gian lấy +0.72 dB; model nhỏ P3 kém Restormer ~5.4 dB (20k iter) với 6,9× ít tham số |
+| Giải thích tile | 12 quan sát đã đo (cửa sổ nhỏ, không phải ensemble/precision, không riêng Restormer, phụ thuộc độ mờ, giảm sai số ở mọi dải) + cơ chế lệch thống kê toàn cục theo kênh train/test: **vẫn là giả thuyết** (chưa đo trực tiếp), kèm các thí nghiệm kiểm chứng đề xuất |
+
+Chi tiết: `docs/12_analysis.md`, `results/figures/P4_*.png`, `results/P4_*.{csv,md}`.
 
 ### P5. Denoising (tuỳ chọn, nếu còn thời gian) ⏳
 
@@ -97,4 +104,4 @@ Gaussian color denoising (CBSD68, Kodak24; σ = 15/25/50) với checkpoint đã 
 
 ## Thứ tự chạy
 
-P1 (E06, E07) → P2 (E08–E10) → P3 (E11–E14, mỗi run ~1,7 giờ; ✅) → P4 → P6. P5 nếu còn thời gian.
+P1 (E06, E07) → P2 (E08–E10) → P3 (E11–E14, mỗi run ~1,7 giờ; ✅) → P4 (✅) → P6. P5 nếu còn thời gian.
